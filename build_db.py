@@ -1,6 +1,7 @@
 import os
 import json
 import sys
+import argparse
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -133,6 +134,10 @@ def save_players(players, season):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Build per-season player databases from match data")
+    parser.add_argument("--season", help="Build only this season (e.g. 2026-2027). Default: build all seasons.")
+    args = parser.parse_args()
+
     print("📦 Loading matches...")
     matches = load_matches()
     print(f"Total matches: {len(matches)}")
@@ -149,6 +154,12 @@ def main():
             continue
 
         seasons.setdefault(season, []).append(match)
+
+    if args.season:
+        if args.season not in seasons:
+            print(f"❌ No matches found for season {args.season}. Available: {sorted(seasons)}")
+            sys.exit(1)
+        seasons = {args.season: seasons[args.season]}
 
     os.makedirs(PLAYERS_DIR, exist_ok=True)
 

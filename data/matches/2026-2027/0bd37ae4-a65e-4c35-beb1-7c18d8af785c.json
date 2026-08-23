@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645199",
+  "config_id": "0bd37ae4-a65e-4c35-beb1-7c18d8af785c",
+  "start_at_iso": "2026-08-22T15:53:46Z",
+  "season": "2026-2027",
+  "name": "MOTM: Ipswich Town vs Sunderland 2026-08-22 15:00:00",
+  "teamA": "Ipswich Town",
+  "teamB": "Sunderland",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Emersonn Correia da Silva",
+      "votes": 331,
+      "percentage": 19
+    },
+    {
+      "name": "Jack Clarke",
+      "votes": 320,
+      "percentage": 18
+    },
+    {
+      "name": "Marcelino Núñez",
+      "votes": 28,
+      "percentage": 2
+    },
+    {
+      "name": "Julio Enciso",
+      "votes": 272,
+      "percentage": 15
+    },
+    {
+      "name": "Abdul Fatawu",
+      "votes": 43,
+      "percentage": 2
+    },
+    {
+      "name": "Granit Xhaka",
+      "votes": 287,
+      "percentage": 16
+    },
+    {
+      "name": "Nilson Angulo",
+      "votes": 68,
+      "percentage": 4
+    },
+    {
+      "name": "Noah Sadiki",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Enzo Le Fée",
+      "votes": 257,
+      "percentage": 15
+    },
+    {
+      "name": "Trai Hume",
+      "votes": 137,
+      "percentage": 8
+    }
+  ]
+}

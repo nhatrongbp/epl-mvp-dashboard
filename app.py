@@ -14,7 +14,7 @@ PLAYERS_DIR = "data/players"
 
 def get_seasons():
     files = glob.glob(os.path.join(PLAYERS_DIR, "*.json"))
-    return sorted(os.path.splitext(os.path.basename(f))[0] for f in files)
+    return sorted((os.path.splitext(os.path.basename(f))[0] for f in files), reverse=True)
 
 def fmt_season(season):
     return season.replace("-", "/")

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645200",
+  "config_id": "fb42ce58-794b-40a2-8885-04a96953ebae",
+  "start_at_iso": "2026-08-22T15:52:26Z",
+  "season": "2026-2027",
+  "name": "MOTM: Nottingham Forest vs Leeds United 2026-08-22 15:00:00",
+  "teamA": "Nottingham Forest",
+  "teamB": "Leeds United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Ola Aina",
+      "votes": 145,
+      "percentage": 6
+    },
+    {
+      "name": "James McAtee",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Murillo Costa dos Santos",
+      "votes": 30,
+      "percentage": 1
+    },
+    {
+      "name": "Neco Williams",
+      "votes": 297,
+      "percentage": 12
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "votes": 33,
+      "percentage": 1
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 1128,
+      "percentage": 46
+    },
+    {
+      "name": "Jaka Bijol",
+      "votes": 55,
+      "percentage": 2
+    },
+    {
+      "name": "James Justin",
+      "votes": 60,
+      "percentage": 3
+    },
+    {
+      "name": "James Trafford",
+      "votes": 413,
+      "percentage": 17
+    },
+    {
+      "name": "Tarik Muharemović",
+      "votes": 282,
+      "percentage": 11
+    }
+  ]
+}

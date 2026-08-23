@@ -7,7 +7,7 @@ import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-from seasons import get_season
+from seasons import get_season, is_valid_match
 
 # =========================
 # CONFIG
@@ -152,6 +152,12 @@ def main():
 
     for event in events:
         config_id = event["id"]
+
+        # 🔥 SKIP TEST / NON-MOTM EVENTS
+        if not is_valid_match(event.get("name", "")):
+            print(f"⏩ Skip {config_id} (not a valid MOTM match)")
+            skipped += 1
+            continue
 
         # 🔥 CHECK EXISTING FILE
         if not FORCE_REFRESH and file_exists(event):

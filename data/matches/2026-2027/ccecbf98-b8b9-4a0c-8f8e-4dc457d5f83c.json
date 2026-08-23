@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645198",
+  "config_id": "ccecbf98-b8b9-4a0c-8f8e-4dc457d5f83c",
+  "start_at_iso": "2026-08-22T13:24:32Z",
+  "season": "2026-2027",
+  "name": "MOTM: Hull City vs Manchester United 2026-08-22 12:30:00",
+  "teamA": "Hull City",
+  "teamB": "Manchester United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Konstantinos Tzolakis",
+      "votes": 1405,
+      "percentage": 28
+    },
+    {
+      "name": "Semi Ajayi",
+      "votes": 823,
+      "percentage": 16
+    },
+    {
+      "name": "Nobel Mendy",
+      "votes": 780,
+      "percentage": 15
+    },
+    {
+      "name": "John Egan",
+      "votes": 204,
+      "percentage": 4
+    },
+    {
+      "name": "Ryan Giles",
+      "votes": 155,
+      "percentage": 3
+    },
+    {
+      "name": "Andrey Nascimento dos Santos",
+      "votes": 48,
+      "percentage": 1
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 1151,
+      "percentage": 23
+    },
+    {
+      "name": "Harry Maguire",
+      "votes": 373,
+      "percentage": 7
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 91,
+      "percentage": 2
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 54,
+      "percentage": 1
+    }
+  ]
+}

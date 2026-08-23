@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645195",
+  "config_id": "87105e0b-7052-46c4-8276-87e40518d532",
+  "start_at_iso": "2026-08-21T20:52:16Z",
+  "season": "2026-2027",
+  "name": "MOTM: Arsenal vs Coventry City 2026-08-21 20:00:00",
+  "teamA": "Arsenal",
+  "teamB": "Coventry City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Martin Ødegaard",
+      "votes": 6362,
+      "percentage": 40
+    },
+    {
+      "name": "Benjamin White",
+      "votes": 956,
+      "percentage": 6
+    },
+    {
+      "name": "Bukayo Saka",
+      "votes": 1572,
+      "percentage": 10
+    },
+    {
+      "name": "Kai Havertz",
+      "votes": 1285,
+      "percentage": 8
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "votes": 5512,
+      "percentage": 34
+    },
+    {
+      "name": "Matt Grimes",
+      "votes": 148,
+      "percentage": 1
+    },
+    {
+      "name": "Bobby Thomas",
+      "votes": 86,
+      "percentage": 1
+    },
+    {
+      "name": "Loum Tchaouna",
+      "votes": 34,
+      "percentage": 0
+    },
+    {
+      "name": "Brandon Thomas-Asante",
+      "votes": 39,
+      "percentage": 0
+    },
+    {
+      "name": "Victor Torp",
+      "votes": 44,
+      "percentage": 0
+    }
+  ]
+}
