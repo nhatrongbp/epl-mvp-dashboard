@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562248",
+  "config_id": "cc12d1ac-d567-45b4-a1e8-45a91b09896b",
+  "name": "MOTM: Fulham vs Bournemouth 2026-05-09 15:00:00",
+  "teamA": "Fulham",
+  "teamB": "Bournemouth",
+  "mvp_index": 9,
+  "players": [
+    {
+      "name": "Timothy Castagne",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "Tom Cairney",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Calvin Bassey",
+      "votes": 22,
+      "percentage": 1
+    },
+    {
+      "name": "Antonee Robinson",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 369,
+      "percentage": 18
+    },
+    {
+      "name": "Adam Smith",
+      "votes": 64,
+      "percentage": 3
+    },
+    {
+      "name": "Rayan Vitor Simplício Rocha",
+      "votes": 459,
+      "percentage": 22
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 125,
+      "percentage": 6
+    },
+    {
+      "name": "Marcos Senesi Barón",
+      "votes": 959,
+      "percentage": 47
+    }
+  ],
+  "start_at_iso": "2026-05-09T16:00:00Z",
+  "season": "2025-2026"
+}

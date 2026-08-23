@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562247",
+  "config_id": "eee49147-a039-4557-be16-aca1032c8de7",
+  "name": "MOTM: Crystal Palace vs Everton 2026-05-10 14:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Everton",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Daniel Muñoz Mejía",
+      "votes": 315,
+      "percentage": 11
+    },
+    {
+      "name": "Jean-Philippe Mateta",
+      "votes": 419,
+      "percentage": 15
+    },
+    {
+      "name": "Ismaïla Sarr",
+      "votes": 715,
+      "percentage": 26
+    },
+    {
+      "name": "Daichi Kamada",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 49,
+      "percentage": 2
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 886,
+      "percentage": 32
+    },
+    {
+      "name": "Norberto Bercique Gomes Betuncal",
+      "votes": 108,
+      "percentage": 4
+    },
+    {
+      "name": "James Garner",
+      "votes": 74,
+      "percentage": 3
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 146,
+      "percentage": 5
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 37,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2026-05-10T14:54:10Z",
+  "season": "2025-2026"
+}

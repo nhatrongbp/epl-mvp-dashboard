@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561950",
+  "config_id": "a1a22b11-39fc-4f9d-a494-e65f2eaec5f1",
+  "name": "MOTM: Leeds United vs Bournemouth v110",
+  "teamA": "Leeds United",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Sean Longstaff",
+      "votes": 1,
+      "percentage": 50
+    },
+    {
+      "name": "Joe Rodon",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Brenden Aaronson",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Noah Okafor",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Karl Darlow",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Eli Junior Kroupi",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Marcos Senesi Barón",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Antoine Semenyo",
+      "votes": 1,
+      "percentage": 50
+    },
+    {
+      "name": "Tyler Adams",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 0,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2025-10-14T10:14:48Z",
+  "season": "2025-2026"
+}

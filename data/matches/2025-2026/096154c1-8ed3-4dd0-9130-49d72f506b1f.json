@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562141",
+  "config_id": "096154c1-8ed3-4dd0-9130-49d72f506b1f",
+  "name": "MOTM: Liverpool vs Manchester City 2026-02-08 16:30:00",
+  "teamA": "Liverpool",
+  "teamB": "Manchester City",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 2635,
+      "percentage": 21
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 100,
+      "percentage": 1
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 25,
+      "percentage": 0
+    },
+    {
+      "name": "Alisson Becker",
+      "votes": 76,
+      "percentage": 1
+    },
+    {
+      "name": "Cody Gakpo",
+      "votes": 31,
+      "percentage": 0
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 8030,
+      "percentage": 65
+    },
+    {
+      "name": "Bernardo Mota Veiga de Carvalho e Silva",
+      "votes": 1147,
+      "percentage": 9
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 176,
+      "percentage": 1
+    },
+    {
+      "name": "Rodrigo 'Rodri' Hernandez Cascante",
+      "votes": 63,
+      "percentage": 1
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "votes": 122,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2026-02-08T18:33:15Z",
+  "season": "2025-2026"
+}

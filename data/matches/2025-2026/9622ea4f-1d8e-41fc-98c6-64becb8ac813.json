@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562238",
+  "config_id": "9622ea4f-1d8e-41fc-98c6-64becb8ac813",
+  "name": "MOTM: Brentford vs West Ham United 2026-05-02 15:00:00",
+  "teamA": "Brentford",
+  "teamB": "West Ham United",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Keane Lewis-Potter",
+      "votes": 346,
+      "percentage": 16
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 877,
+      "percentage": 42
+    },
+    {
+      "name": "Mikkel Damsgaard",
+      "votes": 267,
+      "percentage": 13
+    },
+    {
+      "name": "Nathan Collins",
+      "votes": 106,
+      "percentage": 5
+    },
+    {
+      "name": "Sepp van den Berg",
+      "votes": 82,
+      "percentage": 4
+    },
+    {
+      "name": "Mateus Gonçalo Espanha Fernandes",
+      "votes": 33,
+      "percentage": 2
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 330,
+      "percentage": 16
+    },
+    {
+      "name": "Pablo Felipe Pereira de Jesus",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Tomáš Souček",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "El Hadji Malick Diouf",
+      "votes": 33,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-05-02T15:58:10Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562050",
+  "config_id": "94d5ea37-9d82-4d9d-b153-68ba8e7face9",
+  "name": "MOTM: Liverpool vs Brighton and Hove Albion 2025-12-13 15:00:00",
+  "teamA": "Liverpool",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Hugo Ekitiké",
+      "votes": 5922,
+      "percentage": 72
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 160,
+      "percentage": 2
+    },
+    {
+      "name": "Mohamed Salah",
+      "votes": 1490,
+      "percentage": 18
+    },
+    {
+      "name": "Alisson Becker",
+      "votes": 125,
+      "percentage": 2
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 244,
+      "percentage": 3
+    },
+    {
+      "name": "Yankuba Minteh",
+      "votes": 168,
+      "percentage": 2
+    },
+    {
+      "name": "Mats Wieffer",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 48,
+      "percentage": 1
+    },
+    {
+      "name": "Georginio Rutter",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Jack Hinshelwood",
+      "votes": 32,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2025-12-13T16:59:25Z",
+  "season": "2025-2026"
+}

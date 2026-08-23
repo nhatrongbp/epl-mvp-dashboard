@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561974",
+  "config_id": "47fd4916-d627-4521-82f2-4136d275d375",
+  "name": "MOTM: West Ham United vs Brentford 2025-10-20 20:00:00",
+  "teamA": "West Ham United",
+  "teamB": "Brentford",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Alphonse Areola",
+      "votes": 47,
+      "percentage": 3
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 146,
+      "percentage": 9
+    },
+    {
+      "name": "Jean-Clair Todibo",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Andy Irving",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "Maximilian Kilman",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Michael Kayode",
+      "votes": 167,
+      "percentage": 10
+    },
+    {
+      "name": "Igor Thiago Nascimento Rodrigues",
+      "votes": 1193,
+      "percentage": 71
+    },
+    {
+      "name": "Nathan Collins",
+      "votes": 58,
+      "percentage": 4
+    },
+    {
+      "name": "Sepp van den Berg",
+      "votes": 22,
+      "percentage": 1
+    },
+    {
+      "name": "Kristoffer Ajer",
+      "votes": 20,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-10-20T21:02:00Z",
+  "season": "2025-2026"
+}

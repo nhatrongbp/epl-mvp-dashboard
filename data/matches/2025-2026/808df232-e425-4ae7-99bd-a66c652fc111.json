@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562234",
+  "config_id": "808df232-e425-4ae7-99bd-a66c652fc111",
+  "name": "MOTM: Wolverhampton Wanderers vs Tottenham Hotspur 2026-04-25 15:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Santiago Ignacio Bueno",
+      "votes": 98,
+      "percentage": 3
+    },
+    {
+      "name": "Rodrigo Martins Gomes",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 53,
+      "percentage": 2
+    },
+    {
+      "name": "André Trindade da Costa Neto",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Hugo Bueno López",
+      "votes": 30,
+      "percentage": 1
+    },
+    {
+      "name": "João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "votes": 802,
+      "percentage": 29
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 1031,
+      "percentage": 37
+    },
+    {
+      "name": "Kevin Danso",
+      "votes": 46,
+      "percentage": 2
+    },
+    {
+      "name": "Micky van de Ven",
+      "votes": 318,
+      "percentage": 11
+    },
+    {
+      "name": "Antonín Kinský",
+      "votes": 385,
+      "percentage": 14
+    }
+  ],
+  "start_at_iso": "2026-04-25T15:59:50Z",
+  "season": "2025-2026"
+}

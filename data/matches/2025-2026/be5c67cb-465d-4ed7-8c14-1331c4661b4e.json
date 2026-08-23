@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562038",
+  "config_id": "be5c67cb-465d-4ed7-8c14-1331c4661b4e",
+  "name": "MOTM: Everton vs Nottingham Forest 2025-12-06 15:00:00",
+  "teamA": "Everton",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 1857,
+      "percentage": 54
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 509,
+      "percentage": 15
+    },
+    {
+      "name": "Jake O'Brien",
+      "votes": 89,
+      "percentage": 3
+    },
+    {
+      "name": "Michael Keane",
+      "votes": 83,
+      "percentage": 2
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 588,
+      "percentage": 17
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 215,
+      "percentage": 6
+    },
+    {
+      "name": "Neco Williams",
+      "votes": 37,
+      "percentage": 1
+    },
+    {
+      "name": "Igor Jesus Maciel da Cruz",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Dan Ndoye",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Ryan Yates",
+      "votes": 33,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-12-06T16:55:45Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562088",
+  "config_id": "ca59774e-ec50-4b67-9304-1c99bfde8d9d",
+  "name": "MOTM: Everton vs Brentford 2026-01-04 15:00:00",
+  "teamA": "Everton",
+  "teamB": "Brentford",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Jack Grealish",
+      "votes": 433,
+      "percentage": 7
+    },
+    {
+      "name": "Thierno Barry",
+      "votes": 77,
+      "percentage": 1
+    },
+    {
+      "name": "Norberto Bercique Gomes Betuncal",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "James Garner",
+      "votes": 179,
+      "percentage": 3
+    },
+    {
+      "name": "Tim Iroegbunam",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Igor Thiago Nascimento Rodrigues",
+      "votes": 4890,
+      "percentage": 81
+    },
+    {
+      "name": "Vitaly Janelt",
+      "votes": 56,
+      "percentage": 1
+    },
+    {
+      "name": "Nathan Collins",
+      "votes": 189,
+      "percentage": 3
+    },
+    {
+      "name": "Kevin Schade",
+      "votes": 139,
+      "percentage": 2
+    },
+    {
+      "name": "Mikkel Damsgaard",
+      "votes": 23,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2026-01-04T16:59:20Z",
+  "season": "2025-2026"
+}

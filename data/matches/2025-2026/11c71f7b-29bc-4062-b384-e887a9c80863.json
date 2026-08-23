@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562243",
+  "config_id": "11c71f7b-29bc-4062-b384-e887a9c80863",
+  "name": "MOTM: Newcastle United vs Brighton and Hove Albion 2026-05-02 15:00:00",
+  "teamA": "Newcastle United",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Jacob Murphy",
+      "votes": 186,
+      "percentage": 13
+    },
+    {
+      "name": "William Osula",
+      "votes": 376,
+      "percentage": 26
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 311,
+      "percentage": 22
+    },
+    {
+      "name": "Dan Burn",
+      "votes": 170,
+      "percentage": 12
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 64,
+      "percentage": 4
+    },
+    {
+      "name": "Jack Hinshelwood",
+      "votes": 50,
+      "percentage": 4
+    },
+    {
+      "name": "Danny Welbeck",
+      "votes": 207,
+      "percentage": 15
+    },
+    {
+      "name": "Carlos Baleba",
+      "votes": 17,
+      "percentage": 1
+    },
+    {
+      "name": "Olivier Boscagli",
+      "votes": 17,
+      "percentage": 1
+    },
+    {
+      "name": "Mitoma Kaoru",
+      "votes": 25,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-05-02T15:57:30Z",
+  "season": "2025-2026"
+}

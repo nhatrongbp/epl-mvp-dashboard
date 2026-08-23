@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561940",
+  "config_id": "2fee9605-59a7-44fe-b2d3-a7c8b9145b68",
+  "name": "MOTM: Liverpool vs Everton 2025-09-20 12:30:00",
+  "teamA": "Liverpool",
+  "teamB": "Everton",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 3724,
+      "percentage": 33
+    },
+    {
+      "name": "Hugo Ekitiké",
+      "votes": 2282,
+      "percentage": 20
+    },
+    {
+      "name": "Mohamed Salah",
+      "votes": 4016,
+      "percentage": 35
+    },
+    {
+      "name": "Virgil van Dijk",
+      "votes": 315,
+      "percentage": 3
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 25,
+      "percentage": 0
+    },
+    {
+      "name": "Idrissa Gana Gueye",
+      "votes": 128,
+      "percentage": 1
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 214,
+      "percentage": 2
+    },
+    {
+      "name": "Jack Grealish",
+      "votes": 570,
+      "percentage": 5
+    },
+    {
+      "name": "James Garner",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 84,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-09-20T13:22:16Z",
+  "season": "2025-2026"
+}

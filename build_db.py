@@ -1,8 +1,13 @@
 import os
 import json
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+from seasons import get_season, is_valid_match
 
 MATCH_DIR = "data/matches"
-OUTPUT_FILE = "data/players.json"
+PLAYERS_DIR = "data/players"
 TEAM_NAME_MAP  = {
     "Arsenal": "ARS",
     "Aston Villa": "AVL",
@@ -25,26 +30,44 @@ TEAM_NAME_MAP  = {
     # 3 đội thăng hạng (từ Championship 2024–25)
     "Burnley": "BUR",
     "Leeds United": "LEE",
-    "Sunderland": "SUN"
+    "Sunderland": "SUN",
+
+    # 3 đội thăng hạng (từ Championship 2025–26)
+    "Coventry City": "COV",
+    "Hull City": "HUL",
+    "Ipswich Town": "IPS"
 }
 
 
 def load_matches():
     matches = []
 
-    for file_name in os.listdir(MATCH_DIR):
-        if not file_name.endswith(".json"):
-            continue
+    for root, _dirs, files in os.walk(MATCH_DIR):
+        for file_name in files:
+            if not file_name.endswith(".json"):
+                continue
 
-        path = os.path.join(MATCH_DIR, file_name)
+            path = os.path.join(root, file_name)
 
-        with open(path, "r", encoding="utf-8") as f:
-            try:
-                matches.append(json.load(f))
-            except Exception as e:
-                print(f"❌ Error reading {file_name}: {e}")
+            with open(path, "r", encoding="utf-8") as f:
+                try:
+                    matches.append(json.load(f))
+                except Exception as e:
+                    print(f"❌ Error reading {file_name}: {e}")
 
     return matches
+
+
+def get_match_season(match):
+    season = match.get("season")
+    if season:
+        return season
+
+    start_at_iso = match.get("start_at_iso")
+    if start_at_iso:
+        return get_season(start_at_iso)
+
+    return None
 
 
 def build_players_db(matches):
@@ -59,7 +82,7 @@ def build_players_db(matches):
                 continue
 
             team_name = match["teamA"] if i < len(match["players"])/2 else match["teamB"]
-            name = TEAM_NAME_MAP [team_name] + " " + p["name"]
+            name = TEAM_NAME_MAP.get(team_name, team_name[:3]) + " " + p["name"]
             if name not in players:
                 players[name] = {
                     # "team": team_name,
@@ -103,8 +126,9 @@ def add_derived_metrics(players):
     return players
 
 
-def save_players(players):
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+def save_players(players, season):
+    path = os.path.join(PLAYERS_DIR, f"{season}.json")
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(players, f, ensure_ascii=False, indent=2)
 
 
@@ -113,16 +137,33 @@ def main():
     matches = load_matches()
     print(f"Total matches: {len(matches)}")
 
-    print("🧠 Building player database...")
-    players = build_players_db(matches)
+    seasons = {}
+    for match in matches:
+        if not is_valid_match(match.get("name", "")):
+            print(f"⏩ Skip {match.get('config_id')} (not a valid MOTM match)")
+            continue
 
-    print("📊 Calculating metrics...")
-    players = add_derived_metrics(players)
+        season = get_match_season(match)
+        if not season:
+            print(f"⚠️ Skip {match.get('config_id')} (no season info)")
+            continue
 
-    print("💾 Saving players.json...")
-    save_players(players)
+        seasons.setdefault(season, []).append(match)
 
-    print("✅ Done!")
+    os.makedirs(PLAYERS_DIR, exist_ok=True)
+
+    for season in sorted(seasons):
+        season_matches = seasons[season]
+        print(f"\n🧠 Building {season} ({len(season_matches)} matches)...")
+        players = build_players_db(season_matches)
+
+        print("📊 Calculating metrics...")
+        players = add_derived_metrics(players)
+
+        print(f"💾 Saving {season}.json...")
+        save_players(players, season)
+
+    print("\n✅ Done!")
 
 
 if __name__ == "__main__":

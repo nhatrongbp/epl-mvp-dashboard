@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561977",
+  "config_id": "f23ce69d-2164-43a3-bc63-799e0634815c",
+  "name": "MOTM: Aston Villa vs Manchester City 2025-10-26 14:00:00",
+  "teamA": "Aston Villa",
+  "teamB": "Manchester City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Matty Cash",
+      "votes": 53,
+      "percentage": 58
+    },
+    {
+      "name": "Pau Torres",
+      "votes": 3,
+      "percentage": 3
+    },
+    {
+      "name": "Ezri Konsa Ngoyo",
+      "votes": 5,
+      "percentage": 6
+    },
+    {
+      "name": "Emiliano Martínez Romero",
+      "votes": 5,
+      "percentage": 6
+    },
+    {
+      "name": "Lucas Digne",
+      "votes": 1,
+      "percentage": 1
+    },
+    {
+      "name": "Phil Foden",
+      "votes": 4,
+      "percentage": 4
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 2,
+      "percentage": 2
+    },
+    {
+      "name": "Rúben dos Santos Gato Alves Dias",
+      "votes": 4,
+      "percentage": 4
+    },
+    {
+      "name": "Bernardo Mota Veiga de Carvalho e Silva",
+      "votes": 1,
+      "percentage": 1
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "votes": 14,
+      "percentage": 15
+    }
+  ],
+  "start_at_iso": "2025-10-26T15:57:05Z",
+  "season": "2025-2026"
+}

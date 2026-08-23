@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561928",
+  "config_id": "3507c41f-90da-4d2a-9d64-c35b7414f5fc",
+  "name": "MOTM: Burnley vs Liverpool 2025-09-14 14:00:00",
+  "teamA": "Burnley",
+  "teamB": "Liverpool",
+  "mvp_index": 7,
+  "players": [
+    {
+      "name": "Martin Dúbravka",
+      "votes": 213,
+      "percentage": 6
+    },
+    {
+      "name": "Quilindschy Hartman",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "Josh Cullen",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Lyle Foster",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Maxime Estève",
+      "votes": 47,
+      "percentage": 1
+    },
+    {
+      "name": "Virgil van Dijk",
+      "votes": 562,
+      "percentage": 15
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 76,
+      "percentage": 2
+    },
+    {
+      "name": "Mohamed Salah",
+      "votes": 2475,
+      "percentage": 69
+    },
+    {
+      "name": "Andrew Robertson",
+      "votes": 54,
+      "percentage": 1
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 193,
+      "percentage": 5
+    }
+  ],
+  "start_at_iso": "2025-09-14T14:57:44Z",
+  "season": "2025-2026"
+}

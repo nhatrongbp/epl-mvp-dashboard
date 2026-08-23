@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562198",
+  "config_id": "49fa7b2f-2ddd-4428-a1c6-544d847b7008",
+  "name": "MOTM: Everton vs Chelsea 2026-03-21 17:30:00",
+  "teamA": "Everton",
+  "teamB": "Chelsea",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Norberto Bercique Gomes Betuncal",
+      "votes": 1521,
+      "percentage": 48
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 284,
+      "percentage": 9
+    },
+    {
+      "name": "Michael Keane",
+      "votes": 90,
+      "percentage": 3
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 627,
+      "percentage": 20
+    },
+    {
+      "name": "James Garner",
+      "votes": 266,
+      "percentage": 8
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 103,
+      "percentage": 3
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 188,
+      "percentage": 6
+    },
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 14,
+      "percentage": 1
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Robert Lynch Sánchez",
+      "votes": 54,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-03-21T19:24:30Z",
+  "season": "2025-2026"
+}

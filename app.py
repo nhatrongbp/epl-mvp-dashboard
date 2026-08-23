@@ -2,6 +2,7 @@ import streamlit as st
 import json
 import pandas as pd
 import os
+import glob
 
 LOGO_DIR = "assets"
 
@@ -9,7 +10,14 @@ def get_logo_path(team):
     path = os.path.join(LOGO_DIR, f"{team}.png")
     return path if os.path.exists(path) else os.path.join(LOGO_DIR, "NONE.png")
 
-DATA_FILE = "data/players.json"
+PLAYERS_DIR = "data/players"
+
+def get_seasons():
+    files = glob.glob(os.path.join(PLAYERS_DIR, "*.json"))
+    return sorted(os.path.splitext(os.path.basename(f))[0] for f in files)
+
+def fmt_season(season):
+    return season.replace("-", "/")
 
 st.set_page_config(page_title="MVP Predictor", layout="wide")
 
@@ -17,8 +25,8 @@ st.set_page_config(page_title="MVP Predictor", layout="wide")
 # LOAD DATA
 # =========================
 @st.cache_data
-def load_data():
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
+def load_data(season):
+    with open(os.path.join(PLAYERS_DIR, f"{season}.json"), "r", encoding="utf-8") as f:
         data = json.load(f)
 
     rows = []
@@ -40,15 +48,28 @@ def load_data():
     return pd.DataFrame(rows)
 
 
-df = load_data()
+seasons = get_seasons()
+if not seasons:
+    st.error("No season data found in data/players/. Run build_db.py first.")
+    st.stop()
 
 # =========================
-# SIDEBAR FILTER
+# SIDEBAR SEASON FILTER
 # =========================
 with st.sidebar:
     col1, col2, col3 = st.columns([1,2,1])
     with col2:
         logo = st.image(get_logo_path("ARS"), width=200)
+
+st.sidebar.title("📅 Season")
+selected_season = st.sidebar.selectbox(
+    "Season",
+    seasons,
+    index=0,
+    format_func=fmt_season
+)
+
+df = load_data(selected_season)
 
 st.sidebar.title("🔍 Filter")
 
@@ -82,7 +103,7 @@ team_df = team_df.sort_values(by=sort_column, ascending=ascending)
 # =========================
 st.title("⚽ MVP Predictor Dashboard")
 
-st.subheader(f"📊 Team: {selected_team}")
+st.subheader(f"📊 Season {fmt_season(selected_season)} — Team: {selected_team}")
 
 # Highlight top player
 if not team_df.empty:

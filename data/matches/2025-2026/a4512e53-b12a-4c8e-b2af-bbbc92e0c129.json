@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562101",
+  "config_id": "a4512e53-b12a-4c8e-b2af-bbbc92e0c129",
+  "name": "MOTM: Fulham vs Chelsea 2026-01-07 19:30:00",
+  "teamA": "Fulham",
+  "teamB": "Chelsea",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Sander Berge",
+      "votes": 193,
+      "percentage": 4
+    },
+    {
+      "name": "Harry Wilson",
+      "votes": 3636,
+      "percentage": 67
+    },
+    {
+      "name": "Raúl Jiménez Rodríguez",
+      "votes": 298,
+      "percentage": 5
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "votes": 65,
+      "percentage": 1
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 76,
+      "percentage": 1
+    },
+    {
+      "name": "Liam Delap",
+      "votes": 323,
+      "percentage": 6
+    },
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 155,
+      "percentage": 3
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 101,
+      "percentage": 2
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 169,
+      "percentage": 3
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "votes": 447,
+      "percentage": 8
+    }
+  ],
+  "start_at_iso": "2026-01-07T21:29:00Z",
+  "season": "2025-2026"
+}

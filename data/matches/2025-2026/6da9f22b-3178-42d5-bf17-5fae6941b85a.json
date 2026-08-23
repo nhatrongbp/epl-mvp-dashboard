@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561995",
+  "config_id": "6da9f22b-3178-42d5-bf17-5fae6941b85a",
+  "name": "MOTM: Aston Villa vs Bournemouth 2025-11-09 14:00:00",
+  "teamA": "Aston Villa",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Emiliano Buendía Stati",
+      "votes": 363,
+      "percentage": 41
+    },
+    {
+      "name": "Emiliano Martínez Romero",
+      "votes": 238,
+      "percentage": 27
+    },
+    {
+      "name": "Amadou Onana",
+      "votes": 114,
+      "percentage": 13
+    },
+    {
+      "name": "Ross Barkley",
+      "votes": 29,
+      "percentage": 3
+    },
+    {
+      "name": "Lucas Digne",
+      "votes": 46,
+      "percentage": 5
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 26,
+      "percentage": 3
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 26,
+      "percentage": 3
+    },
+    {
+      "name": "Justin Kluivert",
+      "votes": 22,
+      "percentage": 3
+    },
+    {
+      "name": "Tyler Adams",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Veljko Milosavljevic",
+      "votes": 11,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-11-09T15:57:55Z",
+  "season": "2025-2026"
+}

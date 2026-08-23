@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562096",
+  "config_id": "990085a8-0cfc-4283-afef-68c7942eca3a",
+  "name": "MOTM: Arsenal vs Liverpool 2026-01-08 20:00:00",
+  "teamA": "Arsenal",
+  "teamB": "Liverpool",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 5708,
+      "percentage": 35
+    },
+    {
+      "name": "William Saliba",
+      "votes": 409,
+      "percentage": 2
+    },
+    {
+      "name": "Jurriën Timber",
+      "votes": 1935,
+      "percentage": 12
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 2010,
+      "percentage": 12
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 770,
+      "percentage": 5
+    },
+    {
+      "name": "Alisson Becker",
+      "votes": 2061,
+      "percentage": 13
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 1080,
+      "percentage": 7
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 256,
+      "percentage": 2
+    },
+    {
+      "name": "Virgil van Dijk",
+      "votes": 768,
+      "percentage": 5
+    },
+    {
+      "name": "Conor Bradley",
+      "votes": 1199,
+      "percentage": 7
+    }
+  ],
+  "start_at_iso": "2026-01-08T21:55:30Z",
+  "season": "2025-2026"
+}

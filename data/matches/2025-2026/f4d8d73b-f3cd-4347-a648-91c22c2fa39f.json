@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562265",
+  "config_id": "f4d8d73b-f3cd-4347-a648-91c22c2fa39f",
+  "name": "MOTM: Brighton and Hove Albion vs Manchester United 2026-05-24 16:00:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Manchester United",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Bart Verbruggen",
+      "votes": 70,
+      "percentage": 1
+    },
+    {
+      "name": "Mats Wieffer",
+      "votes": 1,
+      "percentage": 0
+    },
+    {
+      "name": "Pascal Groß",
+      "votes": 28,
+      "percentage": 1
+    },
+    {
+      "name": "Jack Hinshelwood",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Solly March",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Patrick Dorgu",
+      "votes": 529,
+      "percentage": 7
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 7021,
+      "percentage": 90
+    },
+    {
+      "name": "Amad Diallo",
+      "votes": 26,
+      "percentage": 0
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 100,
+      "percentage": 1
+    },
+    {
+      "name": "Lisandro Martínez",
+      "votes": 20,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-05-24T16:57:15Z",
+  "season": "2025-2026"
+}

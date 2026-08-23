@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562170",
+  "config_id": "65a890ec-ae26-4dc8-97fb-2b7c09c20d35",
+  "name": "MOTM: Leeds United vs Manchester City 2026-02-28 17:30:00",
+  "teamA": "Leeds United",
+  "teamB": "Manchester City",
+  "mvp_index": 9,
+  "players": [
+    {
+      "name": "Anton Stach",
+      "votes": 115,
+      "percentage": 1
+    },
+    {
+      "name": "Karl Darlow",
+      "votes": 65,
+      "percentage": 1
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 12,
+      "percentage": 0
+    },
+    {
+      "name": "Joe Rodon",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 37,
+      "percentage": 1
+    },
+    {
+      "name": "Rayan Aït-Nouri",
+      "votes": 615,
+      "percentage": 7
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 305,
+      "percentage": 4
+    },
+    {
+      "name": "Rúben dos Santos Gato Alves Dias",
+      "votes": 107,
+      "percentage": 1
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 1085,
+      "percentage": 13
+    },
+    {
+      "name": "Antoine Semenyo",
+      "votes": 5956,
+      "percentage": 72
+    }
+  ],
+  "start_at_iso": "2026-02-28T19:26:05Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562142",
+  "config_id": "5a8946c2-5f0e-4ca6-881f-7b345b3a1d98",
+  "name": "MOTM: Manchester United vs Tottenham Hotspur 2026-02-07 12:30:00",
+  "teamA": "Manchester United",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Diogo Dalot Teixeira",
+      "votes": 733,
+      "percentage": 4
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 14948,
+      "percentage": 76
+    },
+    {
+      "name": "Lisandro Martínez",
+      "votes": 151,
+      "percentage": 1
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 3239,
+      "percentage": 17
+    },
+    {
+      "name": "Harry Maguire",
+      "votes": 211,
+      "percentage": 1
+    },
+    {
+      "name": "Guglielmo Vicario",
+      "votes": 231,
+      "percentage": 1
+    },
+    {
+      "name": "Xavi Simons",
+      "votes": 48,
+      "percentage": 0
+    },
+    {
+      "name": "Archie Gray",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Pape Matar Sarr",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "Conor Gallagher",
+      "votes": 41,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-02-07T14:26:40Z",
+  "season": "2025-2026"
+}

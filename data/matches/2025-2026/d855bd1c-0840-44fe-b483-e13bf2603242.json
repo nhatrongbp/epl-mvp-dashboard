@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562184",
+  "config_id": "d855bd1c-0840-44fe-b483-e13bf2603242",
+  "name": "MOTM: Wolverhampton Wanderers vs Liverpool 2026-03-03 20:15:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Liverpool",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "André Trindade da Costa Neto",
+      "votes": 1368,
+      "percentage": 34
+    },
+    {
+      "name": "José Malheiro de Sá",
+      "votes": 479,
+      "percentage": 12
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 373,
+      "percentage": 10
+    },
+    {
+      "name": "David Møller Wolfe",
+      "votes": 35,
+      "percentage": 1
+    },
+    {
+      "name": "Jackson Tchatchoua",
+      "votes": 48,
+      "percentage": 1
+    },
+    {
+      "name": "Mohamed Salah",
+      "votes": 819,
+      "percentage": 21
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 647,
+      "percentage": 16
+    },
+    {
+      "name": "Jeremie Frimpong",
+      "votes": 37,
+      "percentage": 1
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 85,
+      "percentage": 2
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 91,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-03-03T22:11:10Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561926",
+  "config_id": "96043191-2618-46cd-9782-4b45afa3b184",
+  "name": "MOTM: Arsenal vs Nottingham Forest 2025-09-13 12:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Martín Zubimendi Ibáñez",
+      "votes": 2216,
+      "percentage": 65
+    },
+    {
+      "name": "Jurriën Timber",
+      "votes": 189,
+      "percentage": 6
+    },
+    {
+      "name": "Cristhian Mosquera",
+      "votes": 56,
+      "percentage": 2
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 228,
+      "percentage": 7
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "votes": 620,
+      "percentage": 18
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 36,
+      "percentage": 1
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Dan Ndoye",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Murillo Costa dos Santos",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Chris Wood",
+      "votes": 31,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-09-13T13:28:04Z",
+  "season": "2025-2026"
+}

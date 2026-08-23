@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562014",
+  "config_id": "721bd665-fef6-4515-9a01-ac864f975789",
+  "name": "MOTM: Wolverhampton Wanderers vs Crystal Palace 2025-11-22 15:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Crystal Palace",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "André Trindade da Costa Neto",
+      "votes": 37,
+      "percentage": 1
+    },
+    {
+      "name": "Emmanuel Agbadou",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Jean-Ricner Bellegarde",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Sam Johnstone",
+      "votes": 17,
+      "percentage": 1
+    },
+    {
+      "name": "Daniel Muñoz Mejía",
+      "votes": 2630,
+      "percentage": 74
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 395,
+      "percentage": 11
+    },
+    {
+      "name": "Yéremy Pino Santos",
+      "votes": 134,
+      "percentage": 4
+    },
+    {
+      "name": "Chris Richards",
+      "votes": 189,
+      "percentage": 5
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 114,
+      "percentage": 3
+    }
+  ],
+  "start_at_iso": "2025-11-22T16:52:15Z",
+  "season": "2025-2026"
+}

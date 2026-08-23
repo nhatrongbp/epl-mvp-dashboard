@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561910",
+  "config_id": "8046d07e-9a9e-4d66-beca-20f64161d828",
+  "name": "MOTM: Everton vs Brighton and Hove Albion 2025-08-24 14:00:00",
+  "teamA": "Everton",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Jordan Pickford",
+      "votes": 680,
+      "percentage": 35
+    },
+    {
+      "name": "Jack Grealish",
+      "votes": 708,
+      "percentage": 37
+    },
+    {
+      "name": "James Garner",
+      "votes": 20,
+      "percentage": 1
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 399,
+      "percentage": 20
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 87,
+      "percentage": 4
+    },
+    {
+      "name": "Yankuba Minteh",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Mats Wieffer",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Matt O'Riley",
+      "votes": 10,
+      "percentage": 1
+    },
+    {
+      "name": "Lewis Dunk",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Mitoma Kaoru",
+      "votes": 28,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-08-24T14:58:32Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562180",
+  "config_id": "e2aee170-5a13-4df4-8795-91ae865cd9e6",
+  "name": "MOTM: Leeds United vs Sunderland 2026-03-03 19:30:00",
+  "teamA": "Leeds United",
+  "teamB": "Sunderland",
+  "mvp_index": 9,
+  "players": [
+    {
+      "name": "Anton Stach",
+      "votes": 182,
+      "percentage": 12
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 40,
+      "percentage": 3
+    },
+    {
+      "name": "James Justin",
+      "votes": 19,
+      "percentage": 1
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "Joe Rodon",
+      "votes": 57,
+      "percentage": 4
+    },
+    {
+      "name": "Melker Ellborg",
+      "votes": 207,
+      "percentage": 13
+    },
+    {
+      "name": "Trai Hume",
+      "votes": 30,
+      "percentage": 2
+    },
+    {
+      "name": "Daniel Ballard",
+      "votes": 301,
+      "percentage": 20
+    },
+    {
+      "name": "Habib Diarra",
+      "votes": 290,
+      "percentage": 19
+    },
+    {
+      "name": "Omar Alderete",
+      "votes": 377,
+      "percentage": 25
+    }
+  ],
+  "start_at_iso": "2026-03-03T21:34:12Z",
+  "season": "2025-2026"
+}

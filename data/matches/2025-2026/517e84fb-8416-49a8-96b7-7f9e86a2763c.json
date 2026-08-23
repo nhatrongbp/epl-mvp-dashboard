@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562242",
+  "config_id": "517e84fb-8416-49a8-96b7-7f9e86a2763c",
+  "name": "MOTM: Manchester United vs Liverpool 2026-05-03 15:30:00",
+  "teamA": "Manchester United",
+  "teamB": "Liverpool",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Kobbie Mainoo",
+      "votes": 4378,
+      "percentage": 36
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 4639,
+      "percentage": 38
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 456,
+      "percentage": 4
+    },
+    {
+      "name": "Benjamin Sesko",
+      "votes": 200,
+      "percentage": 1
+    },
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 224,
+      "percentage": 2
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 2217,
+      "percentage": 18
+    },
+    {
+      "name": "Cody Gakpo",
+      "votes": 78,
+      "percentage": 1
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Curtis Jones",
+      "votes": 30,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-05-03T16:26:40Z",
+  "season": "2025-2026"
+}

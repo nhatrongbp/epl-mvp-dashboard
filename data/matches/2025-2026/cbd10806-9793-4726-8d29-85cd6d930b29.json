@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562063",
+  "config_id": "cbd10806-9793-4726-8d29-85cd6d930b29",
+  "name": "MOTM: Tottenham Hotspur vs Liverpool 2025-12-20 17:30:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Liverpool",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Richarlison de Andrade",
+      "votes": 752,
+      "percentage": 7
+    },
+    {
+      "name": "Djed Spence",
+      "votes": 166,
+      "percentage": 2
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Archie Gray",
+      "votes": 56,
+      "percentage": 1
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 2877,
+      "percentage": 27
+    },
+    {
+      "name": "Hugo Ekitiké",
+      "votes": 5391,
+      "percentage": 51
+    },
+    {
+      "name": "Alexander Isak",
+      "votes": 565,
+      "percentage": 5
+    },
+    {
+      "name": "Virgil van Dijk",
+      "votes": 525,
+      "percentage": 5
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 156,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2025-12-20T19:32:05Z",
+  "season": "2025-2026"
+}

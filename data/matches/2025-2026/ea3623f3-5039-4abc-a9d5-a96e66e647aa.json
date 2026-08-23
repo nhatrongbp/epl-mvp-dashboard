@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562197",
+  "config_id": "ea3623f3-5039-4abc-a9d5-a96e66e647aa",
+  "name": "MOTM: Brighton and Hove Albion vs Liverpool 2026-03-21 12:30:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Liverpool",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Danny Welbeck",
+      "votes": 2062,
+      "percentage": 62
+    },
+    {
+      "name": "Diego Gómez Amarilla",
+      "votes": 34,
+      "percentage": 1
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 83,
+      "percentage": 3
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 140,
+      "percentage": 4
+    },
+    {
+      "name": "Jack Hinshelwood",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 110,
+      "percentage": 3
+    },
+    {
+      "name": "Curtis Jones",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 114,
+      "percentage": 3
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 181,
+      "percentage": 6
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 556,
+      "percentage": 17
+    }
+  ],
+  "start_at_iso": "2026-03-21T14:43:55Z",
+  "season": "2025-2026"
+}

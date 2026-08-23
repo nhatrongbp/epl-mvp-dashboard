@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562231",
+  "config_id": "9c51b5d9-10e0-4c57-9619-78f58bb8c61c",
+  "name": "MOTM: Manchester United vs Brentford 2026-04-27 20:00:00",
+  "teamA": "Manchester United",
+  "teamB": "Brentford",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 4335,
+      "percentage": 45
+    },
+    {
+      "name": "Benjamin Sesko",
+      "votes": 325,
+      "percentage": 3
+    },
+    {
+      "name": "Harry Maguire",
+      "votes": 157,
+      "percentage": 2
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 4266,
+      "percentage": 44
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "votes": 422,
+      "percentage": 5
+    },
+    {
+      "name": "Mathias Jensen",
+      "votes": 82,
+      "percentage": 1
+    },
+    {
+      "name": "Mikkel Damsgaard",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Yehor Yarmoliuk",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Reiss Nelson",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Sepp van den Berg",
+      "votes": 8,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-04-27T20:53:50Z",
+  "season": "2025-2026"
+}

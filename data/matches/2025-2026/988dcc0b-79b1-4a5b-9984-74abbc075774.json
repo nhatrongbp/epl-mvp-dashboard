@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562001",
+  "config_id": "988dcc0b-79b1-4a5b-9984-74abbc075774",
+  "name": "MOTM: Nottingham Forest vs Leeds United 2025-11-09 14:00:00",
+  "teamA": "Nottingham Forest",
+  "teamB": "Leeds United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 331,
+      "percentage": 51
+    },
+    {
+      "name": "Omari Hutchinson",
+      "votes": 46,
+      "percentage": 7
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 133,
+      "percentage": 21
+    },
+    {
+      "name": "Neco Williams",
+      "votes": 36,
+      "percentage": 6
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "votes": 27,
+      "percentage": 4
+    },
+    {
+      "name": "Lukas Nmecha",
+      "votes": 28,
+      "percentage": 4
+    },
+    {
+      "name": "Brenden Aaronson",
+      "votes": 10,
+      "percentage": 2
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 11,
+      "percentage": 2
+    },
+    {
+      "name": "Sean Longstaff",
+      "votes": 14,
+      "percentage": 2
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 7,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-11-09T15:59:21Z",
+  "season": "2025-2026"
+}

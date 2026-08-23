@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562044",
+  "config_id": "1c894a26-7e37-488a-be11-113d59c182c4",
+  "name": "MOTM: Wolverhampton Wanderers vs Manchester United 2025-12-08 20:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Manchester United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Jean-Ricner Bellegarde",
+      "votes": 73,
+      "percentage": 1
+    },
+    {
+      "name": "Emmanuel Agbadou",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "André Trindade da Costa Neto",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Jhon Arias",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Toti Gomes",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 8023,
+      "percentage": 71
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 2042,
+      "percentage": 18
+    },
+    {
+      "name": "Amad Diallo",
+      "votes": 128,
+      "percentage": 1
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 201,
+      "percentage": 2
+    },
+    {
+      "name": "Mason Mount",
+      "votes": 828,
+      "percentage": 7
+    }
+  ],
+  "start_at_iso": "2025-12-08T21:58:15Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562106",
+  "config_id": "b7fc7be5-cdc1-4b49-bfab-7f0c3f628939",
+  "name": "MOTM: Brighton and Hove Albion vs Bournemouth 2026-01-19 20:00:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Charalampos Kostoulas",
+      "votes": 384,
+      "percentage": 29
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 342,
+      "percentage": 26
+    },
+    {
+      "name": "Pascal Groß",
+      "votes": 29,
+      "percentage": 2
+    },
+    {
+      "name": "Brajan Gruda",
+      "votes": 8,
+      "percentage": 1
+    },
+    {
+      "name": "Ferdi Kadıoğlu",
+      "votes": 19,
+      "percentage": 2
+    },
+    {
+      "name": "Lewis Cook",
+      "votes": 57,
+      "percentage": 4
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 104,
+      "percentage": 8
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 319,
+      "percentage": 24
+    },
+    {
+      "name": "Amine Adli",
+      "votes": 27,
+      "percentage": 2
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 24,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-01-19T22:01:55Z",
+  "season": "2025-2026"
+}

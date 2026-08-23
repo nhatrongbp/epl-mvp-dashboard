@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561913",
+  "config_id": "9774c59c-0c78-463c-8bf2-7ea4e8b66008",
+  "name": "MOTM: Newcastle United vs Liverpool 2025-08-25 20:00:00",
+  "teamA": "Newcastle United",
+  "teamB": "Liverpool",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "William Osula",
+      "votes": 132,
+      "percentage": 2
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 495,
+      "percentage": 8
+    },
+    {
+      "name": "Tino Livramento",
+      "votes": 55,
+      "percentage": 1
+    },
+    {
+      "name": "Harvey Barnes",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Hugo Ekitiké",
+      "votes": 1482,
+      "percentage": 24
+    },
+    {
+      "name": "Cody Gakpo",
+      "votes": 964,
+      "percentage": 16
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 283,
+      "percentage": 5
+    },
+    {
+      "name": "Rio Ngumoha",
+      "votes": 1390,
+      "percentage": 22
+    },
+    {
+      "name": "Mohamed Salah",
+      "votes": 1369,
+      "percentage": 22
+    }
+  ],
+  "start_at_iso": "2025-08-25T21:07:55Z",
+  "season": "2025-2026"
+}

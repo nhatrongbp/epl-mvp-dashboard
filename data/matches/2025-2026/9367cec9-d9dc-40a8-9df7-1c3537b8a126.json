@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562102",
+  "config_id": "9367cec9-d9dc-40a8-9df7-1c3537b8a126",
+  "name": "MOTM: Manchester City vs Brighton and Hove Albion 2026-01-07 19:30:00",
+  "teamA": "Manchester City",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Jérémy Doku",
+      "votes": 320,
+      "percentage": 4
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 6109,
+      "percentage": 76
+    },
+    {
+      "name": "Nico González Iglesias",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "votes": 174,
+      "percentage": 2
+    },
+    {
+      "name": "Phil Foden",
+      "votes": 464,
+      "percentage": 6
+    },
+    {
+      "name": "Mitoma Kaoru",
+      "votes": 832,
+      "percentage": 10
+    },
+    {
+      "name": "Jack Hinshelwood",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Yasin Ayari",
+      "votes": 26,
+      "percentage": 0
+    },
+    {
+      "name": "Ferdi Kadıoğlu",
+      "votes": 65,
+      "percentage": 1
+    },
+    {
+      "name": "Pascal Groß",
+      "votes": 32,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2026-01-07T21:26:10Z",
+  "season": "2025-2026"
+}

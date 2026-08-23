@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562171",
+  "config_id": "962bb6d1-b0b3-4faf-9f6c-3633da1234b5",
+  "name": "MOTM: Liverpool vs West Ham United 2026-02-28 15:00:00",
+  "teamA": "Liverpool",
+  "teamB": "West Ham United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Hugo Ekitiké",
+      "votes": 6951,
+      "percentage": 69
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 386,
+      "percentage": 4
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 245,
+      "percentage": 3
+    },
+    {
+      "name": "Virgil van Dijk",
+      "votes": 2013,
+      "percentage": 20
+    },
+    {
+      "name": "Jeremie Frimpong",
+      "votes": 99,
+      "percentage": 1
+    },
+    {
+      "name": "Tomáš Souček",
+      "votes": 116,
+      "percentage": 1
+    },
+    {
+      "name": "Valentín Castellanos",
+      "votes": 22,
+      "percentage": 0
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 151,
+      "percentage": 2
+    },
+    {
+      "name": "Mateus Gonçalo Espanha Fernandes",
+      "votes": 28,
+      "percentage": 0
+    },
+    {
+      "name": "El Hadji Malick Diouf",
+      "votes": 36,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-02-28T16:57:25Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562229",
+  "config_id": "3b05f098-f461-4a27-8b52-4301fb56af68",
+  "name": "MOTM: Fulham vs Aston Villa 2026-04-25 12:30:00",
+  "teamA": "Fulham",
+  "teamB": "Aston Villa",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Joachim Andersen",
+      "votes": 572,
+      "percentage": 33
+    },
+    {
+      "name": "Ryan Sessegnon",
+      "votes": 589,
+      "percentage": 34
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 160,
+      "percentage": 9
+    },
+    {
+      "name": "Calvin Bassey",
+      "votes": 62,
+      "percentage": 4
+    },
+    {
+      "name": "Saša Lukić",
+      "votes": 29,
+      "percentage": 2
+    },
+    {
+      "name": "Emiliano Martínez Romero",
+      "votes": 154,
+      "percentage": 9
+    },
+    {
+      "name": "John McGinn",
+      "votes": 39,
+      "percentage": 2
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Matty Cash",
+      "votes": 87,
+      "percentage": 5
+    },
+    {
+      "name": "Emiliano Buendía Stati",
+      "votes": 19,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2026-04-25T13:21:40Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562179",
+  "config_id": "fa22b5ff-ffaf-49ae-b0f7-221c8bfa6e9d",
+  "name": "MOTM: Fulham vs West Ham United 2026-03-04 19:30:00",
+  "teamA": "Fulham",
+  "teamB": "West Ham United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Alex Iwobi",
+      "votes": 322,
+      "percentage": 10
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Antonee Robinson",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Kenny Tete",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Tom Cairney",
+      "votes": 28,
+      "percentage": 1
+    },
+    {
+      "name": "Crysencio Summerville",
+      "votes": 1878,
+      "percentage": 57
+    },
+    {
+      "name": "Mads Hermansen",
+      "votes": 200,
+      "percentage": 6
+    },
+    {
+      "name": "Jean-Clair Todibo",
+      "votes": 31,
+      "percentage": 1
+    },
+    {
+      "name": "Aaron Wan-Bissaka",
+      "votes": 127,
+      "percentage": 4
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 651,
+      "percentage": 20
+    }
+  ],
+  "start_at_iso": "2026-03-04T21:27:45Z",
+  "season": "2025-2026"
+}

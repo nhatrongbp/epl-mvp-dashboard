@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562129",
+  "config_id": "fb49a5b9-a8da-4687-bfd7-4ef7803109e0",
+  "name": "MOTM: Liverpool vs Newcastle United 2026-01-31 20:00:00",
+  "teamA": "Liverpool",
+  "teamB": "Newcastle United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Hugo Ekitiké",
+      "votes": 5709,
+      "percentage": 50
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 3100,
+      "percentage": 27
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 1949,
+      "percentage": 17
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 330,
+      "percentage": 3
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 56,
+      "percentage": 1
+    },
+    {
+      "name": "Anthony Gordon",
+      "votes": 160,
+      "percentage": 2
+    },
+    {
+      "name": "Anthony Elanga",
+      "votes": 36,
+      "percentage": 0
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Joe Willock",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Harvey Barnes",
+      "votes": 38,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-01-31T21:57:10Z",
+  "season": "2025-2026"
+}

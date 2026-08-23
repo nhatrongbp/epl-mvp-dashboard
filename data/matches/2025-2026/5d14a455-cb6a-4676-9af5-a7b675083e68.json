@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562128",
+  "config_id": "5d14a455-cb6a-4676-9af5-a7b675083e68",
+  "name": "MOTM: Leeds United vs Arsenal 2026-01-31 15:00:00",
+  "teamA": "Leeds United",
+  "teamB": "Arsenal",
+  "mvp_index": 8,
+  "players": [
+    {
+      "name": "Anton Stach",
+      "votes": 105,
+      "percentage": 1
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 41,
+      "percentage": 1
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Sean Longstaff",
+      "votes": 33,
+      "percentage": 0
+    },
+    {
+      "name": "Ilia Gruev",
+      "votes": 28,
+      "percentage": 0
+    },
+    {
+      "name": "Martín Zubimendi Ibáñez",
+      "votes": 1504,
+      "percentage": 15
+    },
+    {
+      "name": "Noni Madueke",
+      "votes": 1470,
+      "percentage": 15
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "votes": 1024,
+      "percentage": 11
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 5243,
+      "percentage": 54
+    },
+    {
+      "name": "Gabriel Fernando de Jesus",
+      "votes": 310,
+      "percentage": 3
+    }
+  ],
+  "start_at_iso": "2026-01-31T16:53:40Z",
+  "season": "2025-2026"
+}

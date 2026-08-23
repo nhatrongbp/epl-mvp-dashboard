@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562232",
+  "config_id": "b470cd69-0de2-42f7-a4a8-93cabe5d6678",
+  "name": "MOTM: Sunderland vs Nottingham Forest 2026-04-24 20:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Granit Xhaka",
+      "votes": 59,
+      "percentage": 1
+    },
+    {
+      "name": "Enzo Le Fée",
+      "votes": 31,
+      "percentage": 1
+    },
+    {
+      "name": "Noah Sadiki",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Habib Diarra",
+      "votes": 9,
+      "percentage": 0
+    },
+    {
+      "name": "Chris Rigg",
+      "votes": 17,
+      "percentage": 1
+    },
+    {
+      "name": "Igor Jesus Maciel da Cruz",
+      "votes": 555,
+      "percentage": 13
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 3413,
+      "percentage": 78
+    },
+    {
+      "name": "Chris Wood",
+      "votes": 135,
+      "percentage": 3
+    },
+    {
+      "name": "Ola Aina",
+      "votes": 58,
+      "percentage": 1
+    },
+    {
+      "name": "Matz Sels",
+      "votes": 97,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-04-24T20:56:05Z",
+  "season": "2025-2026"
+}

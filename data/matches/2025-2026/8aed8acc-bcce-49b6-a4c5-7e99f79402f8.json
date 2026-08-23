@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561907",
+  "config_id": "8aed8acc-bcce-49b6-a4c5-7e99f79402f8",
+  "name": "MOTM: Brentford vs Aston Villa 2025-08-23 15:00:00",
+  "teamA": "Brentford",
+  "teamB": "Aston Villa",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Dango Ouattara",
+      "votes": 362,
+      "percentage": 58
+    },
+    {
+      "name": "Michael Kayode",
+      "votes": 26,
+      "percentage": 4
+    },
+    {
+      "name": "Nathan Collins",
+      "votes": 49,
+      "percentage": 8
+    },
+    {
+      "name": "Keane Lewis-Potter",
+      "votes": 20,
+      "percentage": 3
+    },
+    {
+      "name": "Sepp van den Berg",
+      "votes": 25,
+      "percentage": 4
+    },
+    {
+      "name": "Matty Cash",
+      "votes": 66,
+      "percentage": 11
+    },
+    {
+      "name": "Emiliano Martínez Romero",
+      "votes": 26,
+      "percentage": 4
+    },
+    {
+      "name": "John McGinn",
+      "votes": 13,
+      "percentage": 2
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 24,
+      "percentage": 4
+    },
+    {
+      "name": "Amadou Onana",
+      "votes": 12,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2025-08-23T16:02:12Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562026",
+  "config_id": "b9a2ec43-b6fa-462d-9320-d06e3b315d66",
+  "name": "MOTM: Arsenal vs Brentford 2025-12-03 19:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Brentford",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Benjamin White",
+      "votes": 1383,
+      "percentage": 19
+    },
+    {
+      "name": "Mikel Merino Zazón",
+      "votes": 2591,
+      "percentage": 36
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "votes": 884,
+      "percentage": 12
+    },
+    {
+      "name": "Piero Hincapié",
+      "votes": 172,
+      "percentage": 2
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 1806,
+      "percentage": 25
+    },
+    {
+      "name": "Ethan Pinnock",
+      "votes": 84,
+      "percentage": 1
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 180,
+      "percentage": 3
+    },
+    {
+      "name": "Vitaly Janelt",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Dango Ouattara",
+      "votes": 49,
+      "percentage": 1
+    },
+    {
+      "name": "Sepp van den Berg",
+      "votes": 41,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-12-03T21:26:05Z",
+  "season": "2025-2026"
+}

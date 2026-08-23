@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562221",
+  "config_id": "bd4132e0-caf5-4408-ab9b-063066a7f605",
+  "name": "MOTM: Manchester City vs Arsenal 2026-04-19 16:30:00",
+  "teamA": "Manchester City",
+  "teamB": "Arsenal",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Rayan Cherki",
+      "votes": 3272,
+      "percentage": 29
+    },
+    {
+      "name": "Nico O'Reilly",
+      "votes": 2554,
+      "percentage": 22
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 5057,
+      "percentage": 44
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 143,
+      "percentage": 1
+    },
+    {
+      "name": "Rodrigo 'Rodri' Hernandez Cascante",
+      "votes": 57,
+      "percentage": 1
+    },
+    {
+      "name": "Kai Havertz",
+      "votes": 251,
+      "percentage": 2
+    },
+    {
+      "name": "Martin Ødegaard",
+      "votes": 36,
+      "percentage": 0
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 101,
+      "percentage": 1
+    },
+    {
+      "name": "William Saliba",
+      "votes": 27,
+      "percentage": 0
+    },
+    {
+      "name": "Martín Zubimendi Ibáñez",
+      "votes": 14,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-04-19T17:26:00Z",
+  "season": "2025-2026"
+}

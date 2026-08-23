@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562181",
+  "config_id": "af6961dc-80bb-4a1d-b47e-90a209e92c07",
+  "name": "MOTM: Manchester City vs Nottingham Forest 2026-03-04 19:30:00",
+  "teamA": "Manchester City",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Rodrigo 'Rodri' Hernandez Cascante",
+      "votes": 424,
+      "percentage": 6
+    },
+    {
+      "name": "Antoine Semenyo",
+      "votes": 5029,
+      "percentage": 67
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 205,
+      "percentage": 3
+    },
+    {
+      "name": "Rayan Aït-Nouri",
+      "votes": 106,
+      "percentage": 1
+    },
+    {
+      "name": "Bernardo Mota Veiga de Carvalho e Silva",
+      "votes": 31,
+      "percentage": 0
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 1291,
+      "percentage": 17
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 414,
+      "percentage": 6
+    },
+    {
+      "name": "Igor Jesus Maciel da Cruz",
+      "votes": 25,
+      "percentage": 0
+    },
+    {
+      "name": "Nicolás Domínguez",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Callum Hudson-Odoi",
+      "votes": 30,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-03-04T21:30:35Z",
+  "season": "2025-2026"
+}

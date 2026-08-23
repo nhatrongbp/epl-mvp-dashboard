@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562200",
+  "config_id": "8b10ba2e-b79c-427d-b032-1d379153054e",
+  "name": "MOTM: Leeds United vs Brentford 2026-03-21 20:00:00",
+  "teamA": "Leeds United",
+  "teamB": "Brentford",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Jaka Bijol",
+      "votes": 144,
+      "percentage": 6
+    },
+    {
+      "name": "Karl Darlow",
+      "votes": 119,
+      "percentage": 5
+    },
+    {
+      "name": "James Justin",
+      "votes": 56,
+      "percentage": 2
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 51,
+      "percentage": 2
+    },
+    {
+      "name": "Joe Rodon",
+      "votes": 191,
+      "percentage": 8
+    },
+    {
+      "name": "Ethan Pinnock",
+      "votes": 146,
+      "percentage": 6
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 1230,
+      "percentage": 52
+    },
+    {
+      "name": "Keane Lewis-Potter",
+      "votes": 167,
+      "percentage": 7
+    },
+    {
+      "name": "Nathan Collins",
+      "votes": 132,
+      "percentage": 6
+    },
+    {
+      "name": "Sepp van den Berg",
+      "votes": 132,
+      "percentage": 6
+    }
+  ],
+  "start_at_iso": "2026-03-21T21:58:20Z",
+  "season": "2025-2026"
+}

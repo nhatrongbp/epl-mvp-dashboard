@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562083",
+  "config_id": "942e5cce-8ec5-4e71-97bc-3dc68106a97c",
+  "name": "MOTM: Sunderland vs Manchester City 2026-01-01 20:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Manchester City",
+  "mvp_index": 9,
+  "players": [
+    {
+      "name": "Nordi Mukiele",
+      "votes": 1141,
+      "percentage": 15
+    },
+    {
+      "name": "Robin Roefs",
+      "votes": 1091,
+      "percentage": 14
+    },
+    {
+      "name": "Omar Alderete",
+      "votes": 546,
+      "percentage": 7
+    },
+    {
+      "name": "Dennis Cirkin",
+      "votes": 45,
+      "percentage": 1
+    },
+    {
+      "name": "Granit Xhaka",
+      "votes": 846,
+      "percentage": 11
+    },
+    {
+      "name": "Nathan Aké",
+      "votes": 346,
+      "percentage": 4
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 504,
+      "percentage": 6
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "votes": 1066,
+      "percentage": 14
+    },
+    {
+      "name": "Rúben dos Santos Gato Alves Dias",
+      "votes": 409,
+      "percentage": 5
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 1757,
+      "percentage": 23
+    }
+  ],
+  "start_at_iso": "2026-01-01T21:56:05Z",
+  "season": "2025-2026"
+}

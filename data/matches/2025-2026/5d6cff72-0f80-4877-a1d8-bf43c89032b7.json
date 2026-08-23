@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562116",
+  "config_id": "5d6cff72-0f80-4877-a1d8-bf43c89032b7",
+  "name": "MOTM: Arsenal vs Manchester United 2026-01-25 16:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Manchester United",
+  "mvp_index": 7,
+  "players": [
+    {
+      "name": "Mikel Merino Zazón",
+      "votes": 203,
+      "percentage": 1
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 728,
+      "percentage": 5
+    },
+    {
+      "name": "Bukayo Saka",
+      "votes": 289,
+      "percentage": 2
+    },
+    {
+      "name": "Martin Ødegaard",
+      "votes": 35,
+      "percentage": 0
+    },
+    {
+      "name": "Leandro Trossard",
+      "votes": 31,
+      "percentage": 0
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 2345,
+      "percentage": 17
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 2726,
+      "percentage": 19
+    },
+    {
+      "name": "Patrick Dorgu",
+      "votes": 4731,
+      "percentage": 34
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 2775,
+      "percentage": 20
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "votes": 277,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-01-25T18:25:55Z",
+  "season": "2025-2026"
+}

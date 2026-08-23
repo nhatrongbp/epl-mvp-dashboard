@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562035",
+  "config_id": "e058625a-d1f8-4205-9aa3-953d21fc33c4",
+  "name": "MOTM: Bournemouth vs Chelsea 2025-12-06 15:00:00",
+  "teamA": "Bournemouth",
+  "teamB": "Chelsea",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Đorđe Petrović",
+      "votes": 575,
+      "percentage": 12
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 150,
+      "percentage": 3
+    },
+    {
+      "name": "Marcos Senesi Barón",
+      "votes": 648,
+      "percentage": 13
+    },
+    {
+      "name": "Adam Smith",
+      "votes": 66,
+      "percentage": 1
+    },
+    {
+      "name": "Bafodé Diakité",
+      "votes": 57,
+      "percentage": 1
+    },
+    {
+      "name": "Robert Lynch Sánchez",
+      "votes": 1560,
+      "percentage": 32
+    },
+    {
+      "name": "Wesley Fofana",
+      "votes": 170,
+      "percentage": 3
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "votes": 878,
+      "percentage": 18
+    },
+    {
+      "name": "Malo Gusto",
+      "votes": 109,
+      "percentage": 2
+    },
+    {
+      "name": "Reece James",
+      "votes": 739,
+      "percentage": 15
+    }
+  ],
+  "start_at_iso": "2025-12-06T16:54:45Z",
+  "season": "2025-2026"
+}

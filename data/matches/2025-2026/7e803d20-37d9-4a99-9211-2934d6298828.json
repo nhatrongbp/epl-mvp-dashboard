@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562073",
+  "config_id": "7e803d20-37d9-4a99-9211-2934d6298828",
+  "name": "MOTM: Sunderland vs Leeds United 2025-12-28 14:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Leeds United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Simon Adingra",
+      "votes": 319,
+      "percentage": 7
+    },
+    {
+      "name": "Granit Xhaka",
+      "votes": 572,
+      "percentage": 13
+    },
+    {
+      "name": "Robin Roefs",
+      "votes": 368,
+      "percentage": 8
+    },
+    {
+      "name": "Chris Rigg",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Nordi Mukiele",
+      "votes": 307,
+      "percentage": 7
+    },
+    {
+      "name": "Dominic Calvert-Lewin",
+      "votes": 2563,
+      "percentage": 57
+    },
+    {
+      "name": "Brenden Aaronson",
+      "votes": 185,
+      "percentage": 4
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 150,
+      "percentage": 3
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 14,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2025-12-28T15:56:15Z",
+  "season": "2025-2026"
+}

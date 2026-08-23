@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562058",
+  "config_id": "cba02dbf-df8f-4b4f-b4fd-f7ef6552cd4b",
+  "name": "MOTM: Everton vs Arsenal 2025-12-20 20:00:00",
+  "teamA": "Everton",
+  "teamB": "Arsenal",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Tim Iroegbunam",
+      "votes": 94,
+      "percentage": 1
+    },
+    {
+      "name": "James Garner",
+      "votes": 38,
+      "percentage": 0
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 126,
+      "percentage": 2
+    },
+    {
+      "name": "Michael Keane",
+      "votes": 38,
+      "percentage": 0
+    },
+    {
+      "name": "Carlos Alcaraz Durán",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 4218,
+      "percentage": 51
+    },
+    {
+      "name": "Piero Hincapié",
+      "votes": 622,
+      "percentage": 8
+    },
+    {
+      "name": "Jurriën Timber",
+      "votes": 1579,
+      "percentage": 19
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 1209,
+      "percentage": 15
+    },
+    {
+      "name": "William Saliba",
+      "votes": 305,
+      "percentage": 4
+    }
+  ],
+  "start_at_iso": "2025-12-20T22:00:40Z",
+  "season": "2025-2026"
+}

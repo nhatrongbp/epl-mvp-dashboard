@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562205",
+  "config_id": "e61db762-016e-46cd-93c2-89dfcc857065",
+  "name": "MOTM: Arsenal vs Bournemouth 2026-04-11 12:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Bournemouth",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Declan Rice",
+      "votes": 422,
+      "percentage": 14
+    },
+    {
+      "name": "Martín Zubimendi Ibáñez",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "Benjamin White",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 543,
+      "percentage": 18
+    },
+    {
+      "name": "William Saliba",
+      "votes": 40,
+      "percentage": 1
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 1211,
+      "percentage": 40
+    },
+    {
+      "name": "Junior Kroupi",
+      "votes": 501,
+      "percentage": 17
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 41,
+      "percentage": 1
+    },
+    {
+      "name": "James Hill",
+      "votes": 178,
+      "percentage": 6
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 65,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-04-11T13:24:40Z",
+  "season": "2025-2026"
+}

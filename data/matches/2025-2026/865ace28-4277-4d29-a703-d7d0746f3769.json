@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562218",
+  "config_id": "865ace28-4277-4d29-a703-d7d0746f3769",
+  "name": "MOTM: Crystal Palace vs West Ham United 2026-04-20 20:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "West Ham United",
+  "mvp_index": 3,
+  "players": [
+    {
+      "name": "Maxence Lacroix",
+      "votes": 217,
+      "percentage": 17
+    },
+    {
+      "name": "Jaydee Canvot",
+      "votes": 49,
+      "percentage": 4
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 65,
+      "percentage": 5
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 254,
+      "percentage": 20
+    },
+    {
+      "name": "Chris Richards",
+      "votes": 79,
+      "percentage": 6
+    },
+    {
+      "name": "Axel Disasi",
+      "votes": 157,
+      "percentage": 13
+    },
+    {
+      "name": "Konstantinos Mavropanos",
+      "votes": 236,
+      "percentage": 19
+    },
+    {
+      "name": "Mads Hermansen",
+      "votes": 67,
+      "percentage": 5
+    },
+    {
+      "name": "Kyle Walker-Peters",
+      "votes": 27,
+      "percentage": 2
+    },
+    {
+      "name": "El Hadji Malick Diouf",
+      "votes": 106,
+      "percentage": 9
+    }
+  ],
+  "start_at_iso": "2026-04-20T20:54:55Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562235",
+  "config_id": "5a8c44cd-c101-4aa7-a41f-f14a89d6ba61",
+  "name": "MOTM: Bournemouth vs Crystal Palace 2026-05-03 14:00:00",
+  "teamA": "Bournemouth",
+  "teamB": "Crystal Palace",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Marcos Senesi Barón",
+      "votes": 1432,
+      "percentage": 56
+    },
+    {
+      "name": "James Hill",
+      "votes": 515,
+      "percentage": 20
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 259,
+      "percentage": 10
+    },
+    {
+      "name": "Álex Jiménez Sánchez",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Rayan Vitor Simplício Rocha",
+      "votes": 247,
+      "percentage": 10
+    },
+    {
+      "name": "Justin Devenny",
+      "votes": 11,
+      "percentage": 1
+    },
+    {
+      "name": "Jørgen Strand Larsen",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Chadi Riad Dnanou",
+      "votes": 8,
+      "percentage": 0
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Jefferson Lerma Solís",
+      "votes": 16,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2026-05-03T14:55:50Z",
+  "season": "2025-2026"
+}

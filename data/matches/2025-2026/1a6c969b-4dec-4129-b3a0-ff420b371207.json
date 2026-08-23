@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562139",
+  "config_id": "1a6c969b-4dec-4129-b3a0-ff420b371207",
+  "name": "MOTM: Fulham vs Everton 2026-02-07 15:00:00",
+  "teamA": "Fulham",
+  "teamB": "Everton",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Alex Iwobi",
+      "votes": 148,
+      "percentage": 5
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 45,
+      "percentage": 2
+    },
+    {
+      "name": "Raúl Jiménez Rodríguez",
+      "votes": 117,
+      "percentage": 4
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "votes": 70,
+      "percentage": 2
+    },
+    {
+      "name": "Ryan Sessegnon",
+      "votes": 37,
+      "percentage": 1
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 1575,
+      "percentage": 53
+    },
+    {
+      "name": "James Garner",
+      "votes": 492,
+      "percentage": 17
+    },
+    {
+      "name": "Michael Keane",
+      "votes": 239,
+      "percentage": 8
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 185,
+      "percentage": 6
+    },
+    {
+      "name": "Harrison Armstrong",
+      "votes": 74,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-02-07T16:56:05Z",
+  "season": "2025-2026"
+}

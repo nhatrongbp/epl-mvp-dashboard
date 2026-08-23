@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562046",
+  "config_id": "3a12d32f-442c-4116-b998-087ec4d24ea8",
+  "name": "MOTM: Brentford vs Leeds United 2025-12-14 16:30:00",
+  "teamA": "Brentford",
+  "teamB": "Leeds United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Jordan Henderson",
+      "votes": 986,
+      "percentage": 35
+    },
+    {
+      "name": "Michael Kayode",
+      "votes": 125,
+      "percentage": 4
+    },
+    {
+      "name": "Aaron Hickey",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Keane Lewis-Potter",
+      "votes": 22,
+      "percentage": 1
+    },
+    {
+      "name": "Sepp van den Berg",
+      "votes": 138,
+      "percentage": 5
+    },
+    {
+      "name": "Dominic Calvert-Lewin",
+      "votes": 1337,
+      "percentage": 47
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 43,
+      "percentage": 1
+    },
+    {
+      "name": "Wilfried Gnonto",
+      "votes": 47,
+      "percentage": 2
+    },
+    {
+      "name": "Jayden Bogle",
+      "votes": 34,
+      "percentage": 1
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 76,
+      "percentage": 3
+    }
+  ],
+  "start_at_iso": "2025-12-14T18:27:30Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562098",
+  "config_id": "d8fc554d-766d-4f85-a12c-5e06c19068eb",
+  "name": "MOTM: Burnley vs Manchester United 2026-01-07 20:15:00",
+  "teamA": "Burnley",
+  "teamB": "Manchester United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Jaidon Anthony",
+      "votes": 424,
+      "percentage": 7
+    },
+    {
+      "name": "Bashir Humphreys",
+      "votes": 53,
+      "percentage": 1
+    },
+    {
+      "name": "Marcus Edwards",
+      "votes": 33,
+      "percentage": 0
+    },
+    {
+      "name": "Martin Dúbravka",
+      "votes": 299,
+      "percentage": 5
+    },
+    {
+      "name": "Maxime Estève",
+      "votes": 49,
+      "percentage": 1
+    },
+    {
+      "name": "Benjamin Sesko",
+      "votes": 4165,
+      "percentage": 67
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 333,
+      "percentage": 5
+    },
+    {
+      "name": "Patrick Dorgu",
+      "votes": 752,
+      "percentage": 12
+    },
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 94,
+      "percentage": 1
+    },
+    {
+      "name": "Manuel Ugarte Ribeiro",
+      "votes": 42,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2026-01-07T22:11:00Z",
+  "season": "2025-2026"
+}

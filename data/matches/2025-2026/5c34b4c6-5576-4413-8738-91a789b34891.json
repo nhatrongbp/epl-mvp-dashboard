@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561996",
+  "config_id": "5c34b4c6-5576-4413-8738-91a789b34891",
+  "name": "MOTM: Brentford vs Newcastle United 2025-11-09 14:00:00",
+  "teamA": "Brentford",
+  "teamB": "Newcastle United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Igor Thiago Nascimento Rodrigues",
+      "votes": 895,
+      "percentage": 68
+    },
+    {
+      "name": "Kevin Schade",
+      "votes": 53,
+      "percentage": 4
+    },
+    {
+      "name": "Michael Kayode",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Yehor Yarmoliuk",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Dango Ouattara",
+      "votes": 11,
+      "percentage": 1
+    },
+    {
+      "name": "Harvey Barnes",
+      "votes": 32,
+      "percentage": 3
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 45,
+      "percentage": 3
+    },
+    {
+      "name": "Nick Pope",
+      "votes": 42,
+      "percentage": 3
+    },
+    {
+      "name": "Jacob Ramsey",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Nick Woltemade",
+      "votes": 220,
+      "percentage": 17
+    }
+  ],
+  "start_at_iso": "2025-11-09T16:03:11Z",
+  "season": "2025-2026"
+}

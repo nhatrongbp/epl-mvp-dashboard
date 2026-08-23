@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562178",
+  "config_id": "cc908a59-0834-4f98-9f6e-165eda044244",
+  "name": "MOTM: Everton vs Burnley 2026-03-03 19:30:00",
+  "teamA": "Everton",
+  "teamB": "Burnley",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "James Tarkowski",
+      "votes": 1786,
+      "percentage": 45
+    },
+    {
+      "name": "James Garner",
+      "votes": 569,
+      "percentage": 14
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 1343,
+      "percentage": 34
+    },
+    {
+      "name": "Vitalii Mykolenko",
+      "votes": 67,
+      "percentage": 2
+    },
+    {
+      "name": "Jarrad Branthwaite",
+      "votes": 72,
+      "percentage": 2
+    },
+    {
+      "name": "Jaidon Anthony",
+      "votes": 38,
+      "percentage": 1
+    },
+    {
+      "name": "Lesley Ugochukwu",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Kyle Walker",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Martin Dúbravka",
+      "votes": 80,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-03-03T21:30:35Z",
+  "season": "2025-2026"
+}

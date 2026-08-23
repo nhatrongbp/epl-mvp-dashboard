@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561968",
+  "config_id": "16c819b8-cc08-4234-991d-471e2947774b",
+  "name": "MOTM: Fulham vs Arsenal 2025-10-18 17:30:00",
+  "teamA": "Fulham",
+  "teamB": "Arsenal",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Bernd Leno",
+      "votes": 125,
+      "percentage": 2
+    },
+    {
+      "name": "Alex Iwobi",
+      "votes": 29,
+      "percentage": 0
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Timothy Castagne",
+      "votes": 9,
+      "percentage": 0
+    },
+    {
+      "name": "Jorge Cuenca Barreno",
+      "votes": 15,
+      "percentage": 0
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 2995,
+      "percentage": 41
+    },
+    {
+      "name": "Bukayo Saka",
+      "votes": 2296,
+      "percentage": 31
+    },
+    {
+      "name": "Leandro Trossard",
+      "votes": 879,
+      "percentage": 12
+    },
+    {
+      "name": "William Saliba",
+      "votes": 183,
+      "percentage": 3
+    },
+    {
+      "name": "Jurriën Timber",
+      "votes": 768,
+      "percentage": 11
+    }
+  ],
+  "start_at_iso": "2025-10-18T18:32:00Z",
+  "season": "2025-2026"
+}

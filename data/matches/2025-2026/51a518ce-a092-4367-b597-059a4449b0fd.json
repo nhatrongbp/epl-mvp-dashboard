@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562047",
+  "config_id": "51a518ce-a092-4367-b597-059a4449b0fd",
+  "name": "MOTM: Burnley vs Fulham 2025-12-13 17:30:00",
+  "teamA": "Burnley",
+  "teamB": "Fulham",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Lesley Ugochukwu",
+      "votes": 84,
+      "percentage": 2
+    },
+    {
+      "name": "Josh Cullen",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Jacob Bruun Larsen",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Oliver Sonne",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 8,
+      "percentage": 0
+    },
+    {
+      "name": "Harry Wilson",
+      "votes": 3698,
+      "percentage": 85
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "votes": 196,
+      "percentage": 4
+    },
+    {
+      "name": "Calvin Bassey",
+      "votes": 128,
+      "percentage": 3
+    },
+    {
+      "name": "Samuel Chukwueze",
+      "votes": 115,
+      "percentage": 3
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 88,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2025-12-13T19:25:45Z",
+  "season": "2025-2026"
+}

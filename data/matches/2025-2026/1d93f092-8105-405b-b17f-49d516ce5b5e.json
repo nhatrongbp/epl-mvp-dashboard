@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562233",
+  "config_id": "1d93f092-8105-405b-b17f-49d516ce5b5e",
+  "name": "MOTM: West Ham United vs Everton 2026-04-25 15:00:00",
+  "teamA": "West Ham United",
+  "teamB": "Everton",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Tomáš Souček",
+      "votes": 331,
+      "percentage": 9
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 2512,
+      "percentage": 65
+    },
+    {
+      "name": "Callum Wilson",
+      "votes": 282,
+      "percentage": 7
+    },
+    {
+      "name": "El Hadji Malick Diouf",
+      "votes": 48,
+      "percentage": 1
+    },
+    {
+      "name": "Kyle Walker-Peters",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 436,
+      "percentage": 11
+    },
+    {
+      "name": "James Garner",
+      "votes": 57,
+      "percentage": 2
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 139,
+      "percentage": 4
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 50,
+      "percentage": 1
+    },
+    {
+      "name": "Dwight McNeil",
+      "votes": 5,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-04-25T15:58:40Z",
+  "season": "2025-2026"
+}

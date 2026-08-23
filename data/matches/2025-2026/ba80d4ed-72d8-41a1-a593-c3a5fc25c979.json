@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562134",
+  "config_id": "ba80d4ed-72d8-41a1-a593-c3a5fc25c979",
+  "name": "MOTM: Wolverhampton Wanderers vs Bournemouth 2026-01-31 15:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Bournemouth",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Hwang Hee-chan",
+      "votes": 93,
+      "percentage": 3
+    },
+    {
+      "name": "André Trindade da Costa Neto",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Mateus Mané",
+      "votes": 213,
+      "percentage": 7
+    },
+    {
+      "name": "José Malheiro de Sá",
+      "votes": 38,
+      "percentage": 1
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 670,
+      "percentage": 21
+    },
+    {
+      "name": "Junior Kroupi",
+      "votes": 1603,
+      "percentage": 49
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 407,
+      "percentage": 12
+    },
+    {
+      "name": "Adam Smith",
+      "votes": 61,
+      "percentage": 2
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 134,
+      "percentage": 4
+    }
+  ],
+  "start_at_iso": "2026-01-31T16:52:20Z",
+  "season": "2025-2026"
+}

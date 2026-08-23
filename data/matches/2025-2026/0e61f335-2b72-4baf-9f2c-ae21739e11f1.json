@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562090",
+  "config_id": "0e61f335-2b72-4baf-9f2c-ae21739e11f1",
+  "name": "MOTM: Leeds United vs Manchester United 2026-01-04 12:30:00",
+  "teamA": "Leeds United",
+  "teamB": "Manchester United",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Brenden Aaronson",
+      "votes": 1355,
+      "percentage": 14
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 132,
+      "percentage": 1
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 274,
+      "percentage": 3
+    },
+    {
+      "name": "Ilia Gruev",
+      "votes": 34,
+      "percentage": 0
+    },
+    {
+      "name": "Jaka Bijol",
+      "votes": 93,
+      "percentage": 1
+    },
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 650,
+      "percentage": 7
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 6168,
+      "percentage": 66
+    },
+    {
+      "name": "Manuel Ugarte Ribeiro",
+      "votes": 96,
+      "percentage": 1
+    },
+    {
+      "name": "Lisandro Martínez",
+      "votes": 194,
+      "percentage": 2
+    },
+    {
+      "name": "Joshua Zirkzee",
+      "votes": 418,
+      "percentage": 5
+    }
+  ],
+  "start_at_iso": "2026-01-04T14:21:50Z",
+  "season": "2025-2026"
+}

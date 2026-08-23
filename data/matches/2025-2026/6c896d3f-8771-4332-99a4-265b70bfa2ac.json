@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561951",
+  "config_id": "6c896d3f-8771-4332-99a4-265b70bfa2ac",
+  "name": "MOTM: Manchester City vs Burnley 2025-09-27 15:00:00",
+  "teamA": "Manchester City",
+  "teamB": "Burnley",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Jérémy Doku",
+      "votes": 1035,
+      "percentage": 10
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 8355,
+      "percentage": 83
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 161,
+      "percentage": 2
+    },
+    {
+      "name": "Nico González Iglesias",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "Tijjani Reijnders",
+      "votes": 342,
+      "percentage": 3
+    },
+    {
+      "name": "Jaidon Anthony",
+      "votes": 107,
+      "percentage": 1
+    },
+    {
+      "name": "Josh Cullen",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Josh Laurent",
+      "votes": 8,
+      "percentage": 0
+    },
+    {
+      "name": "Martin Dúbravka",
+      "votes": 51,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-09-27T15:55:00Z",
+  "season": "2025-2026"
+}

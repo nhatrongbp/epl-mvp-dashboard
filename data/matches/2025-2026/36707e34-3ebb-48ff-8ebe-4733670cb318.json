@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561970",
+  "config_id": "36707e34-3ebb-48ff-8ebe-4733670cb318",
+  "name": "MOTM: Manchester City vs Everton 2025-10-18 15:00:00",
+  "teamA": "Manchester City",
+  "teamB": "Everton",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Erling Haaland",
+      "votes": 4698,
+      "percentage": 95
+    },
+    {
+      "name": "Nico O'Reilly",
+      "votes": 87,
+      "percentage": 2
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 12,
+      "percentage": 0
+    },
+    {
+      "name": "Nathan Aké",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Rúben dos Santos Gato Alves Dias",
+      "votes": 24,
+      "percentage": 0
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 116,
+      "percentage": 2
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 44,
+      "percentage": 1
+    },
+    {
+      "name": "Idrissa Gana Gueye",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 5,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2025-10-18T15:56:20Z",
+  "season": "2025-2026"
+}

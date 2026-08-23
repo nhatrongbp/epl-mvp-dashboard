@@ -3,6 +3,11 @@ import requests
 import os
 import json
 import time
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+from seasons import get_season
 
 # =========================
 # CONFIG
@@ -63,6 +68,9 @@ def transform_match(event):
     config_id = event["id"]
     match_id = event["custom_fields"]["all"]["optaId"]
 
+    start_at_iso = event.get("start_at_iso")
+    season = get_season(start_at_iso) if start_at_iso else None
+
     try:
         raw = fetch_match_detail(config_id)
     except Exception as e:
@@ -99,6 +107,8 @@ def transform_match(event):
     return {
         "opta_id": match_id,
         "config_id": config_id,
+        "start_at_iso": start_at_iso,
+        "season": season,
         "name": raw["config"]["name"],
         "teamA": raw["timeline"][0]["custom_fields"]["all"]["teamA"],
         "teamB": raw["timeline"][0]["custom_fields"]["all"]["teamB"],
@@ -111,16 +121,22 @@ def transform_match(event):
 # SAVE FILE
 # =========================
 def save_match(match_data):
+    season = match_data.get("season") or "unknown"
+    season_dir = os.path.join(OUTPUT_DIR, season)
+    os.makedirs(season_dir, exist_ok=True)
+
     match_id = match_data["config_id"] or match_data["match_id"]
-    path = os.path.join(OUTPUT_DIR, f"{match_id}.json")
+    path = os.path.join(season_dir, f"{match_id}.json")
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump(match_data, f, ensure_ascii=False, indent=2)
 
 
 def file_exists(event):
-    file_id = event.get("optaId") or event["id"]
-    path = os.path.join(OUTPUT_DIR, f"{file_id}.json")
+    file_id = event["id"]
+    start_at_iso = event.get("start_at_iso")
+    season = get_season(start_at_iso) if start_at_iso else "unknown"
+    path = os.path.join(OUTPUT_DIR, season, f"{file_id}.json")
     return os.path.exists(path)
 
 

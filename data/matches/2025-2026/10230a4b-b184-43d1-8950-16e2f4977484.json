@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562161",
+  "config_id": "10230a4b-b184-43d1-8950-16e2f4977484",
+  "name": "MOTM: Nottingham Forest vs Liverpool 2026-02-22 14:00:00",
+  "teamA": "Nottingham Forest",
+  "teamB": "Liverpool",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Elliot Anderson",
+      "votes": 393,
+      "percentage": 7
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "votes": 87,
+      "percentage": 2
+    },
+    {
+      "name": "Murillo Costa dos Santos",
+      "votes": 33,
+      "percentage": 1
+    },
+    {
+      "name": "Callum Hudson-Odoi",
+      "votes": 25,
+      "percentage": 0
+    },
+    {
+      "name": "Neco Williams",
+      "votes": 73,
+      "percentage": 1
+    },
+    {
+      "name": "Virgil van Dijk",
+      "votes": 2060,
+      "percentage": 36
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 2400,
+      "percentage": 42
+    },
+    {
+      "name": "Alisson Becker",
+      "votes": 292,
+      "percentage": 5
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 220,
+      "percentage": 4
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 99,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-02-22T15:59:15Z",
+  "season": "2025-2026"
+}

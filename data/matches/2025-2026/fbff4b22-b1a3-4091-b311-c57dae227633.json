@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562185",
+  "config_id": "fbff4b22-b1a3-4091-b311-c57dae227633",
+  "name": "MOTM: Arsenal vs Everton 2026-03-14 17:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Everton",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "William Saliba",
+      "votes": 1491,
+      "percentage": 14
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "votes": 3284,
+      "percentage": 32
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 3409,
+      "percentage": 33
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "votes": 383,
+      "percentage": 4
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 1563,
+      "percentage": 15
+    },
+    {
+      "name": "Michael Keane",
+      "votes": 100,
+      "percentage": 1
+    },
+    {
+      "name": "Idrissa Gana Gueye",
+      "votes": 34,
+      "percentage": 0
+    },
+    {
+      "name": "Tim Iroegbunam",
+      "votes": 28,
+      "percentage": 0
+    },
+    {
+      "name": "James Garner",
+      "votes": 68,
+      "percentage": 1
+    },
+    {
+      "name": "Jake O'Brien",
+      "votes": 28,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-03-14T19:29:05Z",
+  "season": "2025-2026"
+}

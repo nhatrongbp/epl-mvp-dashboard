@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561986",
+  "config_id": "dcf4e2a6-eecc-4840-8d1e-35b1444cb43f",
+  "name": "MOTM: Burnley vs Arsenal 2025-11-01 15:00:00",
+  "teamA": "Burnley",
+  "teamB": "Arsenal",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Axel Tuanzebe",
+      "votes": 42,
+      "percentage": 0
+    },
+    {
+      "name": "Martin Dúbravka",
+      "votes": 65,
+      "percentage": 1
+    },
+    {
+      "name": "Maxime Estève",
+      "votes": 25,
+      "percentage": 0
+    },
+    {
+      "name": "Josh Cullen",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 4111,
+      "percentage": 36
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 4746,
+      "percentage": 42
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "votes": 1795,
+      "percentage": 16
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "votes": 447,
+      "percentage": 4
+    },
+    {
+      "name": "William Saliba",
+      "votes": 123,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-11-01T16:57:20Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562196",
+  "config_id": "f000c326-e87f-4b11-87ca-8a5ca1cc67b2",
+  "name": "MOTM: Aston Villa vs West Ham United 2026-03-22 14:15:00",
+  "teamA": "Aston Villa",
+  "teamB": "West Ham United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Ollie Watkins",
+      "votes": 931,
+      "percentage": 40
+    },
+    {
+      "name": "John McGinn",
+      "votes": 432,
+      "percentage": 19
+    },
+    {
+      "name": "Lucas Digne",
+      "votes": 72,
+      "percentage": 3
+    },
+    {
+      "name": "Pau Torres",
+      "votes": 30,
+      "percentage": 1
+    },
+    {
+      "name": "Emiliano Martínez Romero",
+      "votes": 533,
+      "percentage": 23
+    },
+    {
+      "name": "Konstantinos Mavropanos",
+      "votes": 100,
+      "percentage": 4
+    },
+    {
+      "name": "Mateus Gonçalo Espanha Fernandes",
+      "votes": 22,
+      "percentage": 1
+    },
+    {
+      "name": "Pablo Felipe Pereira de Jesus",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 188,
+      "percentage": 8
+    },
+    {
+      "name": "Tomáš Souček",
+      "votes": 15,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2026-03-22T16:09:50Z",
+  "season": "2025-2026"
+}

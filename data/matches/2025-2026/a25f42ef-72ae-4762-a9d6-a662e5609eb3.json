@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562081",
+  "config_id": "a25f42ef-72ae-4762-a9d6-a662e5609eb3",
+  "name": "MOTM: Manchester United vs Wolverhampton Wanderers 2025-12-30 20:15:00",
+  "teamA": "Manchester United",
+  "teamB": "Wolverhampton Wanderers",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Joshua Zirkzee",
+      "votes": 1342,
+      "percentage": 31
+    },
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 316,
+      "percentage": 7
+    },
+    {
+      "name": "Luke Shaw",
+      "votes": 168,
+      "percentage": 4
+    },
+    {
+      "name": "Manuel Ugarte Ribeiro",
+      "votes": 57,
+      "percentage": 1
+    },
+    {
+      "name": "Ayden Heaven",
+      "votes": 663,
+      "percentage": 15
+    },
+    {
+      "name": "José Malheiro de Sá",
+      "votes": 1108,
+      "percentage": 25
+    },
+    {
+      "name": "Ladislav Krejcí",
+      "votes": 528,
+      "percentage": 12
+    },
+    {
+      "name": "Jhon Arias",
+      "votes": 69,
+      "percentage": 2
+    },
+    {
+      "name": "Hugo Bueno López",
+      "votes": 39,
+      "percentage": 1
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 65,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2025-12-30T22:08:20Z",
+  "season": "2025-2026"
+}

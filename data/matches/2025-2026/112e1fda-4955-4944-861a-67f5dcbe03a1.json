@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561964",
+  "config_id": "112e1fda-4955-4944-861a-67f5dcbe03a1",
+  "name": "MOTM: Wolverhampton Wanderers vs Brighton and Hove Albion 2025-10-05 14:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Hugo Bueno López",
+      "votes": 177,
+      "percentage": 11
+    },
+    {
+      "name": "Jhon Arias",
+      "votes": 41,
+      "percentage": 3
+    },
+    {
+      "name": "Sam Johnstone",
+      "votes": 71,
+      "percentage": 5
+    },
+    {
+      "name": "Marshall Munetsi",
+      "votes": 30,
+      "percentage": 2
+    },
+    {
+      "name": "Ladislav Krejcí",
+      "votes": 80,
+      "percentage": 5
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 575,
+      "percentage": 37
+    },
+    {
+      "name": "Yasin Ayari",
+      "votes": 43,
+      "percentage": 3
+    },
+    {
+      "name": "Yankuba Minteh",
+      "votes": 347,
+      "percentage": 23
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 148,
+      "percentage": 10
+    },
+    {
+      "name": "Ferdi Kadıoğlu",
+      "votes": 29,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-10-05T14:55:10Z",
+  "season": "2025-2026"
+}

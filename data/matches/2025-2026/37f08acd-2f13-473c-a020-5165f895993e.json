@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561985",
+  "config_id": "37f08acd-2f13-473c-a020-5165f895993e",
+  "name": "MOTM: Brighton and Hove Albion vs Leeds United 2025-11-01 15:00:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Leeds United",
+  "mvp_index": 3,
+  "players": [
+    {
+      "name": "Diego Gómez Amarilla",
+      "votes": 1285,
+      "percentage": 36
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 169,
+      "percentage": 5
+    },
+    {
+      "name": "Mats Wieffer",
+      "votes": 45,
+      "percentage": 1
+    },
+    {
+      "name": "Danny Welbeck",
+      "votes": 1740,
+      "percentage": 48
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 166,
+      "percentage": 5
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 61,
+      "percentage": 2
+    },
+    {
+      "name": "Noah Okafor",
+      "votes": 41,
+      "percentage": 1
+    },
+    {
+      "name": "Tanaka Ao",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Lucas Estella Perri",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 42,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-11-01T16:55:50Z",
+  "season": "2025-2026"
+}

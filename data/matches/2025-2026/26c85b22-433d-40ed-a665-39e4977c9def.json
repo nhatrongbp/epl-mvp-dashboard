@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561906",
+  "config_id": "26c85b22-433d-40ed-a665-39e4977c9def",
+  "name": "MOTM: Arsenal vs Leeds United 2025-08-23 17:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Leeds United",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Jurriën Timber",
+      "votes": 1562,
+      "percentage": 37
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "votes": 2118,
+      "percentage": 52
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "votes": 168,
+      "percentage": 4
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 138,
+      "percentage": 3
+    },
+    {
+      "name": "William Saliba",
+      "votes": 130,
+      "percentage": 3
+    },
+    {
+      "name": "Ilia Gruev",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Daniel James",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "Wilfried Gnonto",
+      "votes": 15,
+      "percentage": 0
+    },
+    {
+      "name": "Brenden Aaronson",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 9,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2025-08-23T18:28:49Z",
+  "season": "2025-2026"
+}

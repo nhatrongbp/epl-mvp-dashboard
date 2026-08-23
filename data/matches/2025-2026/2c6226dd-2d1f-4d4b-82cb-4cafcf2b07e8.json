@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561976",
+  "config_id": "2c6226dd-2d1f-4d4b-82cb-4cafcf2b07e8",
+  "name": "MOTM: Arsenal vs Crystal Palace 2025-10-26 14:00:00",
+  "teamA": "Arsenal",
+  "teamB": "Crystal Palace",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 79,
+      "percentage": 40
+    },
+    {
+      "name": "Eberechi Eze",
+      "votes": 73,
+      "percentage": 37
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 28,
+      "percentage": 14
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 7,
+      "percentage": 4
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "votes": 9,
+      "percentage": 5
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 1,
+      "percentage": 0
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Ismaïla Sarr",
+      "votes": 1,
+      "percentage": 0
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 1,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2025-10-26T15:55:45Z",
+  "season": "2025-2026"
+}

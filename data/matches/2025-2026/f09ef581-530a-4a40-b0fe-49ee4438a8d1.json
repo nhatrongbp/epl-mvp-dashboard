@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562022",
+  "config_id": "f09ef581-530a-4a40-b0fe-49ee4438a8d1",
+  "name": "MOTM: Sunderland vs Bournemouth 2025-11-29 15:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Enzo Le Fée",
+      "votes": 559,
+      "percentage": 29
+    },
+    {
+      "name": "Brian Brobbey",
+      "votes": 225,
+      "percentage": 12
+    },
+    {
+      "name": "Bertrand Traoré",
+      "votes": 84,
+      "percentage": 4
+    },
+    {
+      "name": "Granit Xhaka",
+      "votes": 468,
+      "percentage": 24
+    },
+    {
+      "name": "Reinildo Mandava",
+      "votes": 47,
+      "percentage": 2
+    },
+    {
+      "name": "Tyler Adams",
+      "votes": 144,
+      "percentage": 7
+    },
+    {
+      "name": "Amine Adli",
+      "votes": 38,
+      "percentage": 2
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 52,
+      "percentage": 3
+    },
+    {
+      "name": "Marcos Senesi Barón",
+      "votes": 313,
+      "percentage": 16
+    }
+  ],
+  "start_at_iso": "2025-11-29T17:06:45Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562065",
+  "config_id": "1a71ae88-f08b-479d-a1d0-6f62916bb2b0",
+  "name": "MOTM: Arsenal vs Brighton and Hove Albion 2025-12-27 15:00:00",
+  "teamA": "Arsenal",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Martin Ødegaard",
+      "votes": 2299,
+      "percentage": 27
+    },
+    {
+      "name": "Bukayo Saka",
+      "votes": 2597,
+      "percentage": 30
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 3081,
+      "percentage": 36
+    },
+    {
+      "name": "Martín Zubimendi Ibáñez",
+      "votes": 66,
+      "percentage": 1
+    },
+    {
+      "name": "William Saliba",
+      "votes": 133,
+      "percentage": 1
+    },
+    {
+      "name": "Diego Gómez Amarilla",
+      "votes": 148,
+      "percentage": 2
+    },
+    {
+      "name": "Yasin Ayari",
+      "votes": 33,
+      "percentage": 0
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 67,
+      "percentage": 1
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 50,
+      "percentage": 1
+    },
+    {
+      "name": "Yankuba Minteh",
+      "votes": 68,
+      "percentage": 1
+    }
+  ],
+  "start_at_iso": "2025-12-27T16:54:40Z",
+  "season": "2025-2026"
+}

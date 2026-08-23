@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562209",
+  "config_id": "5f81046a-d75c-4fb1-80fb-cf713fd5211b",
+  "name": "MOTM: Crystal Palace vs Newcastle United 2026-04-12 14:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Newcastle United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Jean-Philippe Mateta",
+      "votes": 1147,
+      "percentage": 76
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 55,
+      "percentage": 4
+    },
+    {
+      "name": "Yéremy Pino Santos",
+      "votes": 11,
+      "percentage": 1
+    },
+    {
+      "name": "Jefferson Lerma Solís",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "Daniel Muñoz Mejía",
+      "votes": 78,
+      "percentage": 5
+    },
+    {
+      "name": "William Osula",
+      "votes": 67,
+      "percentage": 4
+    },
+    {
+      "name": "Lewis Miley",
+      "votes": 21,
+      "percentage": 1
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Aaron Ramsdale",
+      "votes": 25,
+      "percentage": 2
+    },
+    {
+      "name": "Lewis Hall",
+      "votes": 75,
+      "percentage": 5
+    }
+  ],
+  "start_at_iso": "2026-04-12T14:58:35Z",
+  "season": "2025-2026"
+}

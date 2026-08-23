@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561997",
+  "config_id": "d1e33f85-7d16-4bae-a310-db072ee23cc9",
+  "name": "MOTM: Chelsea vs Wolverhampton Wanderers 2025-11-08 20:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Wolverhampton Wanderers",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Malo Gusto",
+      "votes": 470,
+      "percentage": 7
+    },
+    {
+      "name": "Alejandro Garnacho Ferreyra",
+      "votes": 2774,
+      "percentage": 39
+    },
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 3191,
+      "percentage": 44
+    },
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 559,
+      "percentage": 8
+    },
+    {
+      "name": "Wesley Fofana",
+      "votes": 68,
+      "percentage": 1
+    },
+    {
+      "name": "Sam Johnstone",
+      "votes": 59,
+      "percentage": 1
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Jean-Ricner Bellegarde",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Hwang Hee-chan",
+      "votes": 15,
+      "percentage": 0
+    },
+    {
+      "name": "Jørgen Strand Larsen",
+      "votes": 29,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2025-11-08T21:55:40Z",
+  "season": "2025-2026"
+}

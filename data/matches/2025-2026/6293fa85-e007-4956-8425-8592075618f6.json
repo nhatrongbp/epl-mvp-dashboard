@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562089",
+  "config_id": "6293fa85-e007-4956-8425-8592075618f6",
+  "name": "MOTM: Fulham vs Liverpool 2026-01-04 15:15:00",
+  "teamA": "Fulham",
+  "teamB": "Liverpool",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Harrison Reed",
+      "votes": 1786,
+      "percentage": 20
+    },
+    {
+      "name": "Harry Wilson",
+      "votes": 2923,
+      "percentage": 32
+    },
+    {
+      "name": "Raúl Jiménez Rodríguez",
+      "votes": 100,
+      "percentage": 1
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "votes": 67,
+      "percentage": 1
+    },
+    {
+      "name": "Tom Cairney",
+      "votes": 32,
+      "percentage": 0
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 3154,
+      "percentage": 35
+    },
+    {
+      "name": "Conor Bradley",
+      "votes": 245,
+      "percentage": 3
+    },
+    {
+      "name": "Curtis Jones",
+      "votes": 45,
+      "percentage": 0
+    },
+    {
+      "name": "Cody Gakpo",
+      "votes": 409,
+      "percentage": 4
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 369,
+      "percentage": 4
+    }
+  ],
+  "start_at_iso": "2026-01-04T17:14:10Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562023",
+  "config_id": "44b873a2-b76f-4969-b346-162ceaf16e02",
+  "name": "MOTM: Tottenham Hotspur vs Fulham 2025-11-29 20:00:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Fulham",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Mohammed Kudus",
+      "votes": 482,
+      "percentage": 37
+    },
+    {
+      "name": "Lucas Bergvall",
+      "votes": 43,
+      "percentage": 3
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 45,
+      "percentage": 4
+    },
+    {
+      "name": "Kevin Danso",
+      "votes": 8,
+      "percentage": 1
+    },
+    {
+      "name": "Archie Gray",
+      "votes": 19,
+      "percentage": 1
+    },
+    {
+      "name": "Harry Wilson",
+      "votes": 392,
+      "percentage": 30
+    },
+    {
+      "name": "Kenny Tete",
+      "votes": 124,
+      "percentage": 10
+    },
+    {
+      "name": "Josh King",
+      "votes": 53,
+      "percentage": 4
+    },
+    {
+      "name": "Samuel Chukwueze",
+      "votes": 74,
+      "percentage": 6
+    },
+    {
+      "name": "Joachim Andersen",
+      "votes": 56,
+      "percentage": 4
+    }
+  ],
+  "start_at_iso": "2025-11-29T21:54:20Z",
+  "season": "2025-2026"
+}

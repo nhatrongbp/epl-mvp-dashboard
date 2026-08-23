@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562076",
+  "config_id": "b5cdd433-5b8e-4aa3-b9ce-c10bf288246f",
+  "name": "MOTM: Brentford vs Tottenham Hotspur 2026-01-01 20:00:00",
+  "teamA": "Brentford",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Nathan Collins",
+      "votes": 480,
+      "percentage": 11
+    },
+    {
+      "name": "Kristoffer Ajer",
+      "votes": 66,
+      "percentage": 2
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 662,
+      "percentage": 15
+    },
+    {
+      "name": "Michael Kayode",
+      "votes": 147,
+      "percentage": 3
+    },
+    {
+      "name": "Keane Lewis-Potter",
+      "votes": 408,
+      "percentage": 9
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 504,
+      "percentage": 11
+    },
+    {
+      "name": "Micky van de Ven",
+      "votes": 1690,
+      "percentage": 37
+    },
+    {
+      "name": "Cristian Romero",
+      "votes": 205,
+      "percentage": 5
+    },
+    {
+      "name": "Djed Spence",
+      "votes": 111,
+      "percentage": 2
+    },
+    {
+      "name": "Guglielmo Vicario",
+      "votes": 241,
+      "percentage": 5
+    }
+  ],
+  "start_at_iso": "2026-01-01T21:52:55Z",
+  "season": "2025-2026"
+}

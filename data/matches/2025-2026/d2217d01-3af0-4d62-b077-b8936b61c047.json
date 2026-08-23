@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562137",
+  "config_id": "d2217d01-3af0-4d62-b077-b8936b61c047",
+  "name": "MOTM: Brighton and Hove Albion vs Crystal Palace 2026-02-08 14:00:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Crystal Palace",
+  "mvp_index": 8,
+  "players": [
+    {
+      "name": "Pascal Groß",
+      "votes": 61,
+      "percentage": 3
+    },
+    {
+      "name": "Olivier Boscagli",
+      "votes": 15,
+      "percentage": 1
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 122,
+      "percentage": 6
+    },
+    {
+      "name": "Lewis Dunk",
+      "votes": 29,
+      "percentage": 1
+    },
+    {
+      "name": "Carlos Baleba",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 497,
+      "percentage": 23
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 335,
+      "percentage": 16
+    },
+    {
+      "name": "Chris Richards",
+      "votes": 124,
+      "percentage": 6
+    },
+    {
+      "name": "Ismaïla Sarr",
+      "votes": 860,
+      "percentage": 41
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 41,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-02-08T15:57:30Z",
+  "season": "2025-2026"
+}

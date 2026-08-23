@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562228",
+  "config_id": "635fa1fa-34eb-40ae-b1e1-bf6e58f95ecb",
+  "name": "MOTM: Burnley vs Manchester City 2026-04-22 20:00:00",
+  "teamA": "Burnley",
+  "teamB": "Manchester City",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Martin Dúbravka",
+      "votes": 549,
+      "percentage": 8
+    },
+    {
+      "name": "James Ward-Prowse",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Jaidon Anthony",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Kyle Walker",
+      "votes": 27,
+      "percentage": 0
+    },
+    {
+      "name": "Quilindschy Hartman",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "votes": 433,
+      "percentage": 6
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 5381,
+      "percentage": 73
+    },
+    {
+      "name": "Rayan Aït-Nouri",
+      "votes": 76,
+      "percentage": 1
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 729,
+      "percentage": 10
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 142,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2026-04-22T20:53:30Z",
+  "season": "2025-2026"
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2561998",
+  "config_id": "e9b90b39-4416-4784-b2d7-2d1cbcfd48bb",
+  "name": "MOTM: Crystal Palace vs Brighton and Hove Albion 2025-11-09 14:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 219,
+      "percentage": 21
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 308,
+      "percentage": 29
+    },
+    {
+      "name": "Jaydee Canvot",
+      "votes": 46,
+      "percentage": 4
+    },
+    {
+      "name": "Chris Richards",
+      "votes": 127,
+      "percentage": 12
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 131,
+      "percentage": 12
+    },
+    {
+      "name": "Ferdi Kadıoğlu",
+      "votes": 55,
+      "percentage": 5
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 92,
+      "percentage": 9
+    },
+    {
+      "name": "Lewis Dunk",
+      "votes": 23,
+      "percentage": 2
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 36,
+      "percentage": 4
+    },
+    {
+      "name": "Diego Gómez Amarilla",
+      "votes": 23,
+      "percentage": 2
+    }
+  ],
+  "start_at_iso": "2025-11-09T15:57:11Z",
+  "season": "2025-2026"
+}

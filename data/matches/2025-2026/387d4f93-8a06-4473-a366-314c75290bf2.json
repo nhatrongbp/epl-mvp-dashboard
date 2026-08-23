@@ -1,0 +1,62 @@
+{
+  "opta_id": "2562103",
+  "config_id": "387d4f93-8a06-4473-a366-314c75290bf2",
+  "name": "MOTM: Newcastle United vs Leeds United 2026-01-07 20:15:00",
+  "teamA": "Newcastle United",
+  "teamB": "Leeds United",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Harvey Barnes",
+      "votes": 2123,
+      "percentage": 25
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 5082,
+      "percentage": 59
+    },
+    {
+      "name": "Joelinton Cássio Apolinário de Lira",
+      "votes": 54,
+      "percentage": 1
+    },
+    {
+      "name": "Lewis Miley",
+      "votes": 176,
+      "percentage": 2
+    },
+    {
+      "name": "Nick Woltemade",
+      "votes": 184,
+      "percentage": 2
+    },
+    {
+      "name": "Brenden Aaronson",
+      "votes": 446,
+      "percentage": 5
+    },
+    {
+      "name": "Ilia Gruev",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Dominic Calvert-Lewin",
+      "votes": 535,
+      "percentage": 6
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 26,
+      "percentage": 0
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 15,
+      "percentage": 0
+    }
+  ],
+  "start_at_iso": "2026-01-07T22:22:40Z",
+  "season": "2025-2026"
+}
