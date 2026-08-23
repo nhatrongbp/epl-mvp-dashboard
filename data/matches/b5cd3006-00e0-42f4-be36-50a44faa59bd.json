@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562202",
+  "config_id": "b5cd3006-00e0-42f4-be36-50a44faa59bd",
+  "name": "MOTM: Newcastle United vs Sunderland 2026-03-22 12:00:00",
+  "teamA": "Newcastle United",
+  "teamB": "Sunderland",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Anthony Gordon",
+      "votes": 1317,
+      "percentage": 47
+    },
+    {
+      "name": "Nick Woltemade",
+      "votes": 33,
+      "percentage": 1
+    },
+    {
+      "name": "Dan Burn",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Jacob Ramsey",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Aaron Ramsdale",
+      "votes": 35,
+      "percentage": 1
+    },
+    {
+      "name": "Brian Brobbey",
+      "votes": 1134,
+      "percentage": 41
+    },
+    {
+      "name": "Chris Rigg",
+      "votes": 54,
+      "percentage": 2
+    },
+    {
+      "name": "Chemsdine Talbi",
+      "votes": 134,
+      "percentage": 5
+    },
+    {
+      "name": "Habib Diarra",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "Melker Ellborg",
+      "votes": 36,
+      "percentage": 1
+    }
+  ]
+}

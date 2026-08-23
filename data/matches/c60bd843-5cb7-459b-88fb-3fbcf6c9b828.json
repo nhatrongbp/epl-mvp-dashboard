@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562039",
+  "config_id": "c60bd843-5cb7-459b-88fb-3fbcf6c9b828",
+  "name": "MOTM: Fulham vs Crystal Palace 2025-12-07 16:30:00",
+  "teamA": "Fulham",
+  "teamB": "Crystal Palace",
+  "mvp_index": 7,
+  "players": [
+    {
+      "name": "Harry Wilson",
+      "votes": 200,
+      "percentage": 4
+    },
+    {
+      "name": "Alex Iwobi",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Raúl Jiménez Rodríguez",
+      "votes": 15,
+      "percentage": 0
+    },
+    {
+      "name": "Kenny Tete",
+      "votes": 12,
+      "percentage": 0
+    },
+    {
+      "name": "Eddie Nketiah",
+      "votes": 321,
+      "percentage": 6
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 142,
+      "percentage": 3
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 4286,
+      "percentage": 82
+    },
+    {
+      "name": "Yéremy Pino Santos",
+      "votes": 53,
+      "percentage": 1
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 170,
+      "percentage": 3
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562168",
+  "config_id": "ce94e485-7596-491e-bd2b-0a3da09f7bfc",
+  "name": "MOTM: Burnley vs Brentford 2026-02-28 15:00:00",
+  "teamA": "Burnley",
+  "teamB": "Brentford",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Hannibal Mejbri",
+      "votes": 105,
+      "percentage": 3
+    },
+    {
+      "name": "Zian Flemming",
+      "votes": 80,
+      "percentage": 3
+    },
+    {
+      "name": "Jaidon Anthony",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Ashley Barnes",
+      "votes": 36,
+      "percentage": 1
+    },
+    {
+      "name": "James Ward-Prowse",
+      "votes": 17,
+      "percentage": 1
+    },
+    {
+      "name": "Mikkel Damsgaard",
+      "votes": 899,
+      "percentage": 27
+    },
+    {
+      "name": "Igor Thiago Nascimento Rodrigues",
+      "votes": 1898,
+      "percentage": 57
+    },
+    {
+      "name": "Dango Ouattara",
+      "votes": 166,
+      "percentage": 5
+    },
+    {
+      "name": "Kevin Schade",
+      "votes": 80,
+      "percentage": 2
+    },
+    {
+      "name": "Mathias Jensen",
+      "votes": 8,
+      "percentage": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562188",
+  "config_id": "a83e712a-5fb5-4e2a-8f16-1e7f30ed5186",
+  "name": "MOTM: Chelsea vs Newcastle United 2026-03-14 17:30:00",
+  "teamA": "Chelsea",
+  "teamB": "Newcastle United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Cole Palmer",
+      "votes": 509,
+      "percentage": 17
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 250,
+      "percentage": 9
+    },
+    {
+      "name": "Alejandro Garnacho Ferreyra",
+      "votes": 50,
+      "percentage": 2
+    },
+    {
+      "name": "Robert Lynch Sánchez",
+      "votes": 93,
+      "percentage": 3
+    },
+    {
+      "name": "Marc Cucurella Saseta",
+      "votes": 38,
+      "percentage": 1
+    },
+    {
+      "name": "Anthony Gordon",
+      "votes": 1460,
+      "percentage": 49
+    },
+    {
+      "name": "Sven Botman",
+      "votes": 57,
+      "percentage": 2
+    },
+    {
+      "name": "Lewis Hall",
+      "votes": 249,
+      "percentage": 8
+    },
+    {
+      "name": "Aaron Ramsdale",
+      "votes": 182,
+      "percentage": 6
+    },
+    {
+      "name": "Joe Willock",
+      "votes": 96,
+      "percentage": 3
+    }
+  ]
+}

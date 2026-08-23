@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562226",
+  "config_id": "2cfca1aa-5636-4dab-9e97-2126f610e078",
+  "name": "MOTM: Arsenal vs Newcastle United 2026-04-25 17:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Newcastle United",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "David Raya Martín",
+      "votes": 1303,
+      "percentage": 28
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 1533,
+      "percentage": 33
+    },
+    {
+      "name": "Piero Hincapié",
+      "votes": 415,
+      "percentage": 9
+    },
+    {
+      "name": "William Saliba",
+      "votes": 159,
+      "percentage": 3
+    },
+    {
+      "name": "Eberechi Eze",
+      "votes": 1053,
+      "percentage": 23
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 95,
+      "percentage": 2
+    },
+    {
+      "name": "Sven Botman",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Lewis Miley",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Malick Thiaw",
+      "votes": 36,
+      "percentage": 1
+    }
+  ]
+}

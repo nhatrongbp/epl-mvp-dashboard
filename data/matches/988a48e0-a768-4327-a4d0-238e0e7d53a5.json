@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562025",
+  "config_id": "988a48e0-a768-4327-a4d0-238e0e7d53a5",
+  "name": "MOTM: Bournemouth vs Everton 2025-12-02 19:30:00",
+  "teamA": "Bournemouth",
+  "teamB": "Everton",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Antoine Semenyo",
+      "votes": 1873,
+      "percentage": 33
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 118,
+      "percentage": 2
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Bafodé Diakité",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Álex Jiménez Sánchez",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Jack Grealish",
+      "votes": 2567,
+      "percentage": 45
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 420,
+      "percentage": 8
+    },
+    {
+      "name": "Jake O'Brien",
+      "votes": 78,
+      "percentage": 1
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 486,
+      "percentage": 9
+    },
+    {
+      "name": "James Garner",
+      "votes": 83,
+      "percentage": 2
+    }
+  ]
+}

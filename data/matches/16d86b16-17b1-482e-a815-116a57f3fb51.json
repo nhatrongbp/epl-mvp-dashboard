@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562132",
+  "config_id": "16d86b16-17b1-482e-a815-116a57f3fb51",
+  "name": "MOTM: Sunderland vs Burnley 2026-02-02 20:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Burnley",
+  "mvp_index": 4,
+  "players": [
+    {
+      "name": "Habib Diarra",
+      "votes": 675,
+      "percentage": 18
+    },
+    {
+      "name": "Reinildo Mandava",
+      "votes": 120,
+      "percentage": 3
+    },
+    {
+      "name": "Daniel Ballard",
+      "votes": 255,
+      "percentage": 7
+    },
+    {
+      "name": "Chemsdine Talbi",
+      "votes": 113,
+      "percentage": 3
+    },
+    {
+      "name": "Nordi Mukiele",
+      "votes": 2468,
+      "percentage": 66
+    },
+    {
+      "name": "Josh Laurent",
+      "votes": 11,
+      "percentage": 1
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Lesley Ugochukwu",
+      "votes": 8,
+      "percentage": 0
+    },
+    {
+      "name": "Marcus Edwards",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Martin Dúbravka",
+      "votes": 84,
+      "percentage": 2
+    }
+  ]
+}

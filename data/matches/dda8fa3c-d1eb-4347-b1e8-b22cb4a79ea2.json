@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562113",
+  "config_id": "dda8fa3c-d1eb-4347-b1e8-b22cb4a79ea2",
+  "name": "MOTM: Tottenham Hotspur vs West Ham United 2026-01-17 15:00:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "West Ham United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 182,
+      "percentage": 12
+    },
+    {
+      "name": "Yves Bissouma",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Cristian Romero",
+      "votes": 130,
+      "percentage": 9
+    },
+    {
+      "name": "Conor Gallagher",
+      "votes": 97,
+      "percentage": 6
+    },
+    {
+      "name": "Xavi Simons",
+      "votes": 32,
+      "percentage": 2
+    },
+    {
+      "name": "Crysencio Summerville",
+      "votes": 517,
+      "percentage": 33
+    },
+    {
+      "name": "Callum Wilson",
+      "votes": 465,
+      "percentage": 30
+    },
+    {
+      "name": "Mateus Gonçalo Espanha Fernandes",
+      "votes": 52,
+      "percentage": 3
+    },
+    {
+      "name": "Ollie Scarles",
+      "votes": 30,
+      "percentage": 2
+    },
+    {
+      "name": "Jean-Clair Todibo",
+      "votes": 29,
+      "percentage": 2
+    }
+  ]
+}

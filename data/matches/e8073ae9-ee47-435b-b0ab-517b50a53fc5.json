@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561921",
+  "config_id": "e8073ae9-ee47-435b-b0ab-517b50a53fc5",
+  "name": "MOTM: Nottingham Forest vs West Ham United 2025-08-31 14:00:00",
+  "teamA": "Nottingham Forest",
+  "teamB": "West Ham United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Elliot Anderson",
+      "votes": 30,
+      "percentage": 9
+    },
+    {
+      "name": "Callum Hudson-Odoi",
+      "votes": 6,
+      "percentage": 2
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 19,
+      "percentage": 5
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "James McAtee",
+      "votes": 3,
+      "percentage": 1
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 212,
+      "percentage": 61
+    },
+    {
+      "name": "Callum Wilson",
+      "votes": 18,
+      "percentage": 5
+    },
+    {
+      "name": "El Hadji Malick Diouf",
+      "votes": 53,
+      "percentage": 15
+    },
+    {
+      "name": "Kyle Walker-Peters",
+      "votes": 3,
+      "percentage": 1
+    },
+    {
+      "name": "Mads Hermansen",
+      "votes": 4,
+      "percentage": 1
+    }
+  ]
+}

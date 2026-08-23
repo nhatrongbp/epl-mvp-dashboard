@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562240",
+  "config_id": "5dc1b80e-23ea-411d-8cfb-f6645f036ac5",
+  "name": "MOTM: Everton vs Manchester City 2026-05-04 20:00:00",
+  "teamA": "Everton",
+  "teamB": "Manchester City",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Thierno Barry",
+      "votes": 991,
+      "percentage": 13
+    },
+    {
+      "name": "James Garner",
+      "votes": 118,
+      "percentage": 1
+    },
+    {
+      "name": "Merlin Röhl",
+      "votes": 67,
+      "percentage": 1
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 79,
+      "percentage": 1
+    },
+    {
+      "name": "Tim Iroegbunam",
+      "votes": 33,
+      "percentage": 0
+    },
+    {
+      "name": "Jérémy Doku",
+      "votes": 3410,
+      "percentage": 44
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 2326,
+      "percentage": 30
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 755,
+      "percentage": 10
+    },
+    {
+      "name": "Bernardo Mota Veiga de Carvalho e Silva",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Mateo Kovačić",
+      "votes": 13,
+      "percentage": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561967",
+  "config_id": "1c646117-5132-4570-a6c7-902eea8faf70",
+  "name": "MOTM: Crystal Palace vs Bournemouth 2025-10-18 15:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Jean-Philippe Mateta",
+      "votes": 2946,
+      "percentage": 62
+    },
+    {
+      "name": "Daniel Muñoz Mejía",
+      "votes": 512,
+      "percentage": 11
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 775,
+      "percentage": 16
+    },
+    {
+      "name": "Daichi Kamada",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Eli Junior Kroupi",
+      "votes": 334,
+      "percentage": 7
+    },
+    {
+      "name": "Ryan Christie",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 27,
+      "percentage": 1
+    },
+    {
+      "name": "Tyler Adams",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 47,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562080",
+  "config_id": "41262d05-941b-4587-8a52-6d9079d12e5b",
+  "name": "MOTM: Liverpool vs Leeds United 2026-01-01 17:30:00",
+  "teamA": "Liverpool",
+  "teamB": "Leeds United",
+  "mvp_index": 3,
+  "players": [
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 1279,
+      "percentage": 20
+    },
+    {
+      "name": "Andrew Robertson",
+      "votes": 197,
+      "percentage": 3
+    },
+    {
+      "name": "Alisson Becker",
+      "votes": 797,
+      "percentage": 12
+    },
+    {
+      "name": "Jeremie Frimpong",
+      "votes": 1824,
+      "percentage": 28
+    },
+    {
+      "name": "Conor Bradley",
+      "votes": 300,
+      "percentage": 5
+    },
+    {
+      "name": "Lucas Estella Perri",
+      "votes": 1004,
+      "percentage": 16
+    },
+    {
+      "name": "Gabriel Gudmundsson",
+      "votes": 456,
+      "percentage": 7
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 178,
+      "percentage": 3
+    },
+    {
+      "name": "Jaka Bijol",
+      "votes": 161,
+      "percentage": 3
+    },
+    {
+      "name": "James Justin",
+      "votes": 222,
+      "percentage": 3
+    }
+  ]
+}

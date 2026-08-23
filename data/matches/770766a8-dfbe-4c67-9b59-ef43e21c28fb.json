@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562079",
+  "config_id": "770766a8-dfbe-4c67-9b59-ef43e21c28fb",
+  "name": "MOTM: Crystal Palace vs Fulham 2026-01-01 17:30:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Fulham",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Jean-Philippe Mateta",
+      "votes": 1074,
+      "percentage": 43
+    },
+    {
+      "name": "Nathaniel Clyne",
+      "votes": 157,
+      "percentage": 6
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 338,
+      "percentage": 14
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 76,
+      "percentage": 3
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 92,
+      "percentage": 4
+    },
+    {
+      "name": "Tom Cairney",
+      "votes": 449,
+      "percentage": 18
+    },
+    {
+      "name": "Saša Lukić",
+      "votes": 49,
+      "percentage": 2
+    },
+    {
+      "name": "Antonee Robinson",
+      "votes": 92,
+      "percentage": 4
+    },
+    {
+      "name": "Kevin Santos Lopes de Macedo",
+      "votes": 47,
+      "percentage": 2
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "votes": 100,
+      "percentage": 4
+    }
+  ]
+}

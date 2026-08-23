@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562162",
+  "config_id": "de0eabda-9319-48e3-a4fe-a9526a36fe42",
+  "name": "MOTM: Sunderland vs Fulham 2026-02-22 14:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Fulham",
+  "mvp_index": 7,
+  "players": [
+    {
+      "name": "Enzo Le Fée",
+      "votes": 73,
+      "percentage": 4
+    },
+    {
+      "name": "Noah Sadiki",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Daniel Ballard",
+      "votes": 39,
+      "percentage": 2
+    },
+    {
+      "name": "Habib Diarra",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Lutsharel Geertruida",
+      "votes": 8,
+      "percentage": 0
+    },
+    {
+      "name": "Alex Iwobi",
+      "votes": 208,
+      "percentage": 11
+    },
+    {
+      "name": "Raúl Jiménez Rodríguez",
+      "votes": 659,
+      "percentage": 35
+    },
+    {
+      "name": "Harry Wilson",
+      "votes": 883,
+      "percentage": 46
+    },
+    {
+      "name": "Calvin Bassey",
+      "votes": 20,
+      "percentage": 1
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 14,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562167",
+  "config_id": "22337e44-662a-48cd-81f9-b64b9110e8f2",
+  "name": "MOTM: Brighton and Hove Albion vs Nottingham Forest 2026-03-01 14:00:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Danny Welbeck",
+      "votes": 992,
+      "percentage": 43
+    },
+    {
+      "name": "Diego Gómez Amarilla",
+      "votes": 182,
+      "percentage": 8
+    },
+    {
+      "name": "Pascal Groß",
+      "votes": 89,
+      "percentage": 4
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 232,
+      "percentage": 10
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 198,
+      "percentage": 9
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 276,
+      "percentage": 12
+    },
+    {
+      "name": "Igor Jesus Maciel da Cruz",
+      "votes": 39,
+      "percentage": 2
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "Matz Sels",
+      "votes": 35,
+      "percentage": 1
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 230,
+      "percentage": 10
+    }
+  ]
+}

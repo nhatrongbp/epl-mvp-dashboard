@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561993",
+  "config_id": "d3be165a-d05b-4357-b25c-975d7ef96101",
+  "name": "MOTM: Tottenham Hotspur vs Chelsea 2025-11-01 17:30:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Chelsea",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Guglielmo Vicario",
+      "votes": 460,
+      "percentage": 6
+    },
+    {
+      "name": "Pape Matar Sarr",
+      "votes": 41,
+      "percentage": 1
+    },
+    {
+      "name": "João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "votes": 31,
+      "percentage": 0
+    },
+    {
+      "name": "Randal Kolo Muani",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Cristian Romero",
+      "votes": 22,
+      "percentage": 0
+    },
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 2977,
+      "percentage": 38
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 3586,
+      "percentage": 46
+    },
+    {
+      "name": "Malo Gusto",
+      "votes": 41,
+      "percentage": 1
+    },
+    {
+      "name": "Marc Cucurella Saseta",
+      "votes": 310,
+      "percentage": 4
+    },
+    {
+      "name": "Reece James",
+      "votes": 332,
+      "percentage": 4
+    }
+  ]
+}

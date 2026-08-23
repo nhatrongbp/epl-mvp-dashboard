@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561954",
+  "config_id": "af98925c-a533-4a6e-a155-724df568aa7b",
+  "name": "MOTM: Tottenham Hotspur vs Wolverhampton Wanderers 2025-09-27 20:00:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Wolverhampton Wanderers",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "votes": 947,
+      "percentage": 34
+    },
+    {
+      "name": "Micky van de Ven",
+      "votes": 1057,
+      "percentage": 38
+    },
+    {
+      "name": "Pape Matar Sarr",
+      "votes": 123,
+      "percentage": 4
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "Guglielmo Vicario",
+      "votes": 237,
+      "percentage": 9
+    },
+    {
+      "name": "Santiago Ignacio Bueno",
+      "votes": 220,
+      "percentage": 8
+    },
+    {
+      "name": "Jhon Arias",
+      "votes": 78,
+      "percentage": 3
+    },
+    {
+      "name": "André Trindade da Costa Neto",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Marshall Munetsi",
+      "votes": 29,
+      "percentage": 1
+    },
+    {
+      "name": "Ladislav Krejcí",
+      "votes": 27,
+      "percentage": 1
+    }
+  ]
+}

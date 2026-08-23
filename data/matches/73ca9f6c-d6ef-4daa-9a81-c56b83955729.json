@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561982",
+  "config_id": "73ca9f6c-d6ef-4daa-9a81-c56b83955729",
+  "name": "MOTM: Manchester United vs Brighton and Hove Albion 2025-10-25 17:30:00",
+  "teamA": "Manchester United",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 6956,
+      "percentage": 85
+    },
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 217,
+      "percentage": 3
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 296,
+      "percentage": 4
+    },
+    {
+      "name": "Luke Shaw",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 347,
+      "percentage": 4
+    },
+    {
+      "name": "Danny Welbeck",
+      "votes": 213,
+      "percentage": 3
+    },
+    {
+      "name": "Charalampos Kostoulas",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "James Milner",
+      "votes": 25,
+      "percentage": 0
+    },
+    {
+      "name": "Mats Wieffer",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Yankuba Minteh",
+      "votes": 47,
+      "percentage": 1
+    }
+  ]
+}

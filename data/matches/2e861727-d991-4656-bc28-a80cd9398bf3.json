@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561946",
+  "config_id": "2e861727-d991-4656-bc28-a80cd9398bf3",
+  "name": "MOTM: Brentford vs Manchester United 2025-09-27 12:30:00",
+  "teamA": "Brentford",
+  "teamB": "Manchester United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Igor Thiago Nascimento Rodrigues",
+      "votes": 2080,
+      "percentage": 60
+    },
+    {
+      "name": "Jordan Henderson",
+      "votes": 146,
+      "percentage": 4
+    },
+    {
+      "name": "Yehor Yarmoliuk",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 658,
+      "percentage": 19
+    },
+    {
+      "name": "Mathias Jensen",
+      "votes": 52,
+      "percentage": 1
+    },
+    {
+      "name": "Benjamin Sesko",
+      "votes": 289,
+      "percentage": 8
+    },
+    {
+      "name": "Manuel Ugarte Ribeiro",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 178,
+      "percentage": 5
+    },
+    {
+      "name": "Matthijs de Ligt",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 35,
+      "percentage": 1
+    }
+  ]
+}

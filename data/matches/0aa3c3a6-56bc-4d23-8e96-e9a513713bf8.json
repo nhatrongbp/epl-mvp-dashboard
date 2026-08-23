@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561990",
+  "config_id": "0aa3c3a6-56bc-4d23-8e96-e9a513713bf8",
+  "name": "MOTM: Manchester City vs Bournemouth 2025-11-02 16:30:00",
+  "teamA": "Manchester City",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Erling Haaland",
+      "votes": 7471,
+      "percentage": 89
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 509,
+      "percentage": 6
+    },
+    {
+      "name": "Nico O'Reilly",
+      "votes": 148,
+      "percentage": 2
+    },
+    {
+      "name": "Phil Foden",
+      "votes": 116,
+      "percentage": 2
+    },
+    {
+      "name": "Nico González Iglesias",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "Tyler Adams",
+      "votes": 88,
+      "percentage": 1
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Álex Jiménez Sánchez",
+      "votes": 8,
+      "percentage": 0
+    },
+    {
+      "name": "David Brooks",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 19,
+      "percentage": 0
+    }
+  ]
+}

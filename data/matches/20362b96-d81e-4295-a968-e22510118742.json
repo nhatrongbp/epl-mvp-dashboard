@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562174",
+  "config_id": "20362b96-d81e-4295-a968-e22510118742",
+  "name": "MOTM: Wolverhampton Wanderers vs Aston Villa 2026-02-27 20:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Aston Villa",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 938,
+      "percentage": 51
+    },
+    {
+      "name": "Yerson Mosquera Valdelamar",
+      "votes": 133,
+      "percentage": 7
+    },
+    {
+      "name": "José Malheiro de Sá",
+      "votes": 161,
+      "percentage": 9
+    },
+    {
+      "name": "Hugo Bueno López",
+      "votes": 43,
+      "percentage": 2
+    },
+    {
+      "name": "Toti Gomes",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "Matty Cash",
+      "votes": 100,
+      "percentage": 6
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 389,
+      "percentage": 21
+    },
+    {
+      "name": "Ezri Konsa Ngoyo",
+      "votes": 35,
+      "percentage": 2
+    },
+    {
+      "name": "Pau Torres",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Amadou Onana",
+      "votes": 8,
+      "percentage": 1
+    }
+  ]
+}

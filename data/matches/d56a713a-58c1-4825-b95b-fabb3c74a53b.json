@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562189",
+  "config_id": "d56a713a-58c1-4825-b95b-fabb3c74a53b",
+  "name": "MOTM: Crystal Palace vs Leeds United 2026-03-15 14:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Leeds United",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Jaydee Canvot",
+      "votes": 142,
+      "percentage": 11
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 286,
+      "percentage": 21
+    },
+    {
+      "name": "Chris Richards",
+      "votes": 171,
+      "percentage": 13
+    },
+    {
+      "name": "Walter Benítez",
+      "votes": 93,
+      "percentage": 7
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 69,
+      "percentage": 5
+    },
+    {
+      "name": "Pascal Struijk",
+      "votes": 116,
+      "percentage": 9
+    },
+    {
+      "name": "Joe Rodon",
+      "votes": 276,
+      "percentage": 20
+    },
+    {
+      "name": "Jaka Bijol",
+      "votes": 30,
+      "percentage": 2
+    },
+    {
+      "name": "Karl Darlow",
+      "votes": 123,
+      "percentage": 9
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 40,
+      "percentage": 3
+    }
+  ]
+}

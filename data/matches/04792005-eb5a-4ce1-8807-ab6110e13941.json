@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562163",
+  "config_id": "04792005-eb5a-4ce1-8807-ab6110e13941",
+  "name": "MOTM: Tottenham Hotspur vs Arsenal 2026-02-22 16:30:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Arsenal",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Randal Kolo Muani",
+      "votes": 294,
+      "percentage": 3
+    },
+    {
+      "name": "Yves Bissouma",
+      "votes": 33,
+      "percentage": 0
+    },
+    {
+      "name": "João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Pape Matar Sarr",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Conor Gallagher",
+      "votes": 69,
+      "percentage": 1
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "votes": 4871,
+      "percentage": 55
+    },
+    {
+      "name": "Eberechi Eze",
+      "votes": 2492,
+      "percentage": 28
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 849,
+      "percentage": 10
+    },
+    {
+      "name": "Bukayo Saka",
+      "votes": 138,
+      "percentage": 2
+    },
+    {
+      "name": "Martin Ødegaard",
+      "votes": 61,
+      "percentage": 1
+    }
+  ]
+}

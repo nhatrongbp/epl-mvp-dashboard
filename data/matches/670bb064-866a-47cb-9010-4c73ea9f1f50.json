@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562013",
+  "config_id": "670bb064-866a-47cb-9010-4c73ea9f1f50",
+  "name": "MOTM: Newcastle United vs Manchester City 2025-11-22 17:30:00",
+  "teamA": "Newcastle United",
+  "teamB": "Manchester City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Harvey Barnes",
+      "votes": 1916,
+      "percentage": 68
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 228,
+      "percentage": 8
+    },
+    {
+      "name": "Jacob Murphy",
+      "votes": 30,
+      "percentage": 1
+    },
+    {
+      "name": "Nick Pope",
+      "votes": 119,
+      "percentage": 4
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 68,
+      "percentage": 2
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 122,
+      "percentage": 4
+    },
+    {
+      "name": "Rúben dos Santos Gato Alves Dias",
+      "votes": 154,
+      "percentage": 5
+    },
+    {
+      "name": "Jérémy Doku",
+      "votes": 156,
+      "percentage": 6
+    },
+    {
+      "name": "Nico González Iglesias",
+      "votes": 15,
+      "percentage": 1
+    },
+    {
+      "name": "Bernardo Mota Veiga de Carvalho e Silva",
+      "votes": 19,
+      "percentage": 1
+    }
+  ]
+}

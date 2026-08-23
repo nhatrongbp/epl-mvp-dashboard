@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562262",
+  "config_id": "eb37a079-839d-49f4-9dd2-7cf630df2bdd",
+  "name": "MOTM: Manchester United vs Nottingham Forest 2026-05-17 12:30:00",
+  "teamA": "Manchester United",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 762,
+      "percentage": 7
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 8790,
+      "percentage": 80
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 229,
+      "percentage": 2
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "votes": 108,
+      "percentage": 1
+    },
+    {
+      "name": "Harry Maguire",
+      "votes": 62,
+      "percentage": 1
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 801,
+      "percentage": 7
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 199,
+      "percentage": 2
+    },
+    {
+      "name": "Nicolás Domínguez",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Felipe Rodrigues da Silva",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Omari Hutchinson",
+      "votes": 7,
+      "percentage": 0
+    }
+  ]
+}

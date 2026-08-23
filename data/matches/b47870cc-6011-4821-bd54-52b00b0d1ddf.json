@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562256",
+  "config_id": "b47870cc-6011-4821-bd54-52b00b0d1ddf",
+  "name": "MOTM: Arsenal vs Burnley 2026-05-18 20:00:00",
+  "teamA": "Arsenal",
+  "teamB": "Burnley",
+  "mvp_index": 4,
+  "players": [
+    {
+      "name": "Kai Havertz",
+      "votes": 1067,
+      "percentage": 17
+    },
+    {
+      "name": "Bukayo Saka",
+      "votes": 1616,
+      "percentage": 26
+    },
+    {
+      "name": "William Saliba",
+      "votes": 602,
+      "percentage": 10
+    },
+    {
+      "name": "Cristhian Mosquera",
+      "votes": 158,
+      "percentage": 3
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 2671,
+      "percentage": 42
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 64,
+      "percentage": 1
+    },
+    {
+      "name": "Maxime Estève",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Lesley Ugochukwu",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Max Weiß",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Kyle Walker",
+      "votes": 75,
+      "percentage": 1
+    }
+  ]
+}

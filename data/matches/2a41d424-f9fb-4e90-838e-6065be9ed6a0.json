@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561930",
+  "config_id": "2a41d424-f9fb-4e90-838e-6065be9ed6a0",
+  "name": "MOTM: Everton vs Aston Villa 2025-09-13 15:00:00",
+  "teamA": "Everton",
+  "teamB": "Aston Villa",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "James Tarkowski",
+      "votes": 423,
+      "percentage": 30
+    },
+    {
+      "name": "James Garner",
+      "votes": 65,
+      "percentage": 5
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 386,
+      "percentage": 27
+    },
+    {
+      "name": "Jake O'Brien",
+      "votes": 40,
+      "percentage": 3
+    },
+    {
+      "name": "Michael Keane",
+      "votes": 58,
+      "percentage": 4
+    },
+    {
+      "name": "Lamare Bogarde",
+      "votes": 71,
+      "percentage": 5
+    },
+    {
+      "name": "Tyrone Mings",
+      "votes": 49,
+      "percentage": 3
+    },
+    {
+      "name": "Emiliano Martínez Romero",
+      "votes": 156,
+      "percentage": 11
+    },
+    {
+      "name": "Ezri Konsa Ngoyo",
+      "votes": 140,
+      "percentage": 10
+    },
+    {
+      "name": "Lucas Digne",
+      "votes": 33,
+      "percentage": 2
+    }
+  ]
+}

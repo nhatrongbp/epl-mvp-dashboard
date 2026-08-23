@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562071",
+  "config_id": "c139fd12-1436-42a7-b484-0476e6bb5229",
+  "name": "MOTM: Manchester United vs Newcastle United 2025-12-26 20:00:00",
+  "teamA": "Manchester United",
+  "teamB": "Newcastle United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Patrick Dorgu",
+      "votes": 5495,
+      "percentage": 65
+    },
+    {
+      "name": "Lisandro Martínez",
+      "votes": 390,
+      "percentage": 5
+    },
+    {
+      "name": "Senne Lammens",
+      "votes": 737,
+      "percentage": 9
+    },
+    {
+      "name": "Diogo Dalot Teixeira",
+      "votes": 279,
+      "percentage": 3
+    },
+    {
+      "name": "Ayden Heaven",
+      "votes": 755,
+      "percentage": 9
+    },
+    {
+      "name": "Lewis Hall",
+      "votes": 228,
+      "percentage": 3
+    },
+    {
+      "name": "Jacob Ramsey",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 398,
+      "percentage": 5
+    },
+    {
+      "name": "Jacob Murphy",
+      "votes": 24,
+      "percentage": 0
+    },
+    {
+      "name": "Lewis Miley",
+      "votes": 91,
+      "percentage": 1
+    }
+  ]
+}

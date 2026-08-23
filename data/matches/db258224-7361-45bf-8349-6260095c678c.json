@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562027",
+  "config_id": "db258224-7361-45bf-8349-6260095c678c",
+  "name": "MOTM: Brighton and Hove Albion vs Aston Villa 2025-12-03 19:30:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Aston Villa",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Mats Wieffer",
+      "votes": 70,
+      "percentage": 3
+    },
+    {
+      "name": "Jack Hinshelwood",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 412,
+      "percentage": 16
+    },
+    {
+      "name": "Carlos Baleba",
+      "votes": 20,
+      "percentage": 1
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 53,
+      "percentage": 2
+    },
+    {
+      "name": "Ollie Watkins",
+      "votes": 1125,
+      "percentage": 44
+    },
+    {
+      "name": "Amadou Onana",
+      "votes": 87,
+      "percentage": 4
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 646,
+      "percentage": 25
+    },
+    {
+      "name": "Donyell Malen",
+      "votes": 86,
+      "percentage": 3
+    },
+    {
+      "name": "Evann Guessand",
+      "votes": 25,
+      "percentage": 1
+    }
+  ]
+}

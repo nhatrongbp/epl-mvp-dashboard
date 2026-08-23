@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562007",
+  "config_id": "e713dacd-011a-4746-b3a8-5bd0fe7e4569",
+  "name": "MOTM: Brighton and Hove Albion vs Brentford 2025-11-22 15:00:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Brentford",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Yankuba Minteh",
+      "votes": 605,
+      "percentage": 25
+    },
+    {
+      "name": "Danny Welbeck",
+      "votes": 894,
+      "percentage": 37
+    },
+    {
+      "name": "Jack Hinshelwood",
+      "votes": 58,
+      "percentage": 2
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 152,
+      "percentage": 6
+    },
+    {
+      "name": "Yasin Ayari",
+      "votes": 10,
+      "percentage": 1
+    },
+    {
+      "name": "Dango Ouattara",
+      "votes": 33,
+      "percentage": 1
+    },
+    {
+      "name": "Jordan Henderson",
+      "votes": 14,
+      "percentage": 1
+    },
+    {
+      "name": "Igor Thiago Nascimento Rodrigues",
+      "votes": 630,
+      "percentage": 26
+    },
+    {
+      "name": "Kevin Schade",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Mikkel Damsgaard",
+      "votes": 6,
+      "percentage": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561912",
+  "config_id": "3f351842-3d5e-4655-942a-e6aff73fafca",
+  "name": "MOTM: Manchester City vs Tottenham Hotspur 2025-08-23 12:30:00",
+  "teamA": "Manchester City",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Nico González Iglesias",
+      "votes": 48,
+      "percentage": 1
+    },
+    {
+      "name": "Oscar Bobb",
+      "votes": 36,
+      "percentage": 1
+    },
+    {
+      "name": "Tijjani Reijnders",
+      "votes": 314,
+      "percentage": 8
+    },
+    {
+      "name": "James Trafford",
+      "votes": 39,
+      "percentage": 1
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 67,
+      "percentage": 2
+    },
+    {
+      "name": "João Palhinha",
+      "votes": 1344,
+      "percentage": 34
+    },
+    {
+      "name": "Guglielmo Vicario",
+      "votes": 289,
+      "percentage": 7
+    },
+    {
+      "name": "Brennan Johnson",
+      "votes": 626,
+      "percentage": 15
+    },
+    {
+      "name": "Cristian Romero",
+      "votes": 216,
+      "percentage": 5
+    },
+    {
+      "name": "Micky van de Ven",
+      "votes": 1073,
+      "percentage": 26
+    }
+  ]
+}

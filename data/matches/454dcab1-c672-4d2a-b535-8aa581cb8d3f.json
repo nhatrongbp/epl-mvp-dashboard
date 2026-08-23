@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562252",
+  "config_id": "454dcab1-c672-4d2a-b535-8aa581cb8d3f",
+  "name": "MOTM: Sunderland vs Manchester United 2026-05-09 15:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Manchester United",
+  "mvp_index": 7,
+  "players": [
+    {
+      "name": "Reinildo Mandava",
+      "votes": 220,
+      "percentage": 5
+    },
+    {
+      "name": "Robin Roefs",
+      "votes": 471,
+      "percentage": 11
+    },
+    {
+      "name": "Nordi Mukiele",
+      "votes": 498,
+      "percentage": 11
+    },
+    {
+      "name": "Lutsharel Geertruida",
+      "votes": 78,
+      "percentage": 2
+    },
+    {
+      "name": "Trai Hume",
+      "votes": 44,
+      "percentage": 1
+    },
+    {
+      "name": "Noussair Mazraoui",
+      "votes": 369,
+      "percentage": 8
+    },
+    {
+      "name": "Harry Maguire",
+      "votes": 418,
+      "percentage": 10
+    },
+    {
+      "name": "Senne Lammens",
+      "votes": 2014,
+      "percentage": 47
+    },
+    {
+      "name": "Lisandro Martínez",
+      "votes": 83,
+      "percentage": 2
+    },
+    {
+      "name": "Luke Shaw",
+      "votes": 121,
+      "percentage": 3
+    }
+  ]
+}

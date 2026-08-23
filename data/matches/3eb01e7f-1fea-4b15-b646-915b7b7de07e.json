@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561989",
+  "config_id": "3eb01e7f-1fea-4b15-b646-915b7b7de07e",
+  "name": "MOTM: Liverpool vs Aston Villa 2025-11-01 20:00:00",
+  "teamA": "Liverpool",
+  "teamB": "Aston Villa",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 1656,
+      "percentage": 33
+    },
+    {
+      "name": "Andrew Robertson",
+      "votes": 208,
+      "percentage": 4
+    },
+    {
+      "name": "Mohamed Salah",
+      "votes": 2699,
+      "percentage": 53
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 114,
+      "percentage": 2
+    },
+    {
+      "name": "Giorgi Mamardashvili",
+      "votes": 218,
+      "percentage": 4
+    },
+    {
+      "name": "Amadou Onana",
+      "votes": 59,
+      "percentage": 1
+    },
+    {
+      "name": "Boubacar Kamara",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Ezri Konsa Ngoyo",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Ollie Watkins",
+      "votes": 31,
+      "percentage": 1
+    },
+    {
+      "name": "John McGinn",
+      "votes": 25,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561952",
+  "config_id": "b27fefc9-d79a-4cf8-bb87-ab5a4e637205",
+  "name": "MOTM: Newcastle United vs Arsenal 2025-09-28 16:30:00",
+  "teamA": "Newcastle United",
+  "teamB": "Arsenal",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Sandro Tonali",
+      "votes": 52,
+      "percentage": 1
+    },
+    {
+      "name": "Nick Woltemade",
+      "votes": 182,
+      "percentage": 5
+    },
+    {
+      "name": "Tino Livramento",
+      "votes": 52,
+      "percentage": 1
+    },
+    {
+      "name": "Nick Pope",
+      "votes": 132,
+      "percentage": 4
+    },
+    {
+      "name": "Anthony Gordon",
+      "votes": 8,
+      "percentage": 0
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 2330,
+      "percentage": 67
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 419,
+      "percentage": 12
+    },
+    {
+      "name": "Mikel Merino Zazón",
+      "votes": 105,
+      "percentage": 3
+    },
+    {
+      "name": "Martín Zubimendi Ibáñez",
+      "votes": 44,
+      "percentage": 1
+    },
+    {
+      "name": "Eberechi Eze",
+      "votes": 196,
+      "percentage": 6
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562051",
+  "config_id": "b33dbce4-dd5b-4e1d-be3e-495e31d2e85c",
+  "name": "MOTM: Manchester United vs Bournemouth 2025-12-15 20:00:00",
+  "teamA": "Manchester United",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 10416,
+      "percentage": 66
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 1301,
+      "percentage": 8
+    },
+    {
+      "name": "Amad Diallo",
+      "votes": 343,
+      "percentage": 2
+    },
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 122,
+      "percentage": 1
+    },
+    {
+      "name": "Mason Mount",
+      "votes": 84,
+      "percentage": 1
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 1182,
+      "percentage": 8
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 54,
+      "percentage": 0
+    },
+    {
+      "name": "Junior Kroupi",
+      "votes": 202,
+      "percentage": 1
+    },
+    {
+      "name": "Antoine Semenyo",
+      "votes": 2134,
+      "percentage": 13
+    },
+    {
+      "name": "Justin Kluivert",
+      "votes": 40,
+      "percentage": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562208",
+  "config_id": "0e2d724a-aec9-4373-99ae-c7168dbefa94",
+  "name": "MOTM: Chelsea vs Manchester City 2026-04-12 16:30:00",
+  "teamA": "Chelsea",
+  "teamB": "Manchester City",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Andrey Nascimento dos Santos",
+      "votes": 31,
+      "percentage": 1
+    },
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Robert Lynch Sánchez",
+      "votes": 30,
+      "percentage": 1
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 97,
+      "percentage": 1
+    },
+    {
+      "name": "Roméo Lavia",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 2646,
+      "percentage": 39
+    },
+    {
+      "name": "Nico O'Reilly",
+      "votes": 2102,
+      "percentage": 31
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 1500,
+      "percentage": 22
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 72,
+      "percentage": 1
+    },
+    {
+      "name": "Jérémy Doku",
+      "votes": 240,
+      "percentage": 4
+    }
+  ]
+}

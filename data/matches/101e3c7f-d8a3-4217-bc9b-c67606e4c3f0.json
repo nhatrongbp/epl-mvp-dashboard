@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561934",
+  "config_id": "101e3c7f-d8a3-4217-bc9b-c67606e4c3f0",
+  "name": "MOTM: West Ham United vs Tottenham Hotspur 2025-09-13 17:30:00",
+  "teamA": "West Ham United",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "James Ward-Prowse",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 20,
+      "percentage": 1
+    },
+    {
+      "name": "Crysencio Summerville",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Mateus Gonçalo Espanha Fernandes",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Kyle Walker-Peters",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Cristian Romero",
+      "votes": 213,
+      "percentage": 9
+    },
+    {
+      "name": "Micky van de Ven",
+      "votes": 1307,
+      "percentage": 56
+    },
+    {
+      "name": "Guglielmo Vicario",
+      "votes": 151,
+      "percentage": 6
+    },
+    {
+      "name": "Lucas Bergvall",
+      "votes": 407,
+      "percentage": 17
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 260,
+      "percentage": 11
+    }
+  ]
+}

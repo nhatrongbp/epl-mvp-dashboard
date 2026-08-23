@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562114",
+  "config_id": "80cf407c-52a3-49ae-b6b8-a9d37e19b622",
+  "name": "MOTM: Wolverhampton Wanderers vs Newcastle United 2026-01-18 14:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Newcastle United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "José Malheiro de Sá",
+      "votes": 813,
+      "percentage": 18
+    },
+    {
+      "name": "Yerson Mosquera Valdelamar",
+      "votes": 167,
+      "percentage": 4
+    },
+    {
+      "name": "Jackson Tchatchoua",
+      "votes": 47,
+      "percentage": 1
+    },
+    {
+      "name": "Hugo Bueno López",
+      "votes": 88,
+      "percentage": 2
+    },
+    {
+      "name": "Ladislav Krejcí",
+      "votes": 78,
+      "percentage": 2
+    },
+    {
+      "name": "Malick Thiaw",
+      "votes": 1908,
+      "percentage": 43
+    },
+    {
+      "name": "Lewis Hall",
+      "votes": 817,
+      "percentage": 18
+    },
+    {
+      "name": "Nick Pope",
+      "votes": 369,
+      "percentage": 8
+    },
+    {
+      "name": "Kieran Trippier",
+      "votes": 146,
+      "percentage": 3
+    },
+    {
+      "name": "Sven Botman",
+      "votes": 57,
+      "percentage": 1
+    }
+  ]
+}

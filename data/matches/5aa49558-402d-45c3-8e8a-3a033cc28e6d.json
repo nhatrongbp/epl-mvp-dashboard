@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561941",
+  "config_id": "5aa49558-402d-45c3-8e8a-3a033cc28e6d",
+  "name": "MOTM: Manchester United vs Chelsea 2025-09-20 17:30:00",
+  "teamA": "Manchester United",
+  "teamB": "Chelsea",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 2944,
+      "percentage": 60
+    },
+    {
+      "name": "Harry Maguire",
+      "votes": 177,
+      "percentage": 4
+    },
+    {
+      "name": "Noussair Mazraoui",
+      "votes": 59,
+      "percentage": 1
+    },
+    {
+      "name": "Patrick Dorgu",
+      "votes": 160,
+      "percentage": 3
+    },
+    {
+      "name": "Matthijs de Ligt",
+      "votes": 304,
+      "percentage": 6
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 296,
+      "percentage": 6
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "votes": 451,
+      "percentage": 9
+    },
+    {
+      "name": "Reece James",
+      "votes": 121,
+      "percentage": 2
+    },
+    {
+      "name": "Andrey Nascimento dos Santos",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 436,
+      "percentage": 9
+    }
+  ]
+}

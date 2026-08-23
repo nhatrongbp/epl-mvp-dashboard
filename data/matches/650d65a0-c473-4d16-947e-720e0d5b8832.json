@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562267",
+  "config_id": "650d65a0-c473-4d16-947e-720e0d5b8832",
+  "name": "MOTM: Crystal Palace vs Arsenal 2026-05-24 16:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Arsenal",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Jean-Philippe Mateta",
+      "votes": 317,
+      "percentage": 13
+    },
+    {
+      "name": "Yéremy Pino Santos",
+      "votes": 118,
+      "percentage": 5
+    },
+    {
+      "name": "Jefferson Lerma Solís",
+      "votes": 21,
+      "percentage": 1
+    },
+    {
+      "name": "Will Hughes",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Rio Cardines",
+      "votes": 29,
+      "percentage": 1
+    },
+    {
+      "name": "Noni Madueke",
+      "votes": 773,
+      "percentage": 32
+    },
+    {
+      "name": "Gabriel Martinelli Silva",
+      "votes": 395,
+      "percentage": 16
+    },
+    {
+      "name": "Gabriel Fernando de Jesus",
+      "votes": 598,
+      "percentage": 25
+    },
+    {
+      "name": "Cristhian Mosquera",
+      "votes": 59,
+      "percentage": 2
+    },
+    {
+      "name": "Martín Zubimendi Ibáñez",
+      "votes": 89,
+      "percentage": 4
+    }
+  ]
+}

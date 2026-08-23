@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562133",
+  "config_id": "702938c0-c31d-49f2-b093-3b342f8bc53b",
+  "name": "MOTM: Tottenham Hotspur vs Manchester City 2026-02-01 16:30:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Manchester City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Dominic Solanke-Mitchell",
+      "votes": 3525,
+      "percentage": 40
+    },
+    {
+      "name": "Xavi Simons",
+      "votes": 259,
+      "percentage": 3
+    },
+    {
+      "name": "Conor Gallagher",
+      "votes": 54,
+      "percentage": 1
+    },
+    {
+      "name": "João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "Pape Matar Sarr",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Bernardo Mota Veiga de Carvalho e Silva",
+      "votes": 98,
+      "percentage": 1
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 880,
+      "percentage": 10
+    },
+    {
+      "name": "Rodrigo 'Rodri' Hernandez Cascante",
+      "votes": 28,
+      "percentage": 0
+    },
+    {
+      "name": "Antoine Semenyo",
+      "votes": 2650,
+      "percentage": 30
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 1381,
+      "percentage": 15
+    }
+  ]
+}

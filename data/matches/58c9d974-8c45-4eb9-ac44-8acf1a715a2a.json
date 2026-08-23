@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562273",
+  "config_id": "58c9d974-8c45-4eb9-ac44-8acf1a715a2a",
+  "name": "MOTM: Tottenham Hotspur vs Everton 2026-05-24 16:00:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Everton",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "votes": 646,
+      "percentage": 43
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 299,
+      "percentage": 20
+    },
+    {
+      "name": "Destiny Udogie",
+      "votes": 14,
+      "percentage": 1
+    },
+    {
+      "name": "Kevin Danso",
+      "votes": 40,
+      "percentage": 2
+    },
+    {
+      "name": "Micky van de Ven",
+      "votes": 170,
+      "percentage": 11
+    },
+    {
+      "name": "James Garner",
+      "votes": 89,
+      "percentage": 6
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 27,
+      "percentage": 2
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 117,
+      "percentage": 8
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 85,
+      "percentage": 6
+    },
+    {
+      "name": "Vitalii Mykolenko",
+      "votes": 13,
+      "percentage": 1
+    }
+  ]
+}

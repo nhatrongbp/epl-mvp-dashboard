@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562213",
+  "config_id": "e09071e2-de62-4750-b099-d0167e03229d",
+  "name": "MOTM: Sunderland vs Tottenham Hotspur 2026-04-12 14:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Robin Roefs",
+      "votes": 439,
+      "percentage": 25
+    },
+    {
+      "name": "Nordi Mukiele",
+      "votes": 916,
+      "percentage": 53
+    },
+    {
+      "name": "Reinildo Mandava",
+      "votes": 27,
+      "percentage": 2
+    },
+    {
+      "name": "Luke O'Nien",
+      "votes": 38,
+      "percentage": 2
+    },
+    {
+      "name": "Omar Alderete",
+      "votes": 170,
+      "percentage": 10
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 51,
+      "percentage": 3
+    },
+    {
+      "name": "Conor Gallagher",
+      "votes": 17,
+      "percentage": 1
+    },
+    {
+      "name": "Destiny Udogie",
+      "votes": 17,
+      "percentage": 1
+    },
+    {
+      "name": "Cristian Romero",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Richarlison de Andrade",
+      "votes": 30,
+      "percentage": 2
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562008",
+  "config_id": "4526af2a-b146-40a1-abda-a205253377ce",
+  "name": "MOTM: Burnley vs Chelsea 2025-11-22 12:30:00",
+  "teamA": "Burnley",
+  "teamB": "Chelsea",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 31,
+      "percentage": 1
+    },
+    {
+      "name": "Maxime Estève",
+      "votes": 66,
+      "percentage": 1
+    },
+    {
+      "name": "Loum Tchaouna",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Martin Dúbravka",
+      "votes": 56,
+      "percentage": 1
+    },
+    {
+      "name": "Quilindschy Hartman",
+      "votes": 12,
+      "percentage": 0
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 2446,
+      "percentage": 39
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "votes": 516,
+      "percentage": 8
+    },
+    {
+      "name": "Tosin Adarabioyo",
+      "votes": 87,
+      "percentage": 1
+    },
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 2368,
+      "percentage": 37
+    },
+    {
+      "name": "Marc Cucurella Saseta",
+      "votes": 763,
+      "percentage": 12
+    }
+  ]
+}

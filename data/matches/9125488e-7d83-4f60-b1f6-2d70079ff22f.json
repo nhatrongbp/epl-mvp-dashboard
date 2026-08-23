@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562160",
+  "config_id": "9125488e-7d83-4f60-b1f6-2d70079ff22f",
+  "name": "MOTM: Manchester City vs Newcastle United 2026-02-21 20:00:00",
+  "teamA": "Manchester City",
+  "teamB": "Newcastle United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Nico O'Reilly",
+      "votes": 3367,
+      "percentage": 55
+    },
+    {
+      "name": "Rodrigo 'Rodri' Hernandez Cascante",
+      "votes": 45,
+      "percentage": 1
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 1903,
+      "percentage": 31
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 455,
+      "percentage": 7
+    },
+    {
+      "name": "Omar Marmoush",
+      "votes": 121,
+      "percentage": 2
+    },
+    {
+      "name": "Jacob Ramsey",
+      "votes": 53,
+      "percentage": 1
+    },
+    {
+      "name": "Nick Pope",
+      "votes": 48,
+      "percentage": 1
+    },
+    {
+      "name": "Lewis Hall",
+      "votes": 94,
+      "percentage": 1
+    },
+    {
+      "name": "Malick Thiaw",
+      "votes": 35,
+      "percentage": 1
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 18,
+      "percentage": 0
+    }
+  ]
+}

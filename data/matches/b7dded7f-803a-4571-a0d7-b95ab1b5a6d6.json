@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562207",
+  "config_id": "b7dded7f-803a-4571-a0d7-b95ab1b5a6d6",
+  "name": "MOTM: Burnley vs Brighton and Hove Albion 2026-04-11 15:00:00",
+  "teamA": "Burnley",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "James Ward-Prowse",
+      "votes": 35,
+      "percentage": 2
+    },
+    {
+      "name": "Hjalmar Ekdal",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Bashir Humphreys",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Martin Dúbravka",
+      "votes": 72,
+      "percentage": 5
+    },
+    {
+      "name": "Marcus Edwards",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Mats Wieffer",
+      "votes": 750,
+      "percentage": 50
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 581,
+      "percentage": 38
+    },
+    {
+      "name": "Ferdi Kadıoğlu",
+      "votes": 33,
+      "percentage": 2
+    },
+    {
+      "name": "Yasin Ayari",
+      "votes": 24,
+      "percentage": 2
+    },
+    {
+      "name": "Olivier Boscagli",
+      "votes": 8,
+      "percentage": 1
+    }
+  ]
+}

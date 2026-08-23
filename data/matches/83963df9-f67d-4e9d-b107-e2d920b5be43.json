@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562060",
+  "config_id": "83963df9-f67d-4e9d-b107-e2d920b5be43",
+  "name": "MOTM: Leeds United vs Crystal Palace 2025-12-20 20:00:00",
+  "teamA": "Leeds United",
+  "teamB": "Crystal Palace",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Dominic Calvert-Lewin",
+      "votes": 2856,
+      "percentage": 79
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 148,
+      "percentage": 4
+    },
+    {
+      "name": "Jaka Bijol",
+      "votes": 50,
+      "percentage": 1
+    },
+    {
+      "name": "Jayden Bogle",
+      "votes": 21,
+      "percentage": 1
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 197,
+      "percentage": 5
+    },
+    {
+      "name": "Christantus Uche",
+      "votes": 44,
+      "percentage": 1
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 57,
+      "percentage": 2
+    },
+    {
+      "name": "Justin Devenny",
+      "votes": 46,
+      "percentage": 1
+    },
+    {
+      "name": "Jean-Philippe Mateta",
+      "votes": 185,
+      "percentage": 5
+    },
+    {
+      "name": "Jefferson Lerma Solís",
+      "votes": 18,
+      "percentage": 1
+    }
+  ]
+}

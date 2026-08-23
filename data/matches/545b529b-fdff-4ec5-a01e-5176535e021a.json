@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562225",
+  "config_id": "545b529b-fdff-4ec5-a01e-5176535e021a",
+  "name": "MOTM: Bournemouth vs Leeds United 2026-04-22 20:00:00",
+  "teamA": "Bournemouth",
+  "teamB": "Leeds United",
+  "mvp_index": 3,
+  "players": [
+    {
+      "name": "Junior Kroupi",
+      "votes": 768,
+      "percentage": 19
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 427,
+      "percentage": 11
+    },
+    {
+      "name": "Rayan Vitor Simplício Rocha",
+      "votes": 235,
+      "percentage": 6
+    },
+    {
+      "name": "Marcos Senesi Barón",
+      "votes": 1476,
+      "percentage": 37
+    },
+    {
+      "name": "Tyler Adams",
+      "votes": 25,
+      "percentage": 0
+    },
+    {
+      "name": "Sean Longstaff",
+      "votes": 436,
+      "percentage": 11
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 157,
+      "percentage": 4
+    },
+    {
+      "name": "Wilfried Gnonto",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Karl Darlow",
+      "votes": 392,
+      "percentage": 10
+    },
+    {
+      "name": "Tanaka Ao",
+      "votes": 39,
+      "percentage": 1
+    }
+  ]
+}

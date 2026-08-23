@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562271",
+  "config_id": "7496202d-ce4d-4a79-beb0-313a4fc50173",
+  "name": "MOTM: Nottingham Forest vs Bournemouth 2026-05-24 16:00:00",
+  "teamA": "Nottingham Forest",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 863,
+      "percentage": 50
+    },
+    {
+      "name": "Omari Hutchinson",
+      "votes": 19,
+      "percentage": 1
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 200,
+      "percentage": 12
+    },
+    {
+      "name": "Igor Jesus Maciel da Cruz",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "votes": 8,
+      "percentage": 0
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 320,
+      "percentage": 19
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 216,
+      "percentage": 13
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 53,
+      "percentage": 3
+    },
+    {
+      "name": "Tyler Adams",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Adam Smith",
+      "votes": 13,
+      "percentage": 1
+    }
+  ]
+}

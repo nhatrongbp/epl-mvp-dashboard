@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562144",
+  "config_id": "b99bda70-8e27-4a8e-94eb-926656581cc9",
+  "name": "MOTM: Wolverhampton Wanderers vs Chelsea 2026-02-07 15:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Chelsea",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Tolu Arokodare",
+      "votes": 84,
+      "percentage": 1
+    },
+    {
+      "name": "Angel Gomes",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Adam Armstrong",
+      "votes": 9,
+      "percentage": 0
+    },
+    {
+      "name": "Mateus Mané",
+      "votes": 70,
+      "percentage": 1
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 4443,
+      "percentage": 57
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 148,
+      "percentage": 2
+    },
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 2689,
+      "percentage": 34
+    },
+    {
+      "name": "Marc Cucurella Saseta",
+      "votes": 159,
+      "percentage": 2
+    },
+    {
+      "name": "Robert Lynch Sánchez",
+      "votes": 197,
+      "percentage": 3
+    }
+  ]
+}

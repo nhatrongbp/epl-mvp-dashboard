@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561988",
+  "config_id": "3b493a2c-c559-4df2-820d-9784231a26af",
+  "name": "MOTM: Fulham vs Wolverhampton Wanderers 2025-11-01 15:00:00",
+  "teamA": "Fulham",
+  "teamB": "Wolverhampton Wanderers",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Ryan Sessegnon",
+      "votes": 765,
+      "percentage": 52
+    },
+    {
+      "name": "Harry Wilson",
+      "votes": 292,
+      "percentage": 20
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 203,
+      "percentage": 14
+    },
+    {
+      "name": "Kenny Tete",
+      "votes": 22,
+      "percentage": 1
+    },
+    {
+      "name": "Calvin Bassey",
+      "votes": 75,
+      "percentage": 5
+    },
+    {
+      "name": "Marshall Munetsi",
+      "votes": 35,
+      "percentage": 2
+    },
+    {
+      "name": "Jean-Ricner Bellegarde",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "Ki-Jana Hoever",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "André Trindade da Costa Neto",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "Sam Johnstone",
+      "votes": 51,
+      "percentage": 3
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562066",
+  "config_id": "271c6d8c-a66b-4265-81f5-002df53c5d32",
+  "name": "MOTM: Brentford vs Bournemouth 2025-12-27 15:00:00",
+  "teamA": "Brentford",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Kevin Schade",
+      "votes": 3074,
+      "percentage": 61
+    },
+    {
+      "name": "Yehor Yarmoliuk",
+      "votes": 47,
+      "percentage": 1
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 292,
+      "percentage": 6
+    },
+    {
+      "name": "Michael Kayode",
+      "votes": 41,
+      "percentage": 1
+    },
+    {
+      "name": "Vitaly Janelt",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Antoine Semenyo",
+      "votes": 1516,
+      "percentage": 30
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Lewis Cook",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "David Brooks",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 65,
+      "percentage": 1
+    }
+  ]
+}

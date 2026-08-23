@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561987",
+  "config_id": "ffb20c09-84da-4b62-979d-9a038129d498",
+  "name": "MOTM: Crystal Palace vs Brentford 2025-11-01 15:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Brentford",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Jean-Philippe Mateta",
+      "votes": 3478,
+      "percentage": 52
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 2456,
+      "percentage": 37
+    },
+    {
+      "name": "Jefferson Lerma Solís",
+      "votes": 131,
+      "percentage": 2
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 219,
+      "percentage": 3
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 165,
+      "percentage": 2
+    },
+    {
+      "name": "Jordan Henderson",
+      "votes": 85,
+      "percentage": 1
+    },
+    {
+      "name": "Dango Ouattara",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Mikkel Damsgaard",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 40,
+      "percentage": 1
+    },
+    {
+      "name": "Igor Thiago Nascimento Rodrigues",
+      "votes": 130,
+      "percentage": 2
+    }
+  ]
+}

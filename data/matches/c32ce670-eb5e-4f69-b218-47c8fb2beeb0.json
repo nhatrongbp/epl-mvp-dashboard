@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562253",
+  "config_id": "c32ce670-eb5e-4f69-b218-47c8fb2beeb0",
+  "name": "MOTM: Tottenham Hotspur vs Leeds United 2026-05-11 20:00:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Leeds United",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Mathys Tel",
+      "votes": 302,
+      "percentage": 12
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 122,
+      "percentage": 5
+    },
+    {
+      "name": "Antonín Kinský",
+      "votes": 359,
+      "percentage": 14
+    },
+    {
+      "name": "Destiny Udogie",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 216,
+      "percentage": 9
+    },
+    {
+      "name": "Dominic Calvert-Lewin",
+      "votes": 1401,
+      "percentage": 55
+    },
+    {
+      "name": "James Justin",
+      "votes": 56,
+      "percentage": 2
+    },
+    {
+      "name": "Jaka Bijol",
+      "votes": 34,
+      "percentage": 1
+    },
+    {
+      "name": "Tanaka Ao",
+      "votes": 35,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562169",
+  "config_id": "98162623-1ed1-4baf-ae7d-b08cd0792feb",
+  "name": "MOTM: Fulham vs Tottenham Hotspur 2026-03-01 14:00:00",
+  "teamA": "Fulham",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Alex Iwobi",
+      "votes": 699,
+      "percentage": 15
+    },
+    {
+      "name": "Harry Wilson",
+      "votes": 3628,
+      "percentage": 78
+    },
+    {
+      "name": "Oscar Bobb",
+      "votes": 48,
+      "percentage": 1
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Kenny Tete",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Richarlison de Andrade",
+      "votes": 173,
+      "percentage": 4
+    },
+    {
+      "name": "Archie Gray",
+      "votes": 38,
+      "percentage": 1
+    },
+    {
+      "name": "Yves Bissouma",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Dominic Solanke-Mitchell",
+      "votes": 29,
+      "percentage": 1
+    },
+    {
+      "name": "João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "votes": 18,
+      "percentage": 0
+    }
+  ]
+}

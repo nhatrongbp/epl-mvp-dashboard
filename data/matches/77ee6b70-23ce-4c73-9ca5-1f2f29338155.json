@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561896",
+  "config_id": "77ee6b70-23ce-4c73-9ca5-1f2f29338155",
+  "name": "MOTM: Aston Villa vs Newcastle United 2025-08-16 12:30:00",
+  "teamA": "Aston Villa",
+  "teamB": "Newcastle United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Marco Bizot",
+      "votes": 44,
+      "percentage": 42
+    },
+    {
+      "name": "Matty Cash",
+      "votes": 10,
+      "percentage": 9
+    },
+    {
+      "name": "Tyrone Mings",
+      "votes": 6,
+      "percentage": 6
+    },
+    {
+      "name": "Lucas Digne",
+      "votes": 3,
+      "percentage": 3
+    },
+    {
+      "name": "Amadou Onana",
+      "votes": 4,
+      "percentage": 4
+    },
+    {
+      "name": "Tino Livramento",
+      "votes": 9,
+      "percentage": 8
+    },
+    {
+      "name": "Nick Pope",
+      "votes": 8,
+      "percentage": 7
+    },
+    {
+      "name": "Dan Burn",
+      "votes": 11,
+      "percentage": 10
+    },
+    {
+      "name": "Fabian Schär",
+      "votes": 8,
+      "percentage": 7
+    },
+    {
+      "name": "Kieran Trippier",
+      "votes": 4,
+      "percentage": 4
+    }
+  ]
+}

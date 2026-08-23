@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562048",
+  "config_id": "c0f61c11-00a7-4c7f-9ee2-5b1d09bc973e",
+  "name": "MOTM: Chelsea vs Everton 2025-12-13 15:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Everton",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Malo Gusto",
+      "votes": 4152,
+      "percentage": 46
+    },
+    {
+      "name": "Wesley Fofana",
+      "votes": 355,
+      "percentage": 4
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "votes": 2495,
+      "percentage": 28
+    },
+    {
+      "name": "Robert Lynch Sánchez",
+      "votes": 710,
+      "percentage": 8
+    },
+    {
+      "name": "Marc Cucurella Saseta",
+      "votes": 911,
+      "percentage": 10
+    },
+    {
+      "name": "James Garner",
+      "votes": 99,
+      "percentage": 1
+    },
+    {
+      "name": "Carlos Alcaraz Durán",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Idrissa Gana Gueye",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 135,
+      "percentage": 2
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 123,
+      "percentage": 1
+    }
+  ]
+}

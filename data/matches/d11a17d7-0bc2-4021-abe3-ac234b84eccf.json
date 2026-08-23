@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561902",
+  "config_id": "d11a17d7-0bc2-4021-abe3-ac234b84eccf",
+  "name": "MOTM: Chelsea vs Crystal Palace 2025-08-17 14:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Crystal Palace",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Marc Cucurella Saseta",
+      "votes": 36,
+      "percentage": 25
+    },
+    {
+      "name": "Josh Acheampong",
+      "votes": 15,
+      "percentage": 10
+    },
+    {
+      "name": "Robert Lynch Sánchez",
+      "votes": 52,
+      "percentage": 36
+    },
+    {
+      "name": "Reece James",
+      "votes": 9,
+      "percentage": 6
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "votes": 4,
+      "percentage": 3
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "votes": 7,
+      "percentage": 5
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 11,
+      "percentage": 8
+    },
+    {
+      "name": "Chris Richards",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 7,
+      "percentage": 5
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 3,
+      "percentage": 2
+    }
+  ]
+}

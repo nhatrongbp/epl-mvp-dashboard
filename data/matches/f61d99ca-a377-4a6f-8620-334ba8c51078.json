@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562194",
+  "config_id": "f61d99ca-a377-4a6f-8620-334ba8c51078",
+  "name": "MOTM: West Ham United vs Manchester City 2026-03-14 20:00:00",
+  "teamA": "West Ham United",
+  "teamB": "Manchester City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Konstantinos Mavropanos",
+      "votes": 1148,
+      "percentage": 42
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 395,
+      "percentage": 15
+    },
+    {
+      "name": "Jean-Clair Todibo",
+      "votes": 29,
+      "percentage": 1
+    },
+    {
+      "name": "Tomáš Souček",
+      "votes": 30,
+      "percentage": 1
+    },
+    {
+      "name": "Mads Hermansen",
+      "votes": 308,
+      "percentage": 11
+    },
+    {
+      "name": "Bernardo Mota Veiga de Carvalho e Silva",
+      "votes": 524,
+      "percentage": 19
+    },
+    {
+      "name": "Rodrigo 'Rodri' Hernandez Cascante",
+      "votes": 66,
+      "percentage": 3
+    },
+    {
+      "name": "Rayan Aït-Nouri",
+      "votes": 66,
+      "percentage": 2
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "votes": 60,
+      "percentage": 2
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 105,
+      "percentage": 4
+    }
+  ]
+}

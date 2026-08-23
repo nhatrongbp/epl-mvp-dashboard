@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561924",
+  "config_id": "22ab7578-a5e7-4841-a806-d5dc04f69038",
+  "name": "MOTM: Wolverhampton Wanderers vs Everton 2025-08-30 15:00:00",
+  "teamA": "Wolverhampton Wanderers",
+  "teamB": "Everton",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Hwang Hee-chan",
+      "votes": 78,
+      "percentage": 4
+    },
+    {
+      "name": "David Møller Wolfe",
+      "votes": 9,
+      "percentage": 0
+    },
+    {
+      "name": "Marshall Munetsi",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Rodrigo Martins Gomes",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 369,
+      "percentage": 17
+    },
+    {
+      "name": "Jack Grealish",
+      "votes": 1086,
+      "percentage": 52
+    },
+    {
+      "name": "Norberto Bercique Gomes Betuncal",
+      "votes": 75,
+      "percentage": 4
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 444,
+      "percentage": 21
+    },
+    {
+      "name": "James Garner",
+      "votes": 21,
+      "percentage": 1
+    }
+  ]
+}

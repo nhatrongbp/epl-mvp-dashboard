@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562078",
+  "config_id": "b2a32b0c-2c1b-4e52-8568-257efcdca0a2",
+  "name": "MOTM: Chelsea vs Bournemouth 2025-12-30 19:30:00",
+  "teamA": "Chelsea",
+  "teamB": "Bournemouth",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Enzo Fernández",
+      "votes": 827,
+      "percentage": 20
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 906,
+      "percentage": 22
+    },
+    {
+      "name": "Estêvão Almeida de Oliveira Gonçalves",
+      "votes": 1152,
+      "percentage": 29
+    },
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 225,
+      "percentage": 6
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 166,
+      "percentage": 4
+    },
+    {
+      "name": "David Brooks",
+      "votes": 358,
+      "percentage": 9
+    },
+    {
+      "name": "Justin Kluivert",
+      "votes": 232,
+      "percentage": 6
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 58,
+      "percentage": 1
+    },
+    {
+      "name": "Álex Jiménez Sánchez",
+      "votes": 63,
+      "percentage": 2
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 55,
+      "percentage": 1
+    }
+  ]
+}

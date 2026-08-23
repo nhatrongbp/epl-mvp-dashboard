@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562108",
+  "config_id": "727f7a0e-5a13-4de3-9748-9c3196ddceae",
+  "name": "MOTM: Leeds United vs Fulham 2026-01-17 15:00:00",
+  "teamA": "Leeds United",
+  "teamB": "Fulham",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "James Justin",
+      "votes": 289,
+      "percentage": 17
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 256,
+      "percentage": 15
+    },
+    {
+      "name": "Lukas Nmecha",
+      "votes": 630,
+      "percentage": 37
+    },
+    {
+      "name": "Jayden Bogle",
+      "votes": 33,
+      "percentage": 2
+    },
+    {
+      "name": "Joe Rodon",
+      "votes": 101,
+      "percentage": 6
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 123,
+      "percentage": 7
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 30,
+      "percentage": 2
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "votes": 76,
+      "percentage": 4
+    },
+    {
+      "name": "Joachim Andersen",
+      "votes": 151,
+      "percentage": 9
+    },
+    {
+      "name": "Timothy Castagne",
+      "votes": 18,
+      "percentage": 1
+    }
+  ]
+}

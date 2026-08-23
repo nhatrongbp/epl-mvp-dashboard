@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562104",
+  "config_id": "01cd9bee-df7f-47d5-8bb8-0b20910a081b",
+  "name": "MOTM: West Ham United vs Nottingham Forest 2026-01-06 20:00:00",
+  "teamA": "West Ham United",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Tomáš Souček",
+      "votes": 84,
+      "percentage": 3
+    },
+    {
+      "name": "Mateus Gonçalo Espanha Fernandes",
+      "votes": 20,
+      "percentage": 1
+    },
+    {
+      "name": "Crysencio Summerville",
+      "votes": 54,
+      "percentage": 2
+    },
+    {
+      "name": "Jarrod Bowen",
+      "votes": 386,
+      "percentage": 14
+    },
+    {
+      "name": "Ollie Scarles",
+      "votes": 36,
+      "percentage": 1
+    },
+    {
+      "name": "Nicolás Domínguez",
+      "votes": 309,
+      "percentage": 11
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 933,
+      "percentage": 33
+    },
+    {
+      "name": "Neco Williams",
+      "votes": 175,
+      "percentage": 6
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 754,
+      "percentage": 27
+    },
+    {
+      "name": "Ola Aina",
+      "votes": 41,
+      "percentage": 2
+    }
+  ]
+}

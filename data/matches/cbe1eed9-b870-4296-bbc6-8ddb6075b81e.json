@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562224",
+  "config_id": "cbe1eed9-b870-4296-bbc6-8ddb6075b81e",
+  "name": "MOTM: Tottenham Hotspur vs Brighton and Hove Albion 2026-04-18 17:30:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 9,
+  "players": [
+    {
+      "name": "Xavi Simons",
+      "votes": 881,
+      "percentage": 28
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 73,
+      "percentage": 2
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Conor Gallagher",
+      "votes": 19,
+      "percentage": 1
+    },
+    {
+      "name": "Lucas Bergvall",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "Pascal Groß",
+      "votes": 533,
+      "percentage": 17
+    },
+    {
+      "name": "Mitoma Kaoru",
+      "votes": 265,
+      "percentage": 8
+    },
+    {
+      "name": "Georginio Rutter",
+      "votes": 264,
+      "percentage": 8
+    },
+    {
+      "name": "Yankuba Minteh",
+      "votes": 92,
+      "percentage": 3
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 994,
+      "percentage": 32
+    }
+  ]
+}

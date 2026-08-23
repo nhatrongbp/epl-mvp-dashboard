@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561969",
+  "config_id": "1d69a458-3f97-44bf-aa95-30ec0242bc9f",
+  "name": "MOTM: Liverpool vs Manchester United 2025-10-19 16:30:00",
+  "teamA": "Liverpool",
+  "teamB": "Manchester United",
+  "mvp_index": 7,
+  "players": [
+    {
+      "name": "Cody Gakpo",
+      "votes": 1856,
+      "percentage": 14
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 141,
+      "percentage": 1
+    },
+    {
+      "name": "Federico Chiesa",
+      "votes": 93,
+      "percentage": 1
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 31,
+      "percentage": 0
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 128,
+      "percentage": 1
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 1696,
+      "percentage": 13
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 3325,
+      "percentage": 26
+    },
+    {
+      "name": "Harry Maguire",
+      "votes": 4076,
+      "percentage": 32
+    },
+    {
+      "name": "Senne Lammens",
+      "votes": 1416,
+      "percentage": 11
+    },
+    {
+      "name": "Amad Diallo",
+      "votes": 161,
+      "percentage": 1
+    }
+  ]
+}

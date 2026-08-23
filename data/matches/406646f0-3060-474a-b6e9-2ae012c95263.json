@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562223",
+  "config_id": "406646f0-3060-474a-b6e9-2ae012c95263",
+  "name": "MOTM: Nottingham Forest vs Burnley 2026-04-19 14:00:00",
+  "teamA": "Nottingham Forest",
+  "teamB": "Burnley",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 2480,
+      "percentage": 93
+    },
+    {
+      "name": "Nikola Milenković",
+      "votes": 54,
+      "percentage": 2
+    },
+    {
+      "name": "Omari Hutchinson",
+      "votes": 14,
+      "percentage": 1
+    },
+    {
+      "name": "Ryan Yates",
+      "votes": 15,
+      "percentage": 1
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Zian Flemming",
+      "votes": 45,
+      "percentage": 2
+    },
+    {
+      "name": "Quilindschy Hartman",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "James Ward-Prowse",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Jaidon Anthony",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Marcus Edwards",
+      "votes": 14,
+      "percentage": 0
+    }
+  ]
+}

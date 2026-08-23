@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562074",
+  "config_id": "f73e295d-01aa-42a4-a574-f8d2f52f66b2",
+  "name": "MOTM: West Ham United vs Fulham 2025-12-27 15:00:00",
+  "teamA": "West Ham United",
+  "teamB": "Fulham",
+  "mvp_index": 9,
+  "players": [
+    {
+      "name": "Soungoutou Magassa",
+      "votes": 103,
+      "percentage": 2
+    },
+    {
+      "name": "Mateus Gonçalo Espanha Fernandes",
+      "votes": 27,
+      "percentage": 1
+    },
+    {
+      "name": "Kyle Walker-Peters",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Freddie Potts",
+      "votes": 35,
+      "percentage": 1
+    },
+    {
+      "name": "Jean-Clair Todibo",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Antonee Robinson",
+      "votes": 427,
+      "percentage": 9
+    },
+    {
+      "name": "Raúl Jiménez Rodríguez",
+      "votes": 1168,
+      "percentage": 25
+    },
+    {
+      "name": "Jorge Cuenca Barreno",
+      "votes": 31,
+      "percentage": 1
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 165,
+      "percentage": 3
+    },
+    {
+      "name": "Harry Wilson",
+      "votes": 2677,
+      "percentage": 57
+    }
+  ]
+}

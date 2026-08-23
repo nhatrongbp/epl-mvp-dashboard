@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561917",
+  "config_id": "f99b1bd4-d1d7-4617-a9ff-0fec325c654f",
+  "name": "MOTM: Chelsea vs Fulham 2025-08-30 12:30:00",
+  "teamA": "Chelsea",
+  "teamB": "Fulham",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 6183,
+      "percentage": 80
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "votes": 370,
+      "percentage": 5
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 721,
+      "percentage": 9
+    },
+    {
+      "name": "Marc Cucurella Saseta",
+      "votes": 440,
+      "percentage": 6
+    },
+    {
+      "name": "Malo Gusto",
+      "votes": 39,
+      "percentage": 0
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 22,
+      "percentage": 0
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Josh King",
+      "votes": 36,
+      "percentage": 0
+    },
+    {
+      "name": "Joachim Andersen",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Saša Lukić",
+      "votes": 5,
+      "percentage": 0
+    }
+  ]
+}

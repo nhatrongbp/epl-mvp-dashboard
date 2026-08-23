@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561947",
+  "config_id": "d13d5b8a-c500-40ec-836e-1b36aff27cc6",
+  "name": "MOTM: Chelsea vs Brighton and Hove Albion 2025-09-27 15:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Enzo Fernández",
+      "votes": 513,
+      "percentage": 17
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 250,
+      "percentage": 8
+    },
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 691,
+      "percentage": 23
+    },
+    {
+      "name": "Reece James",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Estêvão Almeida de Oliveira Gonçalves",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Danny Welbeck",
+      "votes": 1279,
+      "percentage": 42
+    },
+    {
+      "name": "Maxim De Cuyper",
+      "votes": 108,
+      "percentage": 4
+    },
+    {
+      "name": "Brajan Gruda",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Yankuba Minteh",
+      "votes": 154,
+      "percentage": 5
+    },
+    {
+      "name": "Mats Wieffer",
+      "votes": 12,
+      "percentage": 0
+    }
+  ]
+}

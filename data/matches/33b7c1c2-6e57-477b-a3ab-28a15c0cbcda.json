@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562187",
+  "config_id": "33b7c1c2-6e57-477b-a3ab-28a15c0cbcda",
+  "name": "MOTM: Burnley vs Bournemouth 2026-03-14 15:00:00",
+  "teamA": "Burnley",
+  "teamB": "Bournemouth",
+  "mvp_index": 9,
+  "players": [
+    {
+      "name": "Bashir Humphreys",
+      "votes": 44,
+      "percentage": 1
+    },
+    {
+      "name": "Martin Dúbravka",
+      "votes": 428,
+      "percentage": 11
+    },
+    {
+      "name": "James Ward-Prowse",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Kyle Walker",
+      "votes": 27,
+      "percentage": 1
+    },
+    {
+      "name": "Maxime Estève",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 349,
+      "percentage": 9
+    },
+    {
+      "name": "Adam Smith",
+      "votes": 21,
+      "percentage": 1
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 123,
+      "percentage": 3
+    },
+    {
+      "name": "James Hill",
+      "votes": 1386,
+      "percentage": 36
+    },
+    {
+      "name": "Marcos Senesi Barón",
+      "votes": 1397,
+      "percentage": 36
+    }
+  ]
+}

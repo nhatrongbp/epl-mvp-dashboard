@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562211",
+  "config_id": "b7e027b5-0596-42cf-b549-a68b844d3a3f",
+  "name": "MOTM: Manchester United vs Leeds United 2026-04-13 20:00:00",
+  "teamA": "Manchester United",
+  "teamB": "Leeds United",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 438,
+      "percentage": 9
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 2548,
+      "percentage": 54
+    },
+    {
+      "name": "Manuel Ugarte Ribeiro",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Leny Yoro",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Amad Diallo",
+      "votes": 12,
+      "percentage": 0
+    },
+    {
+      "name": "Noah Okafor",
+      "votes": 1415,
+      "percentage": 30
+    },
+    {
+      "name": "Jayden Bogle",
+      "votes": 47,
+      "percentage": 1
+    },
+    {
+      "name": "Karl Darlow",
+      "votes": 119,
+      "percentage": 3
+    },
+    {
+      "name": "Brenden Aaronson",
+      "votes": 42,
+      "percentage": 1
+    },
+    {
+      "name": "Tanaka Ao",
+      "votes": 61,
+      "percentage": 1
+    }
+  ]
+}

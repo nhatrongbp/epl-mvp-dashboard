@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562077",
+  "config_id": "fdb2eec0-1c8a-4220-9fbe-cbf20f315fbb",
+  "name": "MOTM: Burnley vs Newcastle United 2025-12-30 19:30:00",
+  "teamA": "Burnley",
+  "teamB": "Newcastle United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Josh Laurent",
+      "votes": 73,
+      "percentage": 2
+    },
+    {
+      "name": "Armando Broja",
+      "votes": 33,
+      "percentage": 1
+    },
+    {
+      "name": "Bashir Humphreys",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "Lesley Ugochukwu",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 2755,
+      "percentage": 68
+    },
+    {
+      "name": "Joelinton Cássio Apolinário de Lira",
+      "votes": 280,
+      "percentage": 7
+    },
+    {
+      "name": "Yoane Wissa",
+      "votes": 343,
+      "percentage": 8
+    },
+    {
+      "name": "Lewis Hall",
+      "votes": 426,
+      "percentage": 11
+    },
+    {
+      "name": "Fabian Schär",
+      "votes": 78,
+      "percentage": 2
+    }
+  ]
+}

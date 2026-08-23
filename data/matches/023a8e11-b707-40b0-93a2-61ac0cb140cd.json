@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562215",
+  "config_id": "023a8e11-b707-40b0-93a2-61ac0cb140cd",
+  "name": "MOTM: Aston Villa vs Sunderland 2026-04-19 14:00:00",
+  "teamA": "Aston Villa",
+  "teamB": "Sunderland",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Ollie Watkins",
+      "votes": 1658,
+      "percentage": 57
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 777,
+      "percentage": 27
+    },
+    {
+      "name": "Tammy Abraham",
+      "votes": 150,
+      "percentage": 5
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "John McGinn",
+      "votes": 55,
+      "percentage": 2
+    },
+    {
+      "name": "Enzo Le Fée",
+      "votes": 103,
+      "percentage": 4
+    },
+    {
+      "name": "Wilson Isidor",
+      "votes": 44,
+      "percentage": 2
+    },
+    {
+      "name": "Chris Rigg",
+      "votes": 49,
+      "percentage": 2
+    },
+    {
+      "name": "Noah Sadiki",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Trai Hume",
+      "votes": 23,
+      "percentage": 1
+    }
+  ]
+}

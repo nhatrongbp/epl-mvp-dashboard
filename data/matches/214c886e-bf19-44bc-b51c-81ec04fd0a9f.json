@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561919",
+  "config_id": "214c886e-bf19-44bc-b51c-81ec04fd0a9f",
+  "name": "MOTM: Liverpool vs Arsenal 2025-08-31 16:30:00",
+  "teamA": "Liverpool",
+  "teamB": "Arsenal",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 921,
+      "percentage": 70
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 129,
+      "percentage": 10
+    },
+    {
+      "name": "Alisson Becker",
+      "votes": 24,
+      "percentage": 2
+    },
+    {
+      "name": "Virgil van Dijk",
+      "votes": 131,
+      "percentage": 10
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 11,
+      "percentage": 1
+    },
+    {
+      "name": "Cristhian Mosquera",
+      "votes": 19,
+      "percentage": 1
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 23,
+      "percentage": 2
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 28,
+      "percentage": 2
+    },
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 22,
+      "percentage": 2
+    },
+    {
+      "name": "Gabriel Martinelli Silva",
+      "votes": 5,
+      "percentage": 0
+    }
+  ]
+}

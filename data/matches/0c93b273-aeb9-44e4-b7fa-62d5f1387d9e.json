@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562062",
+  "config_id": "0c93b273-aeb9-44e4-b7fa-62d5f1387d9e",
+  "name": "MOTM: Newcastle United vs Chelsea 2025-12-20 12:30:00",
+  "teamA": "Newcastle United",
+  "teamB": "Chelsea",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Nick Woltemade",
+      "votes": 4263,
+      "percentage": 40
+    },
+    {
+      "name": "Anthony Gordon",
+      "votes": 313,
+      "percentage": 3
+    },
+    {
+      "name": "Jacob Murphy",
+      "votes": 27,
+      "percentage": 0
+    },
+    {
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "votes": 404,
+      "percentage": 4
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 77,
+      "percentage": 1
+    },
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 1070,
+      "percentage": 10
+    },
+    {
+      "name": "Robert Lynch Sánchez",
+      "votes": 760,
+      "percentage": 7
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 220,
+      "percentage": 2
+    },
+    {
+      "name": "Reece James",
+      "votes": 3256,
+      "percentage": 31
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 254,
+      "percentage": 2
+    }
+  ]
+}

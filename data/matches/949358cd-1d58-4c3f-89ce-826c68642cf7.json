@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562000",
+  "config_id": "949358cd-1d58-4c3f-89ce-826c68642cf7",
+  "name": "MOTM: Manchester City vs Liverpool 2025-11-09 16:30:00",
+  "teamA": "Manchester City",
+  "teamB": "Liverpool",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Jérémy Doku",
+      "votes": 4582,
+      "percentage": 74
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 179,
+      "percentage": 3
+    },
+    {
+      "name": "Nico González Iglesias",
+      "votes": 233,
+      "percentage": 4
+    },
+    {
+      "name": "Nico O'Reilly",
+      "votes": 285,
+      "percentage": 4
+    },
+    {
+      "name": "Rúben dos Santos Gato Alves Dias",
+      "votes": 156,
+      "percentage": 2
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 230,
+      "percentage": 4
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 102,
+      "percentage": 2
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 184,
+      "percentage": 3
+    },
+    {
+      "name": "Giorgi Mamardashvili",
+      "votes": 165,
+      "percentage": 3
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 43,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562040",
+  "config_id": "ffcee5b8-5263-4f3f-8dc4-1acb2afc8e0c",
+  "name": "MOTM: Leeds United vs Liverpool 2025-12-06 17:30:00",
+  "teamA": "Leeds United",
+  "teamB": "Liverpool",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Anton Stach",
+      "votes": 716,
+      "percentage": 12
+    },
+    {
+      "name": "Tanaka Ao",
+      "votes": 997,
+      "percentage": 17
+    },
+    {
+      "name": "Brenden Aaronson",
+      "votes": 34,
+      "percentage": 1
+    },
+    {
+      "name": "Wilfried Gnonto",
+      "votes": 41,
+      "percentage": 1
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 56,
+      "percentage": 1
+    },
+    {
+      "name": "Hugo Ekitiké",
+      "votes": 2648,
+      "percentage": 46
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 1024,
+      "percentage": 18
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 182,
+      "percentage": 3
+    },
+    {
+      "name": "Conor Bradley",
+      "votes": 38,
+      "percentage": 1
+    },
+    {
+      "name": "Curtis Jones",
+      "votes": 29,
+      "percentage": 0
+    }
+  ]
+}

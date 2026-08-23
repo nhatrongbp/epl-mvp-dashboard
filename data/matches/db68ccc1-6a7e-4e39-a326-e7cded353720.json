@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561957",
+  "config_id": "db68ccc1-6a7e-4e39-a326-e7cded353720",
+  "name": "MOTM: Aston Villa vs Burnley 2025-10-05 14:00:00",
+  "teamA": "Aston Villa",
+  "teamB": "Burnley",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Donyell Malen",
+      "votes": 1352,
+      "percentage": 66
+    },
+    {
+      "name": "Boubacar Kamara",
+      "votes": 43,
+      "percentage": 2
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 327,
+      "percentage": 16
+    },
+    {
+      "name": "Lucas Digne",
+      "votes": 61,
+      "percentage": 3
+    },
+    {
+      "name": "Pau Torres",
+      "votes": 35,
+      "percentage": 2
+    },
+    {
+      "name": "Josh Cullen",
+      "votes": 104,
+      "percentage": 5
+    },
+    {
+      "name": "Lesley Ugochukwu",
+      "votes": 66,
+      "percentage": 3
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 21,
+      "percentage": 1
+    },
+    {
+      "name": "Josh Laurent",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "Quilindschy Hartman",
+      "votes": 38,
+      "percentage": 2
+    }
+  ]
+}

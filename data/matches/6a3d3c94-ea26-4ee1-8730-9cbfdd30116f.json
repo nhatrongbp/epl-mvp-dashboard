@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562055",
+  "config_id": "6a3d3c94-ea26-4ee1-8730-9cbfdd30116f",
+  "name": "MOTM: Bournemouth vs Burnley 2025-12-20 15:00:00",
+  "teamA": "Bournemouth",
+  "teamB": "Burnley",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Antoine Semenyo",
+      "votes": 3712,
+      "percentage": 68
+    },
+    {
+      "name": "Marcos Senesi Barón",
+      "votes": 843,
+      "percentage": 15
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 105,
+      "percentage": 2
+    },
+    {
+      "name": "Lewis Cook",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 171,
+      "percentage": 3
+    },
+    {
+      "name": "Armando Broja",
+      "votes": 564,
+      "percentage": 10
+    },
+    {
+      "name": "Marcus Edwards",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Josh Cullen",
+      "votes": 29,
+      "percentage": 1
+    },
+    {
+      "name": "Jaidon Anthony",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Lesley Ugochukwu",
+      "votes": 17,
+      "percentage": 0
+    }
+  ]
+}

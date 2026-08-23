@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561942",
+  "config_id": "168eb2bd-ef33-4d36-bd5e-7022cb1f1767",
+  "name": "MOTM: Sunderland vs Aston Villa 2025-09-21 14:00:00",
+  "teamA": "Sunderland",
+  "teamB": "Aston Villa",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Wilson Isidor",
+      "votes": 489,
+      "percentage": 24
+    },
+    {
+      "name": "Granit Xhaka",
+      "votes": 313,
+      "percentage": 15
+    },
+    {
+      "name": "Nordi Mukiele",
+      "votes": 133,
+      "percentage": 7
+    },
+    {
+      "name": "Trai Hume",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Omar Alderete",
+      "votes": 73,
+      "percentage": 4
+    },
+    {
+      "name": "Matty Cash",
+      "votes": 786,
+      "percentage": 39
+    },
+    {
+      "name": "Boubacar Kamara",
+      "votes": 27,
+      "percentage": 1
+    },
+    {
+      "name": "Tyrone Mings",
+      "votes": 62,
+      "percentage": 3
+    },
+    {
+      "name": "John McGinn",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "Emiliano Martínez Romero",
+      "votes": 97,
+      "percentage": 5
+    }
+  ]
+}

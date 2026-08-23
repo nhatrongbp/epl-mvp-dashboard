@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561911",
+  "config_id": "d5833fb4-3e51-4e9b-aa19-e86666957d76",
+  "name": "MOTM: Fulham vs Manchester United 2025-08-24 16:30:00",
+  "teamA": "Fulham",
+  "teamB": "Manchester United",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Alex Iwobi",
+      "votes": 387,
+      "percentage": 17
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "votes": 447,
+      "percentage": 20
+    },
+    {
+      "name": "Saša Lukić",
+      "votes": 27,
+      "percentage": 1
+    },
+    {
+      "name": "Kenny Tete",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Ryan Sessegnon",
+      "votes": 14,
+      "percentage": 1
+    },
+    {
+      "name": "Matthijs de Ligt",
+      "votes": 261,
+      "percentage": 12
+    },
+    {
+      "name": "Leny Yoro",
+      "votes": 651,
+      "percentage": 30
+    },
+    {
+      "name": "Altay Bayındır",
+      "votes": 66,
+      "percentage": 3
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 269,
+      "percentage": 12
+    },
+    {
+      "name": "Mason Mount",
+      "votes": 70,
+      "percentage": 3
+    }
+  ]
+}

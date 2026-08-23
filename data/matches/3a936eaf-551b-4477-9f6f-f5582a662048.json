@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561999",
+  "config_id": "3a936eaf-551b-4477-9f6f-f5582a662048",
+  "name": "MOTM: Everton vs Fulham 2025-11-08 15:00:00",
+  "teamA": "Everton",
+  "teamB": "Fulham",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Michael Keane",
+      "votes": 543,
+      "percentage": 31
+    },
+    {
+      "name": "Idrissa Gana Gueye",
+      "votes": 292,
+      "percentage": 16
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 260,
+      "percentage": 15
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 523,
+      "percentage": 29
+    },
+    {
+      "name": "Vitalii Mykolenko",
+      "votes": 38,
+      "percentage": 2
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Alex Iwobi",
+      "votes": 30,
+      "percentage": 2
+    },
+    {
+      "name": "Kenny Tete",
+      "votes": 10,
+      "percentage": 1
+    },
+    {
+      "name": "Ryan Sessegnon",
+      "votes": 31,
+      "percentage": 2
+    },
+    {
+      "name": "Calvin Bassey",
+      "votes": 20,
+      "percentage": 1
+    }
+  ]
+}

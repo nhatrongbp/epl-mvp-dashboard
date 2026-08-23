@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562255",
+  "config_id": "a143d1ce-59b8-4512-9629-a21a3032dff4",
+  "name": "MOTM: Bournemouth vs Manchester City 2026-05-19 19:30:00",
+  "teamA": "Bournemouth",
+  "teamB": "Manchester City",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Junior Kroupi",
+      "votes": 870,
+      "percentage": 22
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 69,
+      "percentage": 2
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 222,
+      "percentage": 6
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 47,
+      "percentage": 1
+    },
+    {
+      "name": "Adam Smith",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 2391,
+      "percentage": 59
+    },
+    {
+      "name": "Rodrigo 'Rodri' Hernandez Cascante",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Matheus Nunes",
+      "votes": 33,
+      "percentage": 1
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 215,
+      "percentage": 5
+    },
+    {
+      "name": "Jérémy Doku",
+      "votes": 119,
+      "percentage": 3
+    }
+  ]
+}

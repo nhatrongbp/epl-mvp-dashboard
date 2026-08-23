@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562239",
+  "config_id": "c8347b66-4cc8-4a8a-8c9f-2dd95ace604c",
+  "name": "MOTM: Chelsea vs Nottingham Forest 2026-05-04 15:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 724,
+      "percentage": 26
+    },
+    {
+      "name": "Marc Cucurella Saseta",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 29,
+      "percentage": 1
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Roméo Lavia",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Taiwo Awoniyi",
+      "votes": 1029,
+      "percentage": 37
+    },
+    {
+      "name": "Dilane Bakwa",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Matz Sels",
+      "votes": 128,
+      "percentage": 5
+    },
+    {
+      "name": "Igor Jesus Maciel da Cruz",
+      "votes": 128,
+      "percentage": 5
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 686,
+      "percentage": 25
+    }
+  ]
+}

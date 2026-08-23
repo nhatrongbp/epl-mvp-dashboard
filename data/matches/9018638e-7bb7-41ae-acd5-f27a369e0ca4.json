@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562020",
+  "config_id": "9018638e-7bb7-41ae-acd5-f27a369e0ca4",
+  "name": "MOTM: Manchester City vs Leeds United 2025-11-29 15:00:00",
+  "teamA": "Manchester City",
+  "teamB": "Leeds United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Phil Foden",
+      "votes": 3940,
+      "percentage": 71
+    },
+    {
+      "name": "Tijjani Reijnders",
+      "votes": 188,
+      "percentage": 3
+    },
+    {
+      "name": "Nico O'Reilly",
+      "votes": 644,
+      "percentage": 12
+    },
+    {
+      "name": "Nico González Iglesias",
+      "votes": 47,
+      "percentage": 1
+    },
+    {
+      "name": "Jérémy Doku",
+      "votes": 327,
+      "percentage": 6
+    },
+    {
+      "name": "Dominic Calvert-Lewin",
+      "votes": 264,
+      "percentage": 5
+    },
+    {
+      "name": "Lukas Nmecha",
+      "votes": 62,
+      "percentage": 1
+    },
+    {
+      "name": "Ilia Gruev",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Tanaka Ao",
+      "votes": 31,
+      "percentage": 1
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 29,
+      "percentage": 0
+    }
+  ]
+}

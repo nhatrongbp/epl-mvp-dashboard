@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562018",
+  "config_id": "04296367-86fd-4e7d-a3f6-ed842a5718e1",
+  "name": "MOTM: Crystal Palace vs Manchester United 2025-11-30 12:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Manchester United",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Adam Wharton",
+      "votes": 116,
+      "percentage": 2
+    },
+    {
+      "name": "Jean-Philippe Mateta",
+      "votes": 1027,
+      "percentage": 13
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 73,
+      "percentage": 1
+    },
+    {
+      "name": "Daichi Kamada",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 108,
+      "percentage": 2
+    },
+    {
+      "name": "Joshua Zirkzee",
+      "votes": 1103,
+      "percentage": 14
+    },
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 4043,
+      "percentage": 51
+    },
+    {
+      "name": "Mason Mount",
+      "votes": 1048,
+      "percentage": 13
+    },
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 159,
+      "percentage": 2
+    },
+    {
+      "name": "Senne Lammens",
+      "votes": 186,
+      "percentage": 2
+    }
+  ]
+}

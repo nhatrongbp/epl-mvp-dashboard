@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562075",
+  "config_id": "2f8de382-f090-42f1-b9aa-1ef4bd99fee8",
+  "name": "MOTM: Arsenal vs Aston Villa 2025-12-30 20:15:00",
+  "teamA": "Arsenal",
+  "teamB": "Aston Villa",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Gabriel dos Santos Magalhães",
+      "votes": 3657,
+      "percentage": 41
+    },
+    {
+      "name": "Leandro Trossard",
+      "votes": 2054,
+      "percentage": 23
+    },
+    {
+      "name": "Martín Zubimendi Ibáñez",
+      "votes": 377,
+      "percentage": 4
+    },
+    {
+      "name": "Jurriën Timber",
+      "votes": 1297,
+      "percentage": 15
+    },
+    {
+      "name": "Martin Ødegaard",
+      "votes": 881,
+      "percentage": 10
+    },
+    {
+      "name": "Ollie Watkins",
+      "votes": 342,
+      "percentage": 4
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 24,
+      "percentage": 0
+    },
+    {
+      "name": "Donyell Malen",
+      "votes": 21,
+      "percentage": 0
+    },
+    {
+      "name": "Ezri Konsa Ngoyo",
+      "votes": 32,
+      "percentage": 0
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 286,
+      "percentage": 3
+    }
+  ]
+}

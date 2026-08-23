@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562219",
+  "config_id": "2272457c-5335-47b9-97e3-f620654f6d69",
+  "name": "MOTM: Everton vs Liverpool 2026-04-19 14:00:00",
+  "teamA": "Everton",
+  "teamB": "Liverpool",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Norberto Bercique Gomes Betuncal",
+      "votes": 182,
+      "percentage": 3
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 145,
+      "percentage": 2
+    },
+    {
+      "name": "James Garner",
+      "votes": 64,
+      "percentage": 1
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 73,
+      "percentage": 1
+    },
+    {
+      "name": "Idrissa Gana Gueye",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Mohamed Salah",
+      "votes": 1854,
+      "percentage": 30
+    },
+    {
+      "name": "Virgil van Dijk",
+      "votes": 3503,
+      "percentage": 56
+    },
+    {
+      "name": "Cody Gakpo",
+      "votes": 121,
+      "percentage": 2
+    },
+    {
+      "name": "Curtis Jones",
+      "votes": 275,
+      "percentage": 4
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "votes": 81,
+      "percentage": 1
+    }
+  ]
+}

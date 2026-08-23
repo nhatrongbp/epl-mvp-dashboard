@@ -1,0 +1,60 @@
+{
+  "opta_id": "2561979",
+  "config_id": "67e8f36e-46d6-40ba-bef8-0c934dc97e55",
+  "name": "MOTM: Chelsea vs Sunderland 2025-10-25 15:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Sunderland",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 316,
+      "percentage": 9
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 355,
+      "percentage": 10
+    },
+    {
+      "name": "Alejandro Garnacho Ferreyra",
+      "votes": 212,
+      "percentage": 6
+    },
+    {
+      "name": "Reece James",
+      "votes": 121,
+      "percentage": 4
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 386,
+      "percentage": 11
+    },
+    {
+      "name": "Chemsdine Talbi",
+      "votes": 1003,
+      "percentage": 29
+    },
+    {
+      "name": "Wilson Isidor",
+      "votes": 532,
+      "percentage": 15
+    },
+    {
+      "name": "Bertrand Traoré",
+      "votes": 29,
+      "percentage": 1
+    },
+    {
+      "name": "Robin Roefs",
+      "votes": 403,
+      "percentage": 12
+    },
+    {
+      "name": "Noah Sadiki",
+      "votes": 105,
+      "percentage": 3
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562217",
+  "config_id": "c4867324-3ee6-4783-b2ff-a6bfd5a994f6",
+  "name": "MOTM: Chelsea vs Manchester United 2026-04-18 20:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Manchester United",
+  "mvp_index": 8,
+  "players": [
+    {
+      "name": "Enzo Fernández",
+      "votes": 357,
+      "percentage": 5
+    },
+    {
+      "name": "Malo Gusto",
+      "votes": 46,
+      "percentage": 1
+    },
+    {
+      "name": "Alejandro Garnacho Ferreyra",
+      "votes": 93,
+      "percentage": 1
+    },
+    {
+      "name": "Wesley Fofana",
+      "votes": 32,
+      "percentage": 1
+    },
+    {
+      "name": "Moisés Caicedo Corozo",
+      "votes": 101,
+      "percentage": 2
+    },
+    {
+      "name": "Diogo Dalot Teixeira",
+      "votes": 690,
+      "percentage": 10
+    },
+    {
+      "name": "Senne Lammens",
+      "votes": 827,
+      "percentage": 12
+    },
+    {
+      "name": "Ayden Heaven",
+      "votes": 1150,
+      "percentage": 17
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 3265,
+      "percentage": 49
+    },
+    {
+      "name": "Luke Shaw",
+      "votes": 124,
+      "percentage": 2
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562191",
+  "config_id": "21e2b23a-9202-4a12-9765-62b020f450fa",
+  "name": "MOTM: Manchester United vs Aston Villa 2026-03-15 14:00:00",
+  "teamA": "Manchester United",
+  "teamB": "Aston Villa",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Bruno Borges Fernandes",
+      "votes": 10725,
+      "percentage": 87
+    },
+    {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "votes": 571,
+      "percentage": 5
+    },
+    {
+      "name": "Carlos Henrique Casimiro",
+      "votes": 372,
+      "percentage": 3
+    },
+    {
+      "name": "Benjamin Sesko",
+      "votes": 375,
+      "percentage": 3
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "votes": 57,
+      "percentage": 0
+    },
+    {
+      "name": "Ross Barkley",
+      "votes": 70,
+      "percentage": 1
+    },
+    {
+      "name": "Lucas Digne",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Amadou Onana",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 78,
+      "percentage": 1
+    },
+    {
+      "name": "John McGinn",
+      "votes": 11,
+      "percentage": 0
+    }
+  ]
+}

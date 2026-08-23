@@ -1,0 +1,60 @@
+{
+  "opta_id": "2562070",
+  "config_id": "4b0f1ea1-9722-4644-8880-4519c19b0c73",
+  "name": "MOTM: Liverpool vs Wolverhampton Wanderers 2025-12-27 15:00:00",
+  "teamA": "Liverpool",
+  "teamB": "Wolverhampton Wanderers",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Florian Wirtz",
+      "votes": 5511,
+      "percentage": 53
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 1096,
+      "percentage": 11
+    },
+    {
+      "name": "Curtis Jones",
+      "votes": 91,
+      "percentage": 1
+    },
+    {
+      "name": "Jeremie Frimpong",
+      "votes": 217,
+      "percentage": 2
+    },
+    {
+      "name": "Hugo Ekitiké",
+      "votes": 3365,
+      "percentage": 32
+    },
+    {
+      "name": "João Victor Gomes da Silva",
+      "votes": 106,
+      "percentage": 1
+    },
+    {
+      "name": "André Trindade da Costa Neto",
+      "votes": 22,
+      "percentage": 0
+    },
+    {
+      "name": "Santiago Ignacio Bueno",
+      "votes": 45,
+      "percentage": 0
+    },
+    {
+      "name": "Tolu Arokodare",
+      "votes": 40,
+      "percentage": 0
+    },
+    {
+      "name": "Ladislav Krejcí",
+      "votes": 14,
+      "percentage": 0
+    }
+  ]
+}
