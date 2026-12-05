@@ -1,0 +1,142 @@
+"""Configuration for the MOTM Vote QA Lab.
+
+Everything here is intentionally local/tool-scoped.  The endpoint values are
+public values used by the Premier League Monterosa widget (they also appear in
+the public iframe URL and in the public CDN payloads).
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+TOOL_DIR = Path(__file__).resolve().parent
+LOG_DIR = TOOL_DIR / "logs"
+EDGE_PROFILE_DIR = TOOL_DIR / ".edge-profile"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+# ---------------------------------------------------------------------------
+# Monterosa / Premier League public endpoints
+# ---------------------------------------------------------------------------
+
+PROJECT_ID = os.getenv(
+    "MOTM_PROJECT_ID", "0ece2d8f-52d8-4b3d-a409-36bac21f2280"
+)
+LISTINGS_URL = os.getenv(
+    "MOTM_LISTINGS_URL",
+    f"https://cdn.monterosa.cloud/projects/0e/{PROJECT_ID}/listings.json",
+)
+HISTORY_URL = os.getenv(
+    "MOTM_HISTORY_URL",
+    "https://cdn.monterosa.cloud/events/{prefix}/{event_id}/history.json",
+)
+WS_URL = os.getenv(
+    "MOTM_WS_URL",
+    "wss://edgeservers-nlb-europe.monterosa.cloud:443/ws",
+)
+# The real widget connects from apps.monterosa.cloud.  Sending the same Origin
+# makes the QA traffic closer to the browser path (and tests Origin-based
+# mitigations).  Set MOTM_WS_ORIGIN="" to omit it.
+WS_ORIGIN = os.getenv("MOTM_WS_ORIGIN", "https://apps.monterosa.cloud")
+
+# Values observed in the real widget handshake.
+ENMASSE_CLIENT = os.getenv("MOTM_ENMASSE_CLIENT", "enmassejs-23.2.1")
+LVIS_CLIENT = os.getenv("MOTM_LVIS_CLIENT", "lvis-24.2.0")
+DEFAULT_UA = os.getenv(
+    "MOTM_USER_AGENT",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+)
+
+# App version used only by the optional "open widget in Edge" convenience.
+# The official PL page embeds this path; override with MOTM_WIDGET_BASE if it
+# changes.
+WIDGET_BASE = os.getenv(
+    "MOTM_WIDGET_BASE",
+    "https://apps.monterosa.cloud/premier-league-interactive-experiences/"
+    "v24.42.0-pl-120.2/index.html",
+)
+
+# ---------------------------------------------------------------------------
+# Timeouts / discovery
+# ---------------------------------------------------------------------------
+
+HTTP_TIMEOUT = float(os.getenv("MOTM_HTTP_TIMEOUT", "10"))
+HTTP_RETRIES = int(os.getenv("MOTM_HTTP_RETRIES", "2"))
+WS_OPEN_TIMEOUT = float(os.getenv("MOTM_WS_OPEN_TIMEOUT", "12"))
+WS_AUTH_TIMEOUT = float(os.getenv("MOTM_WS_AUTH_TIMEOUT", "8"))
+WS_SUBSCRIBE_TIMEOUT = float(os.getenv("MOTM_WS_SUBSCRIBE_TIMEOUT", "10"))
+WS_RECV_TIMEOUT = float(os.getenv("MOTM_WS_RECV_TIMEOUT", "15"))
+PROBE_TIMEOUT = float(os.getenv("MOTM_PROBE_TIMEOUT", "5"))
+PROBE_IDLE_AFTER = float(os.getenv("MOTM_PROBE_IDLE_AFTER", "0.8"))
+
+DISCOVERY_LOOKBACK_HOURS = float(os.getenv("MOTM_LOOKBACK_HOURS", "6"))
+DISCOVERY_LOOKAHEAD_HOURS = float(os.getenv("MOTM_LOOKAHEAD_HOURS", "12"))
+LIVE_PROBE_LOOKBACK_MINUTES = float(
+    os.getenv("MOTM_LIVE_PROBE_LOOKBACK_MINUTES", "10")
+)
+MAX_HISTORY_CANDIDATES = int(os.getenv("MOTM_MAX_HISTORY_CANDIDATES", "20"))
+MAX_PROBE_CANDIDATES = int(os.getenv("MOTM_MAX_PROBE_CANDIDATES", "12"))
+PROBE_WORKERS = int(os.getenv("MOTM_PROBE_WORKERS", "4"))
+
+# Known long-running test event / poll from the vulnerability report.  Used for
+# labelling and friction, not as a hard allow-list.
+KNOWN_TEST_EVENT_IDS = {
+    "e10d4851-47e9-4ac3-bcb3-199b84cd28f2",
+}
+KNOWN_TEST_POLL_IDS = {485511}
+
+# ---------------------------------------------------------------------------
+# Attack / safety limits
+# ---------------------------------------------------------------------------
+
+DEFAULT_EXTRA_TIME = 120
+
+MAX_VOTES_HARD = int(os.getenv("MOTM_MAX_VOTES_HARD", "500"))
+MAX_VOTES_PER_JOB = min(
+    int(os.getenv("MOTM_MAX_VOTES", "100")), MAX_VOTES_HARD
+)
+DEFAULT_REPRODUCE_VOTES = int(os.getenv("MOTM_DEFAULT_VOTES", "20"))
+DEFAULT_VERIFY_BATCH = int(os.getenv("MOTM_VERIFY_BATCH", "10"))
+
+MAX_CONCURRENCY_HARD = int(os.getenv("MOTM_MAX_CONCURRENCY_HARD", "20"))
+MAX_CONCURRENCY = min(
+    int(os.getenv("MOTM_MAX_CONCURRENCY", "10")), MAX_CONCURRENCY_HARD
+)
+DEFAULT_CONCURRENCY = min(int(os.getenv("MOTM_CONCURRENCY", "5")), MAX_CONCURRENCY)
+DEFAULT_DELAY_MS = int(os.getenv("MOTM_DELAY_MS", "200"))
+MIN_DELAY_MS = int(os.getenv("MOTM_MIN_DELAY_MS", "50"))
+DEFAULT_POST_VOTE_WAIT_MS = int(os.getenv("MOTM_POST_VOTE_WAIT_MS", "1500"))
+
+# The server aggregates vote counts and pushes /fb/ roughly every 10-15s
+# (observed ~13s on the test poll).  A job must wait at least this long before
+# it can conclude that no vote was counted.  Override for slow environments.
+VOTE_FEEDBACK_TIMEOUT = float(os.getenv("MOTM_VOTE_FEEDBACK_TIMEOUT", "25"))
+
+# Current Monterosa vote wire format: p-<event>/v/<ts>/<pollId>|<option>:<count>|
+# There is no numeric element id in the vote body.  Bump this when the wire
+# format changes so A/B comparisons never reuse a baseline from another format.
+VOTE_FRAME_FORMAT = "poll-option-count-v2"
+
+# One local tool user; keep the UI bound to 127.0.0.1 in run.ps1.
+EDGE_DEBUG_PORT = int(os.getenv("MOTM_EDGE_PORT", "9222"))
+EDGE_SCAN_TIMEOUT = float(os.getenv("MOTM_EDGE_SCAN_TIMEOUT", "2.0"))
+EDGE_LAUNCH_TIMEOUT = float(os.getenv("MOTM_EDGE_LAUNCH_TIMEOUT", "12"))
+
+
+def is_test_poll(poll: dict) -> bool:
+    """Heuristic label used only to reduce confirmation friction."""
+    event_id = str(poll.get("event_id") or "")
+    poll_id = poll.get("poll_id")
+    if event_id in KNOWN_TEST_EVENT_IDS:
+        return True
+    try:
+        if poll_id is not None and int(poll_id) in KNOWN_TEST_POLL_IDS:
+            return True
+    except (TypeError, ValueError):
+        pass
+    text = " ".join(
+        str(poll.get(k) or "")
+        for k in ("event_name", "question", "name")
+    ).lower()
+    return any(token in text for token in ("test", "share image", "staging"))

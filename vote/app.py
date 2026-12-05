@@ -1,0 +1,1245 @@
+"""MOTM Vote QA Lab — Streamlit UI.
+
+Run with:
+    streamlit run vote/app.py
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import time
+from pathlib import Path
+
+# Make imports work whether Streamlit is started from the repo root or from
+# vote directly.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import streamlit as st  # noqa: E402
+
+import config  # noqa: E402
+import discovery  # noqa: E402
+import edge  # noqa: E402
+import monterosa  # noqa: E402
+from attack import VoteJob  # noqa: E402
+from state import ToolState  # noqa: E402
+from utils import (  # noqa: E402
+    fmt_countdown,
+    fmt_local,
+    fmt_utc,
+    now_ts,
+    percent,
+    safe_json,
+)
+
+TOOL_VERSION = "0.1.0"
+
+STATUS_LABELS = {
+    "open": "🟢 ĐANG MỞ",
+    "extra": "🟠 EXTRA TIME",
+    "closed": "🔴 ĐÃ ĐÓNG",
+    "scheduled": "🟡 SẮP MỞ",
+    "unknown": "⚪ CHƯA RÕ",
+}
+STATUS_ORDER = {"open": 0, "extra": 1, "scheduled": 2, "closed": 3, "unknown": 4}
+
+st.set_page_config(
+    page_title="MOTM Vote QA Lab",
+    page_icon="⚽",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+
+@st.cache_resource(show_spinner=False)
+def get_store() -> ToolState:
+    return ToolState()
+
+
+store = get_store()
+
+
+# ---------------------------------------------------------------------------
+# Shared rendering helpers
+# ---------------------------------------------------------------------------
+
+
+def live_view(poll: dict) -> dict:
+    poll = copy.deepcopy(poll)
+    return discovery.finalise_poll(poll)
+
+
+def current_status_text(poll: dict) -> str:
+    status = poll.get("status", "unknown")
+    label = STATUS_LABELS.get(status, status)
+    now = now_ts()
+    start = poll.get("start_at")
+    end = poll.get("end_at")
+    extra_until = poll.get("status_extra_until")
+    if status == "open" and end:
+        return f"{label} · còn {fmt_countdown(end - now)}"
+    if status == "extra" and extra_until:
+        return f"{label} · còn {fmt_countdown(extra_until - now)}"
+    if status == "scheduled" and start:
+        return f"{label} · mở sau {fmt_countdown(start - now)}"
+    if status == "closed" and end:
+        return f"{label} · đóng lúc {fmt_local(end, with_seconds=False)}"
+    return label
+
+
+def option_rows(poll: dict) -> list[dict]:
+    counts = poll.get("counts") or {}
+    votes = list(counts.get("votes") or [])
+    pcts = list(counts.get("percentages") or [])
+    options = list(poll.get("options") or [])
+    if not options and votes:
+        options = [
+            {
+                "index": index + 1,
+                "name": f"Option {index + 1}",
+                "team": "",
+                "position": "",
+            }
+            for index in range(len(votes))
+        ]
+    total = max(len(options), len(votes), len(pcts))
+    while len(votes) < total:
+        votes.append(0)
+    while len(pcts) < total:
+        pcts.append(percent(votes[len(pcts)], sum(votes)))
+    while len(options) < total:
+        options.append(
+            {
+                "index": len(options) + 1,
+                "name": f"Option {len(options) + 1}",
+                "team": "",
+                "position": "",
+            }
+        )
+    leader = max(votes) if votes else 0
+    rows = []
+    for index, option in enumerate(options):
+        vote = votes[index] if index < len(votes) else 0
+        pct = pcts[index] if index < len(pcts) else percent(vote, sum(votes))
+        name = option.get("name") or f"Option {option.get('index', index + 1)}"
+        if leader and vote == leader:
+            name = f"🏆 {name}"
+        rows.append(
+            {
+                "#": option.get("index", index + 1),
+                "Cầu thủ": name,
+                "Đội": option.get("team") or "",
+                "Vị trí": option.get("position") or "",
+                "Votes": vote,
+                "%": float(pct),
+            }
+        )
+    return rows
+
+
+def render_option_table(poll: dict) -> None:
+    rows = option_rows(poll)
+    if not rows:
+        st.info("Chưa lấy được danh sách option cho poll này.")
+        return
+    st.dataframe(
+        rows,
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "#": st.column_config.NumberColumn("#", width="small"),
+            "Votes": st.column_config.NumberColumn("Votes", width="small"),
+            "%": st.column_config.ProgressColumn(
+                "%",
+                min_value=0,
+                max_value=100,
+                format="%.1f%%",
+                width="medium",
+            ),
+        },
+    )
+
+
+def id_line(label: str, value) -> None:
+    st.caption(label)
+    st.code(str(value) if value is not None else "—", language=None)
+
+
+def monitor_text(store: ToolState, event_id: str) -> str:
+    status = store.monitor_status_snapshot().get(event_id) or {}
+    state = status.get("state")
+    if state == "connected":
+        last = status.get("last_frame_at")
+        if last:
+            return f"live · frame cuối {fmt_local(last, with_seconds=False)}"
+        return "live · đã kết nối"
+    if state == "connecting":
+        return "đang kết nối…"
+    if state == "error":
+        return f"lỗi monitor: {status.get('error')}"
+    return "chưa theo dõi"
+
+
+def select_poll(key: str) -> None:
+    st.session_state.selected_poll_key = key
+    st.rerun(scope="app")
+
+
+def render_poll_card(poll: dict, store: ToolState, compact: bool = False) -> None:
+    key = store.key(poll["event_id"], poll["poll_id"])
+    question = poll.get("question") or poll.get("event_name") or "(không tên)"
+    counts = poll.get("counts") or {}
+    total = counts.get("total") or 0
+    voters = counts.get("voters") or 0
+    source = counts.get("source") or poll.get("source") or "unknown"
+    status = poll.get("status", "unknown")
+
+    selected = st.session_state.get("selected_poll_key") == key
+    title = f"{current_status_text(poll)} — {question}"
+    if selected:
+        title = "✅ " + title
+    st.markdown(f"#### {title}")
+    if poll.get("team_a") or poll.get("team_b"):
+        st.caption(f"{poll.get('team_a') or '?'} vs {poll.get('team_b') or '?'}")
+
+    top = st.columns([2, 2, 1.1, 1.1])
+    with top[0]:
+        id_line("eventId", poll.get("event_id"))
+    with top[1]:
+        id_line("pollId", poll.get("poll_id"))
+    with top[2]:
+        id_line("element UUID", poll.get("element_uuid"))
+    with top[3]:
+        id_line("nguồn", "Live WS" if source == "live" else "History CDN")
+
+    meta = st.columns([2, 2, 2, 2])
+    with meta[0]:
+        st.metric("Tổng votes", f"{total:,}")
+    with meta[1]:
+        st.metric("Voters", f"{voters:,}")
+    with meta[2]:
+        st.metric("Revision", counts.get("revision") or "—")
+    with meta[3]:
+        st.metric("Theo dõi", monitor_text(store, poll["event_id"]))
+
+    st.caption(
+        f"Mở: {fmt_local(poll.get('start_at'))} · "
+        f"Đóng: {fmt_local(poll.get('end_at'))} · "
+        f"Extra: {poll.get('extra_time', config.DEFAULT_EXTRA_TIME)}s · "
+        f"Cập nhật: {fmt_local(counts.get('updated_at'))}"
+    )
+    render_option_table(poll)
+
+    if not compact:
+        buttons = st.columns([1.2, 1.2, 3])
+        with buttons[0]:
+            if st.button(
+                "Chọn poll này",
+                key=f"pick_{key}",
+                type="primary" if not selected else "secondary",
+                width="stretch",
+            ):
+                select_poll(key)
+        with buttons[1]:
+            if poll.get("status") in ("open", "extra"):
+                if st.button(
+                    "Theo dõi live",
+                    key=f"watch_{key}",
+                    width="stretch",
+                ):
+                    store.ensure_monitor(poll["event_id"])
+                    st.toast("Đã bật monitor cho event này.")
+            else:
+                st.caption("Poll đã đóng — không cần monitor.")
+        with buttons[2]:
+            st.caption(
+                "Dữ liệu live cập nhật từ frame /fb/; poll đã đóng dùng "
+                "history.json."
+            )
+
+
+# ---------------------------------------------------------------------------
+# Sidebar / bootstrap scan
+# ---------------------------------------------------------------------------
+
+
+def scan_now() -> dict:
+    result = discovery.discover_polls()
+    store.merge_discovered(result.get("polls") or [], result)
+    store.ensure_monitors_for_polls(result.get("polls") or [])
+    st.session_state.pop("initial_scan_error", None)
+    st.session_state["last_scan_message"] = (
+        f"{len(result.get('polls') or [])} poll · "
+        f"{result.get('event_count', 0)} event ứng viên · "
+        f"{result.get('elapsed', 0)}s"
+    )
+    return result
+
+
+if "initial_scan_done" not in st.session_state:
+    with st.spinner("Đang quét danh sách MOTM live/recent…"):
+        try:
+            scan_now()
+        except Exception as exc:  # noqa: BLE001
+            st.session_state["initial_scan_error"] = (
+                f"{type(exc).__name__}: {exc}"
+            )
+        st.session_state["initial_scan_done"] = True
+
+if not st.session_state.get("selected_poll_key") and store.snapshot_polls():
+    open_polls = [
+        poll
+        for poll in store.snapshot_polls()
+        if poll.get("status") in ("open", "extra")
+    ]
+    first = open_polls[0] if open_polls else store.snapshot_polls()[0]
+    st.session_state.selected_poll_key = store.key(
+        first["event_id"], first["poll_id"]
+    )
+
+
+with st.sidebar:
+    st.title("⚽ MOTM QA Lab")
+    st.caption(f"v{TOOL_VERSION} · công cụ kiểm thử nội bộ")
+    st.warning(
+        "Tool gửi **vote thật** lên Monterosa. Chỉ chạy khi đã được phép "
+        "và ưu tiên poll test/staging."
+    )
+    if st.button("🔄 Quét lại danh sách", width="stretch"):
+        with st.spinner("Đang quét…"):
+            try:
+                scan_now()
+                st.rerun()
+            except Exception as exc:  # noqa: BLE001
+                st.error(f"Quét lỗi: {exc}")
+    if st.session_state.get("last_scan_message"):
+        st.caption(st.session_state["last_scan_message"])
+    if st.session_state.get("initial_scan_error"):
+        st.error(st.session_state["initial_scan_error"])
+
+    st.divider()
+    st.subheader("Test poll đang mở")
+    st.caption("Event `e10d4851…`, poll `485511` (nếu backend chưa reset).")
+    if st.button("Chọn poll test 485511", width="stretch"):
+        matches = [
+            poll
+            for poll in store.snapshot_polls()
+            if int(poll.get("poll_id") or 0) == 485511
+        ]
+        if matches:
+            select_poll(
+                store.key(matches[0]["event_id"], matches[0]["poll_id"])
+            )
+        else:
+            with st.spinner("Đang dò event test…"):
+                try:
+                    result = discovery.discover_single_event(
+                        "e10d4851-47e9-4ac3-bcb3-199b84cd28f2"
+                    )
+                    store.merge_discovered(result.get("polls") or [], {})
+                    store.ensure_monitors_for_polls(
+                        result.get("polls") or []
+                    )
+                    matches = [
+                        poll
+                        for poll in store.snapshot_polls()
+                        if int(poll.get("poll_id") or 0) == 485511
+                    ]
+                    if matches:
+                        select_poll(
+                            store.key(
+                                matches[0]["event_id"],
+                                matches[0]["poll_id"],
+                            )
+                        )
+                    elif result.get("error"):
+                        st.error(result["error"])
+                    else:
+                        st.warning(
+                            "Không tìm thấy poll 485511; có thể backend đã "
+                            "reset event."
+                        )
+                except Exception as exc:  # noqa: BLE001
+                    st.error(f"Không dò được event test: {exc}")
+
+    st.divider()
+    st.subheader("Giới hạn an toàn")
+    st.caption(
+        f"Tối đa **{config.MAX_VOTES_PER_JOB}** vote/job · "
+        f"concurrency tối đa **{config.MAX_CONCURRENCY}** · "
+        f"delay tối thiểu **{config.MIN_DELAY_MS}ms**."
+    )
+    st.caption(
+        "Có thể override bằng biến môi trường `MOTM_MAX_VOTES`, "
+        "`MOTM_MAX_CONCURRENCY`."
+    )
+    st.divider()
+    st.caption(f"Giờ máy: {fmt_local(now_ts())}")
+    st.caption(f"UTC: {fmt_utc(now_ts())}")
+
+
+st.title("⚽ MOTM Vote QA Lab")
+st.caption(
+    "Theo dõi poll Man of the Match, tái hiện lỗ hổng bơm vote và kiểm "
+    "chứng nhanh sau khi backend fix."
+)
+st.warning(
+    "⚠️ **Công cụ này gửi vote thật.** Không chạy trên poll production khi "
+    "chưa được phép. Với poll không phải test, bạn phải nhập lại pollId để "
+    "xác nhận."
+)
+
+tab_live, tab_test, tab_edge = st.tabs(
+    ["📊 Live MOTM", "🧪 Tái hiện / Kiểm chứng", "🕵️ Edge & Logs"]
+)
+
+
+# ---------------------------------------------------------------------------
+# Live tab
+# ---------------------------------------------------------------------------
+
+
+@st.fragment(run_every=2.0)
+def render_live_panel(store: ToolState) -> None:
+    polls = [live_view(poll) for poll in store.snapshot_polls()]
+    mode = st.session_state.get("live_filter_mode", "Đang mở / extra")
+    query = (st.session_state.get("live_filter_search") or "").strip().lower()
+
+    open_count = sum(1 for poll in polls if poll.get("status") == "open")
+    extra_count = sum(1 for poll in polls if poll.get("status") == "extra")
+    live_count = sum(
+        1
+        for poll in polls
+        if (poll.get("counts") or {}).get("source") == "live"
+    )
+    metrics = st.columns(4)
+    metrics[0].metric("Poll đang mở", open_count)
+    metrics[1].metric("Extra time", extra_count)
+    metrics[2].metric("Đang có live WS", live_count)
+    metrics[3].metric("Tổng poll đã thấy", len(polls))
+
+    if mode == "Đang mở / extra":
+        visible = [
+            poll for poll in polls if poll.get("status") in ("open", "extra")
+        ]
+    elif mode == "Chưa đóng":
+        visible = [
+            poll
+            for poll in polls
+            if poll.get("status") in ("open", "extra", "scheduled")
+        ]
+    else:
+        visible = polls
+    if query:
+        visible = [
+            poll
+            for poll in visible
+            if query
+            in " ".join(
+                str(poll.get(field) or "")
+                for field in ("event_name", "question", "event_id", "poll_id")
+            ).lower()
+        ]
+
+    st.caption(
+        f"Tự động làm mới 2s · {len(visible)} hiển thị · "
+        f"quét cuối "
+        f"{(store.last_scan or {}).get('scanned_at') and fmt_local(store.last_scan['scanned_at']) or '—'}"
+    )
+    if store.scan_errors:
+        with st.expander(
+            f"⚠️ Lỗi quét ({len(store.scan_errors)}) — không chặn dữ liệu khác"
+        ):
+            for error in store.scan_errors[:20]:
+                st.code(error, language=None)
+
+    if not visible:
+        st.info(
+            "Không có poll phù hợp. Thử bộ lọc 'Tất cả' hoặc thêm event thủ "
+            "công bên dưới."
+        )
+        return
+
+    for poll in visible:
+        if poll.get("status") in ("open", "extra"):
+            render_poll_card(poll, store)
+            st.divider()
+        else:
+            label = f"{current_status_text(poll)} — {poll.get('question') or poll.get('event_name')}"
+            with st.expander(label, expanded=False):
+                render_poll_card(poll, store)
+
+
+with tab_live:
+    filter_cols = st.columns([1.3, 2, 1])
+    with filter_cols[0]:
+        st.radio(
+            "Hiển thị",
+            ["Đang mở / extra", "Chưa đóng", "Tất cả"],
+            key="live_filter_mode",
+            horizontal=False,
+        )
+    with filter_cols[1]:
+        st.text_input(
+            "Tìm event / poll / tên trận",
+            key="live_filter_search",
+            placeholder="vd: Chelsea, 485511, e10d4851…",
+        )
+    with filter_cols[2]:
+        st.caption("Bấm **Chọn poll này** để đưa sang tab test.")
+        st.caption("Monitor tự chạy cho poll đang mở.")
+
+    render_live_panel(store)
+
+    with st.expander("➕ Thêm event thủ công / event ngoài listings"):
+        manual_event = st.text_input(
+            "eventId (UUID)",
+            key="manual_event_id",
+            placeholder="vd: e10d4851-47e9-4ac3-bcb3-199b84cd28f2",
+        )
+        manual_poll = st.text_input(
+            "pollId (tùy chọn, để trống để tự dò)",
+            key="manual_poll_id",
+        )
+        if st.button("Thêm và theo dõi", key="manual_add"):
+            event_id = manual_event.strip()
+            if not event_id:
+                st.error("Cần nhập eventId.")
+            else:
+                with st.spinner("Đang dò event…"):
+                    try:
+                        result = discovery.discover_single_event(event_id)
+                        polls = result.get("polls") or []
+                        if manual_poll.strip():
+                            try:
+                                wanted = int(manual_poll.strip())
+                                polls = [
+                                    poll
+                                    for poll in polls
+                                    if int(poll.get("poll_id") or 0) == wanted
+                                ]
+                            except ValueError:
+                                st.error("pollId phải là số.")
+                                polls = []
+                        store.merge_discovered(polls, {})
+                        store.ensure_monitors_for_polls(polls)
+                        if polls:
+                            st.success(f"Đã thêm {len(polls)} poll.")
+                            select_poll(
+                                store.key(
+                                    polls[0]["event_id"],
+                                    polls[0]["poll_id"],
+                                )
+                            )
+                        elif result.get("error"):
+                            st.error(result["error"])
+                        else:
+                            st.warning(
+                                "Không thấy poll. Kiểm tra eventId hoặc thử "
+                                "khi event đang mở."
+                            )
+                    except Exception as exc:  # noqa: BLE001
+                        st.error(f"Lỗi: {exc}")
+
+
+# ---------------------------------------------------------------------------
+# Test / verification tab
+# ---------------------------------------------------------------------------
+
+
+def find_poll_by_key(key: str | None) -> dict | None:
+    if not key:
+        return None
+    poll = store.get_poll(key)
+    if not poll:
+        return None
+    return live_view(poll)
+
+
+def render_preflight_result() -> None:
+    result = st.session_state.get("preflight_result")
+    if not result:
+        return
+    if result.get("ok"):
+        st.success(
+            f"Preflight OK sau {result.get('elapsed')}s — đã auth, subscribe "
+            f"và nhận /fb/ cho poll {result.get('poll_id')}."
+        )
+    else:
+        st.error(
+            f"Preflight thất bại sau {result.get('elapsed')}s: "
+            f"{result.get('error') or 'không nhận được feedback'}"
+        )
+    with st.expander("Chi tiết preflight / frame"):
+        st.json(
+            {
+                "ok": result.get("ok"),
+                "elapsed": result.get("elapsed"),
+                "creates": len(result.get("creates") or []),
+                "polls": len(result.get("polls") or []),
+                "feedback": result.get("feedback"),
+                "frames": result.get("frames") or [],
+            }
+        )
+
+
+def render_job_result(job: VoteJob) -> None:
+    snapshot = job.snapshot()
+    verdict = snapshot.get("verdict")
+    detail = snapshot.get("verdict_detail") or ""
+    baseline = snapshot.get("vulnerable_baseline")
+    closed = int(snapshot.get("post_send_closed") or 0)
+
+    if verdict == "FIXED":
+        if baseline:
+            st.success(f"✅ FIXED — {detail}")
+        else:
+            st.warning(f"🟠 FIXED (chưa có baseline) — {detail}")
+    elif verdict in ("VULNERABLE", "VULNERABLE (một phần)"):
+        st.error(f"🚨 {verdict} — {detail}")
+    elif verdict == "STILL VULNERABLE":
+        st.error(f"🚨 STILL VULNERABLE — {detail}")
+    elif verdict == "PARTIAL":
+        st.warning(f"🟠 PARTIAL — {detail}")
+    elif verdict == "BLOCKED":
+        st.warning(f"🟠 BLOCKED — {detail}")
+    elif verdict:
+        st.warning(f"⚪ {verdict} — {detail}")
+    else:
+        st.info(detail or "Chưa có kết luận.")
+
+    if closed:
+        st.warning(
+            f"⚠️ {closed} connection bị server đóng ngay sau frame vote. "
+            "Đây là dấu hiệu frame bị reject hoặc anonymous path bị chặn, "
+            "không phải bằng chứng vote đã được nhận."
+        )
+
+    steps = snapshot.get("steps") or []
+    poll_meta = snapshot.get("poll") or {}
+    st.caption(
+        f"Job cho event `{poll_meta.get('event_id')}` · poll "
+        f"`{poll_meta.get('poll_id')}` · option {snapshot.get('option_index')} "
+        f"· element UUID `{poll_meta.get('element_uuid') or '—'}` "
+        f"· frame `{snapshot.get('frame_format')}`"
+    )
+    if baseline:
+        st.caption(
+            f"Baseline vulnerable: {fmt_local(baseline.get('at'))} · "
+            f"option {baseline.get('option_index')} · "
+            f"frame `{baseline.get('frame_format')}`"
+        )
+    else:
+        st.caption(
+            "Chưa có baseline vulnerable cùng poll/option/frame format. "
+            "A–B sẽ trả INCONCLUSIVE thay vì FIXED cho đến khi 'Tái hiện' "
+            "thành công trên poll này."
+        )
+    if verdict == "BLOCKED":
+        st.caption(
+            "BLOCKED chỉ có nghĩa 'hiện tại không bơm được'. Để kết luận "
+            "FIXED, cần baseline vulnerable trước fix trên cùng poll."
+        )
+
+    if steps:
+        rows = []
+        for step in steps:
+            delta = step.get("delta") or {}
+            rows.append(
+                {
+                    "Bước": step.get("name"),
+                    "Sent": step.get("sent"),
+                    "Closed": step.get("closed"),
+                    "Errors": step.get("errors"),
+                    "Fresh": bool(step.get("fresh_ok")),
+                    "Nguồn final": step.get("final_source") or "—",
+                    "Δ option": delta.get("target"),
+                    "Δ total": delta.get("total"),
+                    "Δ option khác": delta.get("other"),
+                }
+            )
+        st.dataframe(rows, hide_index=True, width="stretch")
+        for step in steps:
+            with st.expander(f"Chi tiết {step.get('name')}", expanded=False):
+                before = step.get("baseline") or {}
+                after = step.get("final") or {}
+                st.write(
+                    {
+                        "baseline_total": before.get("total"),
+                        "final_total": after.get("total"),
+                        "baseline_votes": before.get("votes"),
+                        "final_votes": after.get("votes"),
+                    }
+                )
+
+    attempts = snapshot.get("attempts") or []
+    if attempts:
+        with st.expander(
+            f"Nhật ký attempt (hiện {len(attempts)} gần nhất)", expanded=False
+        ):
+            rows = []
+            for item in attempts:
+                rows.append(
+                    {
+                        "attempt": item.get("attempt"),
+                        "status": item.get("status"),
+                        "auth": item.get("auth_ok"),
+                        "fb_before": bool(item.get("feedback_before")),
+                        "fb_after": bool(item.get("feedback_after")),
+                        "sent": bool(item.get("vote_frame_sent")),
+                        "close_code": item.get("close_code"),
+                        "elapsed": item.get("elapsed"),
+                        "error": item.get("error"),
+                        "post_send_error": item.get("post_send_error"),
+                    }
+                )
+            st.dataframe(rows, hide_index=True, width="stretch")
+
+    if snapshot.get("log_path") and Path(snapshot["log_path"]).exists():
+        st.download_button(
+            "⬇️ Tải audit log JSONL",
+            data=Path(snapshot["log_path"]).read_bytes(),
+            file_name=Path(snapshot["log_path"]).name,
+            mime="application/x-ndjson",
+            key=f"download_job_{id(job)}",
+        )
+
+
+@st.fragment(run_every=1.0)
+def render_job_panel(job: VoteJob | None) -> None:
+    if job is None:
+        st.info(
+            "Chưa có job. Chọn poll, option và bấm Chạy để bắt đầu."
+        )
+        return
+    snapshot = job.snapshot()
+    status = snapshot.get("status")
+    phase = snapshot.get("phase") or ""
+    target = snapshot.get("attempt_target") or 0
+    sent = snapshot.get("sent") or 0
+    errors = snapshot.get("error_count") or 0
+    attempted = snapshot.get("attempted") or 0
+
+    top = st.columns([2, 1.2, 1.2, 1.2, 1.2])
+    top[0].metric("Trạng thái", status or "—")
+    top[1].metric("Đã gửi", f"{sent}/{target or '—'}")
+    top[2].metric("Attempted", attempted)
+    top[3].metric("Lỗi", errors)
+    top[4].metric(
+        "Option",
+        snapshot.get("option_index"),
+    )
+    if target:
+        st.progress(
+            min(1.0, sent / target),
+            text=f"{phase} · {sent}/{target}",
+        )
+    else:
+        st.caption(phase)
+
+    if status == "running":
+        if st.button("⏹ Dừng job", type="secondary", key="stop_job"):
+            job.stop()
+            st.rerun(scope="app")
+    else:
+        render_job_result(job)
+        if st.button("🧹 Xóa kết quả job này", key="clear_job"):
+            store.job = None
+            st.rerun(scope="app")
+
+
+with tab_test:
+    all_polls = [live_view(poll) for poll in store.snapshot_polls()]
+    keys = [store.key(poll["event_id"], poll["poll_id"]) for poll in all_polls]
+    if not keys:
+        st.warning(
+            "Chưa có poll nào. Quay lại tab Live để quét hoặc thêm event."
+        )
+    else:
+        if st.session_state.get("selected_poll_key") not in keys:
+            open_polls = [
+                poll
+                for poll in all_polls
+                if poll.get("status") in ("open", "extra")
+            ]
+            chosen = open_polls[0] if open_polls else all_polls[0]
+            st.session_state.selected_poll_key = store.key(
+                chosen["event_id"], chosen["poll_id"]
+            )
+
+        def poll_label(key: str) -> str:
+            poll = next(
+                (item for item in all_polls if store.key(item["event_id"], item["poll_id"]) == key),
+                None,
+            )
+            if not poll:
+                return key
+            return (
+                f"{STATUS_LABELS.get(poll.get('status'), poll.get('status'))} "
+                f"· {poll.get('question') or poll.get('event_name')} "
+                f"· poll {poll.get('poll_id')}"
+            )
+
+        selected_key = st.selectbox(
+            "Chọn poll",
+            options=keys,
+            format_func=poll_label,
+            key="selected_poll_key",
+        )
+        poll = find_poll_by_key(selected_key)
+        if not poll:
+            st.error("Poll không còn trong bộ nhớ; hãy quét lại.")
+        else:
+            is_test = config.is_test_poll(poll)
+            status = poll.get("status")
+            st.markdown(
+                f"### {current_status_text(poll)} — "
+                f"{poll.get('question') or poll.get('event_name')}"
+            )
+            id_cols = st.columns(5)
+            with id_cols[0]:
+                id_line("eventId", poll.get("event_id"))
+            with id_cols[1]:
+                id_line("pollId", poll.get("poll_id"))
+            with id_cols[2]:
+                id_line("element UUID", poll.get("element_uuid"))
+            with id_cols[3]:
+                id_line("revision", (poll.get("counts") or {}).get("revision") or "—")
+            with id_cols[4]:
+                id_line("loại", "TEST/staging" if is_test else "POLL THẬT")
+            if not is_test:
+                st.error(
+                    "Đây không được nhận diện là poll test. Chỉ tiếp tục nếu "
+                    "bạn có authorization rõ ràng cho poll này."
+                )
+            st.info(
+                "Thứ tự option là thứ tự protocol trong /create/ hoặc "
+                "history (thường grouped theo đội), có thể khác thứ tự grid "
+                "trên widget. Nên chạy 1 vote để xác nhận đúng cầu thủ trước "
+                "khi batch."
+            )
+
+            with st.expander("Bảng option hiện tại", expanded=False):
+                render_option_table(poll)
+
+            render_preflight_result()
+
+            mode = st.radio(
+                "Chế độ",
+                ["Tái hiện (bơm N vote)", "Kiểm chứng nhanh A–B"],
+                horizontal=True,
+                key="job_mode",
+            )
+
+            options = poll.get("options") or []
+            if not options:
+                options = [
+                    {
+                        "index": index,
+                        "name": f"Option {index}",
+                        "team": "",
+                        "position": "",
+                    }
+                    for index in range(1, 11)
+                ]
+
+            def option_label(option: dict) -> str:
+                team = f" · {option.get('team')}" if option.get("team") else ""
+                return (
+                    f"{option.get('index')} — "
+                    f"{option.get('name') or 'Option'}{team}"
+                )
+
+            option_by_index = {int(o.get("index", i + 1)): o for i, o in enumerate(options)}
+            option_index = st.selectbox(
+                "Option mục tiêu",
+                options=list(option_by_index.keys()),
+                format_func=lambda index: option_label(option_by_index[index]),
+                key=f"target_option_{selected_key}",
+            )
+
+            baseline = store.get_vulnerable_baseline(
+                poll["event_id"], poll["poll_id"]
+            )
+            baseline_ok = bool(
+                baseline
+                and baseline.get("frame_format") == config.VOTE_FRAME_FORMAT
+                and int(baseline.get("option_index") or 0) == int(option_index)
+            )
+            if baseline_ok:
+                st.caption(
+                    f"Baseline vulnerable: {fmt_local(baseline.get('at'))} "
+                    f"· option {baseline.get('option_index')} · "
+                    f"frame `{baseline.get('frame_format')}`"
+                )
+            else:
+                st.warning(
+                    "Chưa có baseline vulnerable cùng poll/option/frame "
+                    "format. Chạy **Tái hiện** thành công trước khi dùng A–B; "
+                    "nếu không, kết quả 0 delta sẽ là INCONCLUSIVE, không "
+                    "phải FIXED."
+                )
+
+            form_cols = st.columns(3)
+            with form_cols[0]:
+                concurrency = st.number_input(
+                    "Concurrency",
+                    min_value=1,
+                    max_value=config.MAX_CONCURRENCY,
+                    value=min(config.DEFAULT_CONCURRENCY, config.MAX_CONCURRENCY),
+                    step=1,
+                    key="concurrency",
+                )
+            with form_cols[1]:
+                if mode == "Tái hiện (bơm N vote)":
+                    votes = st.number_input(
+                        "Số vote cần thêm",
+                        min_value=1,
+                        max_value=config.MAX_VOTES_PER_JOB,
+                        value=min(
+                            config.DEFAULT_REPRODUCE_VOTES,
+                            config.MAX_VOTES_PER_JOB,
+                        ),
+                        step=1,
+                        key="reproduce_votes",
+                    )
+                else:
+                    votes = 1
+                    verify_batch = st.number_input(
+                        "Batch B (số vote mới)",
+                        min_value=1,
+                        max_value=config.MAX_VOTES_PER_JOB,
+                        value=min(
+                            config.DEFAULT_VERIFY_BATCH,
+                            config.MAX_VOTES_PER_JOB,
+                        ),
+                        step=1,
+                        key="verify_batch",
+                    )
+                delay_ms = st.number_input(
+                    "Delay giữa attempt (ms)",
+                    min_value=config.MIN_DELAY_MS,
+                    max_value=5000,
+                    value=config.DEFAULT_DELAY_MS,
+                    step=50,
+                    key="delay_ms",
+                )
+            with form_cols[2]:
+                post_wait = st.number_input(
+                    "Chờ ack trên socket vote (ms)",
+                    min_value=200,
+                    max_value=10000,
+                    value=config.DEFAULT_POST_VOTE_WAIT_MS,
+                    step=100,
+                    help=(
+                        "Chỉ chờ phản hồi trực tiếp trên socket vote. Tool "
+                        "luôn chờ thêm /fb/ tổng hợp + fresh snapshot trước "
+                        "khi kết luận."
+                    ),
+                    key="post_wait",
+                )
+                if mode == "Tái hiện (bơm N vote)":
+                    verify_batch = 0
+            st.caption(
+                f"Tool tự chờ tối đa "
+                f"**{int(config.VOTE_FEEDBACK_TIMEOUT)}s** cho /fb/ tổng hợp "
+                "và lấy fresh snapshot trước khi kết luận."
+            )
+            if mode == "Kiểm chứng nhanh A–B":
+                st.caption(
+                    "A = 1 vote mới, B = batch ở trên. Trước fix kỳ vọng "
+                    "A +1, B +N. Sau fix kỳ vọng cả hai đều 0. FIXED chỉ "
+                    "được trả khi có baseline vulnerable cùng poll/option/"
+                    "frame format."
+                )
+
+            with st.expander("Tùy chọn nâng cao", expanded=False):
+                count_per_frame = st.number_input(
+                    "count/frame",
+                    min_value=1,
+                    max_value=1000,
+                    value=1,
+                    step=1,
+                    help=(
+                        "Server hiện chỉ nhận count=1; đặt >1 để kiểm tra "
+                        "validate. Số vote cần thêm vẫn là N session × 1."
+                    ),
+                    key="count_per_frame",
+                )
+                user_agent = st.text_input(
+                    "User-Agent",
+                    value=config.DEFAULT_UA,
+                    key="user_agent",
+                )
+                operator_note = st.text_input(
+                    "Ghi chú cho audit log",
+                    key="operator_note",
+                    placeholder="vd: verify sau deploy 2026-12-05",
+                )
+            if mode != "Tái hiện (bơm N vote)":
+                count_per_frame = 1
+
+            confirm = st.checkbox(
+                "Tôi xác nhận đây là kiểm thử được phép và hiểu tool sẽ gửi "
+                "vote thật.",
+                key="confirm_run",
+            )
+            typed_poll = ""
+            if not is_test:
+                typed_poll = st.text_input(
+                    f"Nhập lại pollId ({poll.get('poll_id')}) để xác nhận poll thật",
+                    key="confirm_real_poll",
+                )
+            real_ok = is_test or typed_poll.strip() == str(poll.get("poll_id"))
+            can_run_status = status in ("open", "extra")
+            run_disabled = not (
+                confirm
+                and real_ok
+                and can_run_status
+                and not (store.job and store.job.is_running())
+            )
+            if not can_run_status:
+                st.warning(
+                    "Poll không ở trạng thái đang mở/extra time; không thể "
+                    "kiểm chứng vote. Poll đã đóng chỉ xem được kết quả."
+                )
+
+            action_cols = st.columns([1, 1, 1, 3])
+            with action_cols[0]:
+                if st.button("🔌 Preflight", key="preflight"):
+                    with st.spinner("Đang auth + subscribe (không gửi vote)…"):
+                        result = monterosa.preflight(
+                            poll["event_id"],
+                            poll.get("poll_id"),
+                            timeout=12,
+                            user_agent=user_agent,
+                        )
+                        st.session_state.preflight_result = result
+                        if result.get("creates"):
+                            for create in result["creates"]:
+                                store.apply_create(
+                                    poll["event_id"], create
+                                )
+                        for meta in result.get("polls") or []:
+                            store.apply_poll_meta(poll["event_id"], meta)
+                        if result.get("feedback"):
+                            store.apply_feedback(
+                                poll["event_id"], result["feedback"]
+                            )
+                    st.rerun(scope="app")
+            with action_cols[1]:
+                if st.button(
+                    "🚀 Chạy",
+                    type="primary",
+                    disabled=run_disabled,
+                    key="run_job",
+                ):
+                    if not confirm:
+                        st.error("Cần tick xác nhận trước khi chạy.")
+                    elif not real_ok:
+                        st.error("pollId xác nhận không khớp.")
+                    elif not can_run_status:
+                        st.error("Poll không mở.")
+                    elif store.job and store.job.is_running():
+                        st.error("Đang có job chạy; dừng job cũ trước.")
+                    else:
+                        job = VoteJob(
+                            store=store,
+                            poll=poll,
+                            mode="verify"
+                            if mode == "Kiểm chứng nhanh A–B"
+                            else "reproduce",
+                            votes=int(votes),
+                            verify_batch=int(verify_batch or 0),
+                            option_index=int(option_index),
+                            concurrency=int(concurrency),
+                            delay_ms=int(delay_ms),
+                            post_vote_wait_ms=int(post_wait),
+                            count_per_frame=int(count_per_frame),
+                            user_agent=user_agent,
+                            operator_note=operator_note,
+                        )
+                        store.job = job
+                        job.start()
+                        st.session_state.preflight_result = None
+                        st.rerun(scope="app")
+            with action_cols[2]:
+                st.caption(
+                    f"Cap: {config.MAX_VOTES_PER_JOB} vote/job · "
+                    f"{config.MAX_CONCURRENCY} workers"
+                )
+
+            st.divider()
+            st.subheader("Tiến trình & kết quả")
+            render_job_panel(store.job)
+
+
+# ---------------------------------------------------------------------------
+# Edge & logs tab
+# ---------------------------------------------------------------------------
+
+
+with tab_edge:
+    st.subheader("Edge (tùy chọn)")
+    st.caption(
+        "Tool hoạt động đầy đủ mà không cần Edge đặc biệt: danh sách poll "
+        "lấy từ API/WS. Phần này chỉ để đọc eventId từ iframe của một cửa sổ "
+        "Edge đang mở, hoặc mở widget để quan sát."
+    )
+    st.code(
+        "msedge.exe --remote-debugging-port=9222 "
+        f"--user-data-dir=\"{config.EDGE_PROFILE_DIR}\"",
+        language="powershell",
+    )
+    edge_cols = st.columns([1, 1, 1, 2])
+    with edge_cols[0]:
+        if st.button("Kiểm tra debug port", key="edge_check"):
+            version = edge.debug_version()
+            st.session_state.edge_check_result = version
+            if version:
+                st.success(
+                    f"Edge debug OK: {version.get('Browser', 'Edge')}"
+                )
+            else:
+                st.error("Chưa thấy debug port 9222.")
+    with edge_cols[1]:
+        if st.button("Mở Edge test", key="edge_launch"):
+            widget_url = None
+            if store.job and store.job.poll:
+                widget_url = discovery.open_widget_url(
+                    store.job.poll["event_id"]
+                )
+            else:
+                open_polls = [
+                    poll
+                    for poll in store.snapshot_polls()
+                    if poll.get("status") in ("open", "extra")
+                ]
+                if open_polls:
+                    widget_url = discovery.open_widget_url(
+                        open_polls[0]["event_id"]
+                    )
+            with st.spinner("Đang mở Edge debug…"):
+                result = edge.launch_edge(open_url=widget_url)
+            if result.get("ok"):
+                st.success(
+                    "Đã mở Edge debug"
+                    + (" (tái sử dụng instance sẵn có)" if result.get("already_running") else ".")
+                )
+            else:
+                st.error(result.get("error"))
+    with edge_cols[2]:
+        if st.button("Quét tab Edge", key="edge_scan"):
+            with st.spinner("Đang đọc tab/iframe…"):
+                result = edge.scan_tabs()
+            st.session_state.edge_scan_result = result
+            if not result.get("ok"):
+                st.error(result.get("error"))
+    with edge_cols[3]:
+        if st.session_state.get("edge_check_result"):
+            st.caption(
+                f"Debug port: {config.EDGE_DEBUG_PORT} · "
+                f"{st.session_state.edge_check_result.get('Browser', '')}"
+            )
+        else:
+            st.caption("Tool không tự đóng Edge hoặc đụng profile Edge chính.")
+
+    scan_result = st.session_state.get("edge_scan_result")
+    if scan_result:
+        if not scan_result.get("ok"):
+            st.warning(scan_result.get("error"))
+        else:
+            tabs = scan_result.get("tabs") or []
+            if not tabs:
+                st.info("Không thấy tab MOTM/Monterosa nào trong Edge debug.")
+            for tab in tabs:
+                with st.expander(
+                    f"{tab.get('title') or '(no title)'} — {tab.get('url')}",
+                    expanded=False,
+                ):
+                    st.write(
+                        {
+                            "eventId": tab.get("event_id"),
+                            "projectId": tab.get("project_id"),
+                            "error": tab.get("error"),
+                        }
+                    )
+                    if tab.get("iframes"):
+                        st.code("\n".join(tab["iframes"]), language=None)
+                    event_id = tab.get("event_id")
+                    if event_id:
+                        matches = store.get_by_event(event_id)
+                        if matches:
+                            st.caption(
+                                "Poll khớp: "
+                                + ", ".join(
+                                    str(p.get("poll_id")) for p in matches
+                                )
+                            )
+                            if st.button(
+                                "Theo dõi event này",
+                                key=f"edge_watch_{event_id}",
+                            ):
+                                store.ensure_monitor(event_id)
+                                st.toast("Đã bật monitor.")
+                        else:
+                            st.caption("Event chưa có trong danh sách poll.")
+                            if st.button(
+                                "Thêm event này",
+                                key=f"edge_add_{event_id}",
+                            ):
+                                with st.spinner("Đang dò event…"):
+                                    result = discovery.discover_single_event(
+                                        event_id
+                                    )
+                                store.merge_discovered(
+                                    result.get("polls") or [], {}
+                                )
+                                store.ensure_monitors_for_polls(
+                                    result.get("polls") or []
+                                )
+                                if result.get("polls"):
+                                    st.success(
+                                        f"Đã thêm {len(result['polls'])} poll."
+                                    )
+                                else:
+                                    st.warning(
+                                        "Không tìm thấy poll; event có thể "
+                                        "đã đóng."
+                                    )
+
+    st.divider()
+    st.subheader("Audit logs")
+    log_files = sorted(
+        config.LOG_DIR.glob("*.jsonl"),
+        key=lambda path: path.stat().st_mtime,
+        reverse=True,
+    )
+    if not log_files:
+        st.info("Chưa có log. Log được tạo khi chạy job.")
+    else:
+        selected_log = st.selectbox(
+            "Chọn log",
+            options=log_files,
+            format_func=lambda path: path.name,
+            key="selected_log",
+        )
+        try:
+            content = selected_log.read_text(encoding="utf-8")
+        except OSError as exc:
+            st.error(f"Không đọc được log: {exc}")
+            content = ""
+        st.caption(
+            f"{selected_log.name} · {selected_log.stat().st_size:,} bytes"
+        )
+        lines = content.splitlines()
+        show = lines[-30:] if len(lines) > 30 else lines
+        with st.expander("Xem 30 dòng cuối của log", expanded=False):
+            st.code("\n".join(show), language="json")
+        st.download_button(
+            "⬇️ Tải log này",
+            data=content.encode("utf-8"),
+            file_name=selected_log.name,
+            mime="application/x-ndjson",
+        )

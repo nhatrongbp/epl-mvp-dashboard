@@ -89,3 +89,13 @@ Opens at `http://localhost:8501`. The sidebar lets you:
 - Filter by **team** (logo updates automatically)
 - Sort players by any metric (MVP count, votes, vote share, etc.)
 - Use the **Compare Players** section to compare selected players side by side
+
+## MOTM Vote QA tool
+
+`vote/` is a separate internal QA tool for monitoring live Man of the Match polls and reproducing/verifying the vote-injection issue described in `vote/BAO-CAO-LO-HONG-VOTE-MOTM.md`. It sends real votes and must only be used on authorized test/staging polls.
+
+```powershell
+.\vote\run.ps1
+```
+
+See `vote/README.md` for safety limits, verification steps and troubleshooting.
