@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645308",
+  "config_id": "09eddfc0-0d62-4522-8d80-468e071540b3",
+  "start_at_iso": "2026-11-29T13:51:51Z",
+  "season": "2026-2027",
+  "name": "MOTM: Everton vs Liverpool 2026-11-29 12:00:00",
+  "teamA": "Everton",
+  "teamB": "Liverpool",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 786,
+      "percentage": 18
+    },
+    {
+      "name": "Jack Grealish",
+      "votes": 73,
+      "percentage": 2
+    },
+    {
+      "name": "James Garner",
+      "votes": 44,
+      "percentage": 1
+    },
+    {
+      "name": "Hayden Hackney",
+      "votes": 58,
+      "percentage": 1
+    },
+    {
+      "name": "Tyler Dibling",
+      "votes": 34,
+      "percentage": 1
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 1437,
+      "percentage": 33
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 1717,
+      "percentage": 40
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 59,
+      "percentage": 1
+    },
+    {
+      "name": "Alisson Becker",
+      "votes": 80,
+      "percentage": 2
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 47,
+      "percentage": 1
+    }
+  ]
+}

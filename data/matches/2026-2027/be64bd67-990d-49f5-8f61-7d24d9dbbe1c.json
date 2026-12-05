@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645283",
+  "config_id": "be64bd67-990d-49f5-8f61-7d24d9dbbe1c",
+  "start_at_iso": "2026-11-02T21:58:06Z",
+  "season": "2026-2027",
+  "name": "MOTM: Newcastle United vs Everton 2026-11-02 20:00:00",
+  "teamA": "Newcastle United",
+  "teamB": "Everton",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Lukás Hornícek",
+      "votes": 47,
+      "percentage": 3
+    },
+    {
+      "name": "Joe Willock",
+      "votes": 10,
+      "percentage": 1
+    },
+    {
+      "name": "Nico González Iglesias",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Joelinton Cássio Apolinário de Lira",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Sean Steur",
+      "votes": 46,
+      "percentage": 2
+    },
+    {
+      "name": "Thierno Barry",
+      "votes": 781,
+      "percentage": 39
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 363,
+      "percentage": 18
+    },
+    {
+      "name": "Vitalii Mykolenko",
+      "votes": 76,
+      "percentage": 4
+    },
+    {
+      "name": "Jarrad Branthwaite",
+      "votes": 44,
+      "percentage": 2
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 597,
+      "percentage": 30
+    }
+  ]
+}

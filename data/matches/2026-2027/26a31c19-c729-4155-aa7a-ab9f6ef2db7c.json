@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645299",
+  "config_id": "26a31c19-c729-4155-aa7a-ab9f6ef2db7c",
+  "start_at_iso": "2026-11-21T16:56:41Z",
+  "season": "2026-2027",
+  "name": "MOTM: Coventry City vs Crystal Palace 2026-11-21 15:00:00",
+  "teamA": "Coventry City",
+  "teamB": "Crystal Palace",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Jack Rudoni",
+      "votes": 266,
+      "percentage": 50
+    },
+    {
+      "name": "Tatsuhiro Sakamoto",
+      "votes": 80,
+      "percentage": 15
+    },
+    {
+      "name": "Taiwo Awoniyi",
+      "votes": 80,
+      "percentage": 15
+    },
+    {
+      "name": "Yann Gboho",
+      "votes": 0,
+      "percentage": 0
+    },
+    {
+      "name": "Carl Rushworth",
+      "votes": 22,
+      "percentage": 4
+    },
+    {
+      "name": "Yéremy Pino Santos",
+      "votes": 33,
+      "percentage": 6
+    },
+    {
+      "name": "Jørgen Strand Larsen",
+      "votes": 31,
+      "percentage": 6
+    },
+    {
+      "name": "Quinten Timber",
+      "votes": 7,
+      "percentage": 1
+    },
+    {
+      "name": "Axel Disasi",
+      "votes": 5,
+      "percentage": 1
+    },
+    {
+      "name": "Daichi Kamada",
+      "votes": 12,
+      "percentage": 2
+    }
+  ]
+}

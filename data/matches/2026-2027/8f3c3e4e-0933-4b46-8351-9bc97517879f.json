@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645243",
+  "config_id": "8f3c3e4e-0933-4b46-8351-9bc97517879f",
+  "start_at_iso": "2026-09-19T18:24:06Z",
+  "season": "2026-2027",
+  "name": "MOTM: Nottingham Forest vs Coventry City 2026-09-19 17:30:00",
+  "teamA": "Nottingham Forest",
+  "teamB": "Coventry City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 392,
+      "percentage": 30
+    },
+    {
+      "name": "Neco Williams",
+      "votes": 88,
+      "percentage": 7
+    },
+    {
+      "name": "Murillo Costa dos Santos",
+      "votes": 23,
+      "percentage": 2
+    },
+    {
+      "name": "James McAtee",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Xaver Schlager",
+      "votes": 8,
+      "percentage": 1
+    },
+    {
+      "name": "Carl Rushworth",
+      "votes": 187,
+      "percentage": 14
+    },
+    {
+      "name": "Jay Dasilva",
+      "votes": 340,
+      "percentage": 26
+    },
+    {
+      "name": "Bobby Thomas",
+      "votes": 231,
+      "percentage": 18
+    },
+    {
+      "name": "Stephen Mfuni",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Ethan Pinnock",
+      "votes": 21,
+      "percentage": 2
+    }
+  ]
+}

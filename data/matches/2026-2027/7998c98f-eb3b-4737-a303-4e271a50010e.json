@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645257",
+  "config_id": "7998c98f-eb3b-4737-a303-4e271a50010e",
+  "start_at_iso": "2026-10-18T14:53:26Z",
+  "season": "2026-2027",
+  "name": "MOTM: Brighton and Hove Albion vs Crystal Palace 2026-10-18 14:00:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Crystal Palace",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Charalampos Kostoulas",
+      "votes": 1656,
+      "percentage": 52
+    },
+    {
+      "name": "Olivier Boscagli",
+      "votes": 119,
+      "percentage": 4
+    },
+    {
+      "name": "Yasin Ayari",
+      "votes": 206,
+      "percentage": 6
+    },
+    {
+      "name": "Luka Vušković",
+      "votes": 537,
+      "percentage": 17
+    },
+    {
+      "name": "Diego Gómez",
+      "votes": 503,
+      "percentage": 16
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 54,
+      "percentage": 2
+    },
+    {
+      "name": "Yéremy Pino Santos",
+      "votes": 18,
+      "percentage": 0
+    },
+    {
+      "name": "Daichi Kamada",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "Jørgen Strand Larsen",
+      "votes": 19,
+      "percentage": 1
+    },
+    {
+      "name": "Dwight McNeil",
+      "votes": 26,
+      "percentage": 1
+    }
+  ]
+}

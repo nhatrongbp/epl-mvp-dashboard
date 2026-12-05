@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645285",
+  "config_id": "a2707176-f688-4b79-b057-e0d17db96ee4",
+  "start_at_iso": "2026-11-07T16:54:57Z",
+  "season": "2026-2027",
+  "name": "MOTM: Arsenal vs Hull City 2026-11-07 15:00:00",
+  "teamA": "Arsenal",
+  "teamB": "Hull City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Martin Ødegaard",
+      "votes": 3256,
+      "percentage": 47
+    },
+    {
+      "name": "Noni Madueke",
+      "votes": 743,
+      "percentage": 11
+    },
+    {
+      "name": "Jurriën Timber",
+      "votes": 83,
+      "percentage": 1
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 1261,
+      "percentage": 18
+    },
+    {
+      "name": "Ezri Konsa Ngoyo",
+      "votes": 1188,
+      "percentage": 17
+    },
+    {
+      "name": "Konstantinos Tzolakis",
+      "votes": 233,
+      "percentage": 4
+    },
+    {
+      "name": "Semi Ajayi",
+      "votes": 61,
+      "percentage": 1
+    },
+    {
+      "name": "Lewie Coyle",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Regan Slater",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Oli McBurnie",
+      "votes": 27,
+      "percentage": 1
+    }
+  ]
+}

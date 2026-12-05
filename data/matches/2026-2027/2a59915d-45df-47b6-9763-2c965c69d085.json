@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645204",
+  "config_id": "2a59915d-45df-47b6-9763-2c965c69d085",
+  "start_at_iso": "2026-08-24T20:53:51Z",
+  "season": "2026-2027",
+  "name": "MOTM: Fulham vs Chelsea 2026-08-24 20:00:00",
+  "teamA": "Fulham",
+  "teamB": "Chelsea",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Josh King",
+      "votes": 189,
+      "percentage": 1
+    },
+    {
+      "name": "Gonzalo García",
+      "votes": 150,
+      "percentage": 1
+    },
+    {
+      "name": "Timothy Castagne",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Alex Iwobi",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 12,
+      "percentage": 0
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 5663,
+      "percentage": 40
+    },
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 6668,
+      "percentage": 46
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 1369,
+      "percentage": 10
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 265,
+      "percentage": 2
+    },
+    {
+      "name": "Josh Acheampong",
+      "votes": 48,
+      "percentage": 0
+    }
+  ]
+}

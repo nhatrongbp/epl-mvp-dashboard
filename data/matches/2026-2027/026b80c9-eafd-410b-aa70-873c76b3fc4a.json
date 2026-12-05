@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645278",
+  "config_id": "026b80c9-eafd-410b-aa70-873c76b3fc4a",
+  "start_at_iso": "2026-10-31T14:29:56Z",
+  "season": "2026-2027",
+  "name": "MOTM: Chelsea vs Manchester United 2026-10-31 12:30:00",
+  "teamA": "Chelsea",
+  "teamB": "Manchester United",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Wesley Fofana",
+      "votes": 168,
+      "percentage": 2
+    },
+    {
+      "name": "Josh Acheampong",
+      "votes": 218,
+      "percentage": 3
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 5631,
+      "percentage": 62
+    },
+    {
+      "name": "Roméo Lavia",
+      "votes": 1027,
+      "percentage": 11
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 1724,
+      "percentage": 19
+    },
+    {
+      "name": "Senne Lammens",
+      "votes": 96,
+      "percentage": 1
+    },
+    {
+      "name": "Bruno Fernandes",
+      "votes": 88,
+      "percentage": 1
+    },
+    {
+      "name": "Matheus Cunha",
+      "votes": 33,
+      "percentage": 0
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 76,
+      "percentage": 1
+    },
+    {
+      "name": "Leny Yoro",
+      "votes": 25,
+      "percentage": 0
+    }
+  ]
+}

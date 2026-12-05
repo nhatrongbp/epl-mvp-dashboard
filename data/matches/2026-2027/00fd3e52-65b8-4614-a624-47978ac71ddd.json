@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645284",
+  "config_id": "00fd3e52-65b8-4614-a624-47978ac71ddd",
+  "start_at_iso": "2026-10-31T19:22:01Z",
+  "season": "2026-2027",
+  "name": "MOTM: Tottenham Hotspur vs Crystal Palace 2026-10-31 17:30:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Crystal Palace",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 1391,
+      "percentage": 66
+    },
+    {
+      "name": "Andrew Robertson",
+      "votes": 113,
+      "percentage": 5
+    },
+    {
+      "name": "Mohammed Kudus",
+      "votes": 307,
+      "percentage": 15
+    },
+    {
+      "name": "Micky van de Ven",
+      "votes": 73,
+      "percentage": 4
+    },
+    {
+      "name": "Archie Gray",
+      "votes": 142,
+      "percentage": 7
+    },
+    {
+      "name": "Dean Henderson",
+      "votes": 57,
+      "percentage": 3
+    },
+    {
+      "name": "Daichi Kamada",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Dwight McNeil",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Darío Osorio",
+      "votes": 6,
+      "percentage": 0
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645266",
+  "config_id": "058e75d2-94de-47ff-9c83-289d2eaa982b",
+  "start_at_iso": "2026-10-24T13:23:08Z",
+  "season": "2026-2027",
+  "name": "MOTM: Aston Villa vs Manchester City 2026-10-24 12:30:00",
+  "teamA": "Aston Villa",
+  "teamB": "Manchester City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Nicolas Jackson",
+      "votes": 2373,
+      "percentage": 62
+    },
+    {
+      "name": "John McGinn",
+      "votes": 61,
+      "percentage": 2
+    },
+    {
+      "name": "Zion Suzuki",
+      "votes": 154,
+      "percentage": 4
+    },
+    {
+      "name": "Boubacar Kamara",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Ibrahim Mbaye",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 1133,
+      "percentage": 30
+    },
+    {
+      "name": "Jérémy Doku",
+      "votes": 48,
+      "percentage": 1
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "votes": 7,
+      "percentage": 0
+    }
+  ]
+}

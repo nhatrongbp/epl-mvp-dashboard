@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645265",
+  "config_id": "cfe7b176-c48f-477b-8914-a44913c63244",
+  "start_at_iso": "2026-10-24T15:56:41Z",
+  "season": "2026-2027",
+  "name": "MOTM: Arsenal vs Everton 2026-10-24 15:00:00",
+  "teamA": "Arsenal",
+  "teamB": "Everton",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Ezri Konsa Ngoyo",
+      "votes": 1718,
+      "percentage": 37
+    },
+    {
+      "name": "Gabriel Magalhães",
+      "votes": 2052,
+      "percentage": 45
+    },
+    {
+      "name": "Benjamin White",
+      "votes": 108,
+      "percentage": 2
+    },
+    {
+      "name": "David Raya Martín",
+      "votes": 504,
+      "percentage": 11
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "votes": 113,
+      "percentage": 3
+    },
+    {
+      "name": "Harrison Armstrong",
+      "votes": 27,
+      "percentage": 1
+    },
+    {
+      "name": "Tyrique George",
+      "votes": 15,
+      "percentage": 0
+    },
+    {
+      "name": "James Garner",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Thierno Barry",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 39,
+      "percentage": 1
+    }
+  ]
+}

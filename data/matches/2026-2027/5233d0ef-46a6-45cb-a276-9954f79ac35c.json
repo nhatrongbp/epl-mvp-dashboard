@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645305",
+  "config_id": "5233d0ef-46a6-45cb-a276-9954f79ac35c",
+  "start_at_iso": "2026-11-29T18:27:26Z",
+  "season": "2026-2027",
+  "name": "MOTM: Arsenal vs Manchester City 2026-11-29 16:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Manchester City",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Kai Havertz",
+      "votes": 679,
+      "percentage": 15
+    },
+    {
+      "name": "Noni Madueke",
+      "votes": 243,
+      "percentage": 5
+    },
+    {
+      "name": "Eberechi Eze",
+      "votes": 60,
+      "percentage": 1
+    },
+    {
+      "name": "Bruno Guimarães",
+      "votes": 134,
+      "percentage": 3
+    },
+    {
+      "name": "Jurriën Timber",
+      "votes": 452,
+      "percentage": 10
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 2094,
+      "percentage": 46
+    },
+    {
+      "name": "Ayyoub Bouaddi",
+      "votes": 485,
+      "percentage": 11
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 171,
+      "percentage": 4
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 92,
+      "percentage": 2
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 144,
+      "percentage": 3
+    }
+  ]
+}

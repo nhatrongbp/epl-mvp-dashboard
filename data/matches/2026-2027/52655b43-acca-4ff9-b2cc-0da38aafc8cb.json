@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645267",
+  "config_id": "52655b43-acca-4ff9-b2cc-0da38aafc8cb",
+  "start_at_iso": "2026-10-24T18:24:37Z",
+  "season": "2026-2027",
+  "name": "MOTM: Chelsea vs Tottenham Hotspur 2026-10-24 17:30:00",
+  "teamA": "Chelsea",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Jorrel Hato",
+      "votes": 45,
+      "percentage": 2
+    },
+    {
+      "name": "Moisés Caicedo",
+      "votes": 74,
+      "percentage": 3
+    },
+    {
+      "name": "Geovany Quenda",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Jordan Henderson",
+      "votes": 68,
+      "percentage": 2
+    },
+    {
+      "name": "Pedro Neto",
+      "votes": 83,
+      "percentage": 3
+    },
+    {
+      "name": "Mathys Tel",
+      "votes": 1158,
+      "percentage": 43
+    },
+    {
+      "name": "Antonín Kinský",
+      "votes": 540,
+      "percentage": 20
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 196,
+      "percentage": 7
+    },
+    {
+      "name": "Andrew Robertson",
+      "votes": 98,
+      "percentage": 4
+    },
+    {
+      "name": "Mateus Fernandes",
+      "votes": 412,
+      "percentage": 15
+    }
+  ]
+}

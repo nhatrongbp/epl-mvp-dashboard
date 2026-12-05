@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645227",
+  "config_id": "1e060456-63a0-49ca-b5c3-bae629eb3917",
+  "start_at_iso": "2026-09-12T15:55:57Z",
+  "season": "2026-2027",
+  "name": "MOTM: Chelsea vs Hull City 2026-09-12 15:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Hull City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 5153,
+      "percentage": 58
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 1046,
+      "percentage": 12
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 1241,
+      "percentage": 14
+    },
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Roméo Lavia",
+      "votes": 12,
+      "percentage": 0
+    },
+    {
+      "name": "Mohamed Belloumi",
+      "votes": 1274,
+      "percentage": 14
+    },
+    {
+      "name": "Regan Slater",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Ryan Giles",
+      "votes": 22,
+      "percentage": 0
+    },
+    {
+      "name": "Konstantinos Tzolakis",
+      "votes": 132,
+      "percentage": 2
+    },
+    {
+      "name": "Oli McBurnie",
+      "votes": 23,
+      "percentage": 0
+    }
+  ]
+}

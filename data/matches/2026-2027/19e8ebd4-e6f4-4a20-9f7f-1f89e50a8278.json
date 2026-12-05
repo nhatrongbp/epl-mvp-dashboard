@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645229",
+  "config_id": "19e8ebd4-e6f4-4a20-9f7f-1f89e50a8278",
+  "start_at_iso": "2026-09-12T15:58:37Z",
+  "season": "2026-2027",
+  "name": "MOTM: Crystal Palace vs Ipswich Town 2026-09-12 15:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Ipswich Town",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Jørgen Strand Larsen",
+      "votes": 153,
+      "percentage": 10
+    },
+    {
+      "name": "Daichi Kamada",
+      "votes": 84,
+      "percentage": 6
+    },
+    {
+      "name": "Quinten Timber",
+      "votes": 32,
+      "percentage": 2
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 35,
+      "percentage": 2
+    },
+    {
+      "name": "Honest Ahanor",
+      "votes": 19,
+      "percentage": 1
+    },
+    {
+      "name": "Emersonn Correia da Silva",
+      "votes": 390,
+      "percentage": 27
+    },
+    {
+      "name": "Leif Davis",
+      "votes": 567,
+      "percentage": 38
+    },
+    {
+      "name": "Zian Flemming",
+      "votes": 160,
+      "percentage": 11
+    },
+    {
+      "name": "Exequiel Palacios",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "Florentino Ibrain Morris Luís",
+      "votes": 24,
+      "percentage": 2
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645262",
+  "config_id": "e281ece7-be81-4366-a271-7fb4a525431e",
+  "start_at_iso": "2026-10-17T18:24:47Z",
+  "season": "2026-2027",
+  "name": "MOTM: Newcastle United vs Aston Villa 2026-10-17 17:30:00",
+  "teamA": "Newcastle United",
+  "teamB": "Aston Villa",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Lewis Hall",
+      "votes": 182,
+      "percentage": 15
+    },
+    {
+      "name": "Lewis Miley",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Harvey Barnes",
+      "votes": 46,
+      "percentage": 4
+    },
+    {
+      "name": "Joelinton Cássio Apolinário de Lira",
+      "votes": 10,
+      "percentage": 1
+    },
+    {
+      "name": "Nico González Iglesias",
+      "votes": 9,
+      "percentage": 1
+    },
+    {
+      "name": "Johan Manzambi",
+      "votes": 723,
+      "percentage": 61
+    },
+    {
+      "name": "Victor Lindelöf",
+      "votes": 81,
+      "percentage": 7
+    },
+    {
+      "name": "Zion Suzuki",
+      "votes": 100,
+      "percentage": 8
+    },
+    {
+      "name": "Tyrone Mings",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Emiliano Buendía Stati",
+      "votes": 20,
+      "percentage": 2
+    }
+  ]
+}

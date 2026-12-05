@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645309",
+  "config_id": "1f3e08d9-f1f4-4f1e-a6d8-092b7a382e7d",
+  "start_at_iso": "2026-11-29T16:03:22Z",
+  "season": "2026-2027",
+  "name": "MOTM: Fulham vs Bournemouth 2026-11-29 14:05:00",
+  "teamA": "Fulham",
+  "teamB": "Bournemouth",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Josh King",
+      "votes": 27,
+      "percentage": 1
+    },
+    {
+      "name": "Rodrigo Muniz",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Shea Charles",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 1277,
+      "percentage": 63
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 577,
+      "percentage": 28
+    },
+    {
+      "name": "Justin Kluivert",
+      "votes": 84,
+      "percentage": 4
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 14,
+      "percentage": 1
+    },
+    {
+      "name": "António Silva",
+      "votes": 33,
+      "percentage": 2
+    }
+  ]
+}

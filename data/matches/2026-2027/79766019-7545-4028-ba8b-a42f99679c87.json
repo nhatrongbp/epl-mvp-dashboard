@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645275",
+  "config_id": "79766019-7545-4028-ba8b-a42f99679c87",
+  "start_at_iso": "2026-10-31T16:56:11Z",
+  "season": "2026-2027",
+  "name": "MOTM: Bournemouth vs Leeds United 2026-10-31 15:00:00",
+  "teamA": "Bournemouth",
+  "teamB": "Leeds United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 1048,
+      "percentage": 71
+    },
+    {
+      "name": "Amine Adli",
+      "votes": 81,
+      "percentage": 6
+    },
+    {
+      "name": "António Silva",
+      "votes": 111,
+      "percentage": 8
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 60,
+      "percentage": 4
+    },
+    {
+      "name": "James Hill",
+      "votes": 78,
+      "percentage": 5
+    },
+    {
+      "name": "James Justin",
+      "votes": 31,
+      "percentage": 2
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 10,
+      "percentage": 1
+    },
+    {
+      "name": "Tarik Muharemović",
+      "votes": 31,
+      "percentage": 2
+    },
+    {
+      "name": "Daniel James",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Tanaka Ao",
+      "votes": 11,
+      "percentage": 1
+    }
+  ]
+}

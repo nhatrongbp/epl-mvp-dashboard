@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645311",
+  "config_id": "d17b107b-5f62-436a-9754-be34645d8fe8",
+  "start_at_iso": "2026-11-28T16:50:46Z",
+  "season": "2026-2027",
+  "name": "MOTM: Leeds United vs Coventry City 2026-11-28 15:00:00",
+  "teamA": "Leeds United",
+  "teamB": "Coventry City",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Sean Longstaff",
+      "votes": 759,
+      "percentage": 31
+    },
+    {
+      "name": "Dominic Calvert-Lewin",
+      "votes": 1002,
+      "percentage": 40
+    },
+    {
+      "name": "Gabriel Gudmundsson",
+      "votes": 33,
+      "percentage": 1
+    },
+    {
+      "name": "James Trafford",
+      "votes": 294,
+      "percentage": 12
+    },
+    {
+      "name": "Tarik Muharemović",
+      "votes": 379,
+      "percentage": 15
+    },
+    {
+      "name": "Gustavo Hamer",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Frank Onyeka",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Jack Rudoni",
+      "votes": 12,
+      "percentage": 1
+    },
+    {
+      "name": "Tatsuhiro Sakamoto",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Yann Gboho",
+      "votes": 7,
+      "percentage": 0
+    }
+  ]
+}

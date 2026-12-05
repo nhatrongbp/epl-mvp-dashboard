@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645321",
+  "config_id": "2f243732-b39c-4f5c-8127-65668d162d87",
+  "start_at_iso": "2026-12-02T21:27:37Z",
+  "season": "2026-2027",
+  "name": "MOTM: Liverpool vs Sunderland 2026-12-02 19:30:00",
+  "teamA": "Liverpool",
+  "teamB": "Sunderland",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Florian Wirtz",
+      "votes": 4034,
+      "percentage": 79
+    },
+    {
+      "name": "Bradley Barcola",
+      "votes": 773,
+      "percentage": 15
+    },
+    {
+      "name": "Victor Munoz",
+      "votes": 42,
+      "percentage": 1
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "votes": 31,
+      "percentage": 1
+    },
+    {
+      "name": "Rio Ngumoha",
+      "votes": 62,
+      "percentage": 1
+    },
+    {
+      "name": "Wilson Isidor",
+      "votes": 39,
+      "percentage": 1
+    },
+    {
+      "name": "Jules Ahoka",
+      "votes": 10,
+      "percentage": 0
+    },
+    {
+      "name": "Nordi Mukiele",
+      "votes": 72,
+      "percentage": 2
+    },
+    {
+      "name": "Reinildo Mandava",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Noah Sadiki",
+      "votes": 13,
+      "percentage": 0
+    }
+  ]
+}

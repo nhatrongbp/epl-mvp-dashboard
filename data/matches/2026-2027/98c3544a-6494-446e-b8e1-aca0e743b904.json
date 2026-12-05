@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645246",
+  "config_id": "98c3544a-6494-446e-b8e1-aca0e743b904",
+  "start_at_iso": "2026-10-10T15:58:31Z",
+  "season": "2026-2027",
+  "name": "MOTM: Aston Villa vs Brentford 2026-10-10 15:00:00",
+  "teamA": "Aston Villa",
+  "teamB": "Brentford",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Nicolas Jackson",
+      "votes": 320,
+      "percentage": 29
+    },
+    {
+      "name": "John McGinn",
+      "votes": 215,
+      "percentage": 19
+    },
+    {
+      "name": "Johan Manzambi",
+      "votes": 87,
+      "percentage": 8
+    },
+    {
+      "name": "Emiliano Buendía Stati",
+      "votes": 18,
+      "percentage": 2
+    },
+    {
+      "name": "Boubacar Kamara",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Yehor Yarmoliuk",
+      "votes": 90,
+      "percentage": 8
+    },
+    {
+      "name": "Jaidon Anthony",
+      "votes": 25,
+      "percentage": 2
+    },
+    {
+      "name": "Kristoffer Ajer",
+      "votes": 152,
+      "percentage": 14
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 99,
+      "percentage": 9
+    },
+    {
+      "name": "Igor Thiago",
+      "votes": 94,
+      "percentage": 8
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645306",
+  "config_id": "3ce6db51-508f-43cf-995e-2d63771706f5",
+  "start_at_iso": "2026-11-29T15:59:56Z",
+  "season": "2026-2027",
+  "name": "MOTM: Brighton and Hove Albion vs Newcastle United 2026-11-29 14:05:00",
+  "teamA": "Brighton and Hove Albion",
+  "teamB": "Newcastle United",
+  "mvp_index": 8,
+  "players": [
+    {
+      "name": "Yasin Ayari",
+      "votes": 81,
+      "percentage": 6
+    },
+    {
+      "name": "Georginio Rutter",
+      "votes": 11,
+      "percentage": 1
+    },
+    {
+      "name": "Chema Andrés",
+      "votes": 11,
+      "percentage": 1
+    },
+    {
+      "name": "Ferdi Kadıoğlu",
+      "votes": 15,
+      "percentage": 1
+    },
+    {
+      "name": "Diego Gómez",
+      "votes": 69,
+      "percentage": 5
+    },
+    {
+      "name": "Lukás Hornícek",
+      "votes": 353,
+      "percentage": 27
+    },
+    {
+      "name": "Lewis Hall",
+      "votes": 293,
+      "percentage": 23
+    },
+    {
+      "name": "Tino Livramento",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "Harvey Barnes",
+      "votes": 407,
+      "percentage": 32
+    },
+    {
+      "name": "Malick Thiaw",
+      "votes": 37,
+      "percentage": 3
+    }
+  ]
+}

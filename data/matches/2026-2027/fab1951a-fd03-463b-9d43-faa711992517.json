@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645282",
+  "config_id": "fab1951a-fd03-463b-9d43-faa711992517",
+  "start_at_iso": "2026-10-31T16:53:11Z",
+  "season": "2026-2027",
+  "name": "MOTM: Manchester City vs Brighton and Hove Albion 2026-10-31 15:00:00",
+  "teamA": "Manchester City",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Jérémy Doku",
+      "votes": 161,
+      "percentage": 5
+    },
+    {
+      "name": "Elliot Anderson",
+      "votes": 63,
+      "percentage": 2
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "votes": 25,
+      "percentage": 1
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "votes": 16,
+      "percentage": 0
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 39,
+      "percentage": 1
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 1218,
+      "percentage": 38
+    },
+    {
+      "name": "Yasin Ayari",
+      "votes": 395,
+      "percentage": 12
+    },
+    {
+      "name": "Maxim De Cuyper",
+      "votes": 1196,
+      "percentage": 38
+    },
+    {
+      "name": "João Pedro Loureiro da Costa",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "Lewis Dunk",
+      "votes": 53,
+      "percentage": 2
+    }
+  ]
+}

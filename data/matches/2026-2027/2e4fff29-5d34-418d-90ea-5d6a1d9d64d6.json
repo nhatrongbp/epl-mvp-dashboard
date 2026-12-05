@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645300",
+  "config_id": "2e4fff29-5d34-418d-90ea-5d6a1d9d64d6",
+  "start_at_iso": "2026-11-22T15:57:51Z",
+  "season": "2026-2027",
+  "name": "MOTM: Hull City vs Brighton and Hove Albion 2026-11-22 14:00:00",
+  "teamA": "Hull City",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Konstantinos Tzolakis",
+      "votes": 601,
+      "percentage": 28
+    },
+    {
+      "name": "Oli McBurnie",
+      "votes": 1027,
+      "percentage": 47
+    },
+    {
+      "name": "Regan Slater",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Lewie Coyle",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Semi Ajayi",
+      "votes": 36,
+      "percentage": 2
+    },
+    {
+      "name": "Olivier Boscagli",
+      "votes": 7,
+      "percentage": 0
+    },
+    {
+      "name": "Pascal Groß",
+      "votes": 266,
+      "percentage": 12
+    },
+    {
+      "name": "Bart Verbruggen",
+      "votes": 87,
+      "percentage": 4
+    },
+    {
+      "name": "Maxim De Cuyper",
+      "votes": 135,
+      "percentage": 6
+    },
+    {
+      "name": "Diego Gómez",
+      "votes": 8,
+      "percentage": 1
+    }
+  ]
+}

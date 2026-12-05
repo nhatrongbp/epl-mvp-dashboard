@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645202",
+  "config_id": "fc4f9632-ecac-434b-8c0f-4fe2896ec341",
+  "start_at_iso": "2026-08-23T14:56:11Z",
+  "season": "2026-2027",
+  "name": "MOTM: Manchester City vs Bournemouth 2026-08-23 14:00:00",
+  "teamA": "Manchester City",
+  "teamB": "Bournemouth",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Marc Guéhi",
+      "votes": 3016,
+      "percentage": 32
+    },
+    {
+      "name": "Joško Gvardiol",
+      "votes": 2271,
+      "percentage": 24
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 2834,
+      "percentage": 30
+    },
+    {
+      "name": "Phil Foden",
+      "votes": 244,
+      "percentage": 2
+    },
+    {
+      "name": "Antoine Semenyo",
+      "votes": 628,
+      "percentage": 6
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 367,
+      "percentage": 4
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 58,
+      "percentage": 1
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 24,
+      "percentage": 0
+    },
+    {
+      "name": "Justin Kluivert",
+      "votes": 23,
+      "percentage": 0
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 80,
+      "percentage": 1
+    }
+  ]
+}

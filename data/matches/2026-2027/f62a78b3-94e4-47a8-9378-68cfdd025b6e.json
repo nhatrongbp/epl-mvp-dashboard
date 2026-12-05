@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645258",
+  "config_id": "f62a78b3-94e4-47a8-9378-68cfdd025b6e",
+  "start_at_iso": "2026-10-17T13:34:47Z",
+  "season": "2026-2027",
+  "name": "MOTM: Everton vs Chelsea 2026-10-17 12:30:00",
+  "teamA": "Everton",
+  "teamB": "Chelsea",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 140,
+      "percentage": 4
+    },
+    {
+      "name": "Vitalii Mykolenko",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Jack Grealish",
+      "votes": 35,
+      "percentage": 1
+    },
+    {
+      "name": "Harrison Armstrong",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Merlin Röhl",
+      "votes": 27,
+      "percentage": 1
+    },
+    {
+      "name": "Pedro Neto",
+      "votes": 3114,
+      "percentage": 84
+    },
+    {
+      "name": "Jorrel Hato",
+      "votes": 58,
+      "percentage": 2
+    },
+    {
+      "name": "Emiliano Martínez",
+      "votes": 183,
+      "percentage": 5
+    },
+    {
+      "name": "Maxence Lacroix",
+      "votes": 72,
+      "percentage": 2
+    },
+    {
+      "name": "Levi Samuels Colwill",
+      "votes": 24,
+      "percentage": 1
+    }
+  ]
+}

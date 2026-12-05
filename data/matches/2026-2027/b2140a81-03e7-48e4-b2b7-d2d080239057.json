@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645211",
+  "config_id": "b2140a81-03e7-48e4-b2b7-d2d080239057",
+  "start_at_iso": "2026-08-29T13:27:01Z",
+  "season": "2026-2027",
+  "name": "MOTM: Liverpool vs Nottingham Forest 2026-08-29 12:30:00",
+  "teamA": "Liverpool",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Alexander Isak",
+      "votes": 1629,
+      "percentage": 17
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 1029,
+      "percentage": 11
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 2240,
+      "percentage": 23
+    },
+    {
+      "name": "Victor Munoz",
+      "votes": 1846,
+      "percentage": 19
+    },
+    {
+      "name": "Cody Gakpo",
+      "votes": 423,
+      "percentage": 4
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 1695,
+      "percentage": 18
+    },
+    {
+      "name": "Dan Ndoye",
+      "votes": 185,
+      "percentage": 2
+    },
+    {
+      "name": "James McAtee",
+      "votes": 324,
+      "percentage": 3
+    },
+    {
+      "name": "Neco Williams",
+      "votes": 292,
+      "percentage": 3
+    },
+    {
+      "name": "Xaver Schlager",
+      "votes": 31,
+      "percentage": 0
+    }
+  ]
+}

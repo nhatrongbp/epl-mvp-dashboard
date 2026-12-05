@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645291",
+  "config_id": "40698bfe-a9d2-4a82-861f-abce26ac4589",
+  "start_at_iso": "2026-11-07T14:26:56Z",
+  "season": "2026-2027",
+  "name": "MOTM: Leeds United vs Tottenham Hotspur 2026-11-07 12:30:00",
+  "teamA": "Leeds United",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Tarik Muharemović",
+      "votes": 839,
+      "percentage": 34
+    },
+    {
+      "name": "James Trafford",
+      "votes": 505,
+      "percentage": 20
+    },
+    {
+      "name": "Jayden Bogle",
+      "votes": 361,
+      "percentage": 14
+    },
+    {
+      "name": "James Justin",
+      "votes": 74,
+      "percentage": 3
+    },
+    {
+      "name": "Noah Okafor",
+      "votes": 489,
+      "percentage": 20
+    },
+    {
+      "name": "Pedro Porro Sauceda",
+      "votes": 73,
+      "percentage": 3
+    },
+    {
+      "name": "Mateus Fernandes",
+      "votes": 54,
+      "percentage": 2
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "votes": 11,
+      "percentage": 0
+    },
+    {
+      "name": "Mohammed Kudus",
+      "votes": 65,
+      "percentage": 3
+    },
+    {
+      "name": "Dominic Solanke-Mitchell",
+      "votes": 17,
+      "percentage": 1
+    }
+  ]
+}

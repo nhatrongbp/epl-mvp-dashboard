@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645276",
+  "config_id": "8828f561-f4be-4a13-a3c3-82aeda5254af",
+  "start_at_iso": "2026-10-31T21:57:16Z",
+  "season": "2026-2027",
+  "name": "MOTM: Aston Villa vs Fulham 2026-10-31 20:00:00",
+  "teamA": "Aston Villa",
+  "teamB": "Fulham",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Nicolas Jackson",
+      "votes": 1417,
+      "percentage": 75
+    },
+    {
+      "name": "Johan Manzambi",
+      "votes": 207,
+      "percentage": 11
+    },
+    {
+      "name": "Zion Suzuki",
+      "votes": 120,
+      "percentage": 6
+    },
+    {
+      "name": "Boubacar Kamara",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Matty Cash",
+      "votes": 19,
+      "percentage": 1
+    },
+    {
+      "name": "Alex Iwobi",
+      "votes": 71,
+      "percentage": 4
+    },
+    {
+      "name": "Antonee Robinson",
+      "votes": 26,
+      "percentage": 1
+    },
+    {
+      "name": "Oscar Bobb",
+      "votes": 24,
+      "percentage": 1
+    },
+    {
+      "name": "David Affengruber",
+      "votes": 11,
+      "percentage": 1
+    },
+    {
+      "name": "Timothy Castagne",
+      "votes": 5,
+      "percentage": 0
+    }
+  ]
+}

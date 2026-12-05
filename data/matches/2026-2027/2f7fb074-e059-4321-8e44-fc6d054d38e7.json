@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645260",
+  "config_id": "2f7fb074-e059-4321-8e44-fc6d054d38e7",
+  "start_at_iso": "2026-10-18T14:53:27Z",
+  "season": "2026-2027",
+  "name": "MOTM: Leeds United vs Manchester United 2026-10-18 14:00:00",
+  "teamA": "Leeds United",
+  "teamB": "Manchester United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Dominic Calvert-Lewin",
+      "votes": 1583,
+      "percentage": 44
+    },
+    {
+      "name": "Tarik Muharemović",
+      "votes": 235,
+      "percentage": 7
+    },
+    {
+      "name": "James Justin",
+      "votes": 46,
+      "percentage": 1
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 39,
+      "percentage": 1
+    },
+    {
+      "name": "Nico Elvedi",
+      "votes": 37,
+      "percentage": 1
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 249,
+      "percentage": 7
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 1016,
+      "percentage": 28
+    },
+    {
+      "name": "Diogo Dalot",
+      "votes": 141,
+      "percentage": 4
+    },
+    {
+      "name": "Harry Maguire",
+      "votes": 197,
+      "percentage": 6
+    },
+    {
+      "name": "Andrey Santos",
+      "votes": 26,
+      "percentage": 1
+    }
+  ]
+}

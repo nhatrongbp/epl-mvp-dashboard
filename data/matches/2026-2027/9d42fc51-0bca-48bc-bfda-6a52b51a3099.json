@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645288",
+  "config_id": "9d42fc51-0bca-48bc-bfda-6a52b51a3099",
+  "start_at_iso": "2026-11-06T21:55:16Z",
+  "season": "2026-2027",
+  "name": "MOTM: Everton vs Coventry City 2026-11-06 20:00:00",
+  "teamA": "Everton",
+  "teamB": "Coventry City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Thierno Barry",
+      "votes": 1829,
+      "percentage": 73
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 439,
+      "percentage": 18
+    },
+    {
+      "name": "Vitalii Mykolenko",
+      "votes": 125,
+      "percentage": 5
+    },
+    {
+      "name": "Tyrique George",
+      "votes": 23,
+      "percentage": 1
+    },
+    {
+      "name": "James Garner",
+      "votes": 14,
+      "percentage": 1
+    },
+    {
+      "name": "Yann Gboho",
+      "votes": 28,
+      "percentage": 1
+    },
+    {
+      "name": "Victor Torp",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Jack Rudoni",
+      "votes": 20,
+      "percentage": 1
+    },
+    {
+      "name": "Caleb Yirenkyi",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Tatsuhiro Sakamoto",
+      "votes": 8,
+      "percentage": 0
+    }
+  ]
+}

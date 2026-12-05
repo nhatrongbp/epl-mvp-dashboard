@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645218",
+  "config_id": "ddf8aae9-85c2-4ef5-bbc6-6e0d65dfd748",
+  "start_at_iso": "2026-09-06T14:57:01Z",
+  "season": "2026-2027",
+  "name": "MOTM: Everton vs Manchester United 2026-09-06 14:00:00",
+  "teamA": "Everton",
+  "teamB": "Manchester United",
+  "mvp_index": 7,
+  "players": [
+    {
+      "name": "Tyrique George",
+      "votes": 1867,
+      "percentage": 24
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 389,
+      "percentage": 5
+    },
+    {
+      "name": "James Garner",
+      "votes": 44,
+      "percentage": 1
+    },
+    {
+      "name": "Hayden Hackney",
+      "votes": 131,
+      "percentage": 2
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 463,
+      "percentage": 6
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "votes": 1176,
+      "percentage": 15
+    },
+    {
+      "name": "Benjamin Sesko",
+      "votes": 436,
+      "percentage": 6
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 2503,
+      "percentage": 32
+    },
+    {
+      "name": "Luke Shaw",
+      "votes": 579,
+      "percentage": 7
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 124,
+      "percentage": 2
+    }
+  ]
+}

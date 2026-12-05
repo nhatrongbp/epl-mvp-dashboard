@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645319",
+  "config_id": "832b890f-f53b-4dec-bb17-fda1dd6d4cf6",
+  "start_at_iso": "2026-12-01T21:53:31Z",
+  "season": "2026-2027",
+  "name": "MOTM: Coventry City vs Ipswich Town 2026-12-01 20:00:00",
+  "teamA": "Coventry City",
+  "teamB": "Ipswich Town",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Brandon Thomas-Asante",
+      "votes": 517,
+      "percentage": 45
+    },
+    {
+      "name": "Stephen Mfuni",
+      "votes": 17,
+      "percentage": 1
+    },
+    {
+      "name": "Jack Rudoni",
+      "votes": 426,
+      "percentage": 37
+    },
+    {
+      "name": "Bobby Thomas",
+      "votes": 159,
+      "percentage": 14
+    },
+    {
+      "name": "Victor Torp",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Christian Walton",
+      "votes": 9,
+      "percentage": 1
+    },
+    {
+      "name": "Exequiel Palacios",
+      "votes": 6,
+      "percentage": 1
+    },
+    {
+      "name": "Saša Lukić",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Abdul Fatawu",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Julio Enciso",
+      "votes": 17,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645253",
+  "config_id": "7550407a-102e-4869-8dff-b2a62b2c012d",
+  "start_at_iso": "2026-10-10T18:26:41Z",
+  "season": "2026-2027",
+  "name": "MOTM: Manchester United vs Tottenham Hotspur 2026-10-10 17:30:00",
+  "teamA": "Manchester United",
+  "teamB": "Tottenham Hotspur",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Matheus Cunha",
+      "votes": 378,
+      "percentage": 12
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "votes": 1345,
+      "percentage": 44
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "votes": 165,
+      "percentage": 5
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 28,
+      "percentage": 1
+    },
+    {
+      "name": "Senne Lammens",
+      "votes": 116,
+      "percentage": 4
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 264,
+      "percentage": 9
+    },
+    {
+      "name": "Dominic Solanke-Mitchell",
+      "votes": 531,
+      "percentage": 17
+    },
+    {
+      "name": "Sávio Moreira de Oliveira",
+      "votes": 112,
+      "percentage": 4
+    },
+    {
+      "name": "Conor Gallagher",
+      "votes": 70,
+      "percentage": 2
+    },
+    {
+      "name": "Archie Gray",
+      "votes": 63,
+      "percentage": 2
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645234",
+  "config_id": "11e50dec-de7b-4b20-95ab-dca01c2ff88c",
+  "start_at_iso": "2026-09-12T18:21:41Z",
+  "season": "2026-2027",
+  "name": "MOTM: Tottenham Hotspur vs Everton 2026-09-12 17:30:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Everton",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Andrew Robertson",
+      "votes": 280,
+      "percentage": 9
+    },
+    {
+      "name": "Antonín Kinský",
+      "votes": 552,
+      "percentage": 17
+    },
+    {
+      "name": "Jan Paul van Hecke",
+      "votes": 370,
+      "percentage": 11
+    },
+    {
+      "name": "Micky van de Ven",
+      "votes": 155,
+      "percentage": 5
+    },
+    {
+      "name": "Sávio Moreira de Oliveira",
+      "votes": 132,
+      "percentage": 4
+    },
+    {
+      "name": "Vitalii Mykolenko",
+      "votes": 359,
+      "percentage": 11
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 732,
+      "percentage": 23
+    },
+    {
+      "name": "Jarrad Branthwaite",
+      "votes": 138,
+      "percentage": 4
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 405,
+      "percentage": 13
+    },
+    {
+      "name": "James Garner",
+      "votes": 89,
+      "percentage": 3
+    }
+  ]
+}

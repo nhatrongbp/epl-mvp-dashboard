@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645264",
+  "config_id": "1e3e5bf2-358f-46bd-b505-9601571555df",
+  "start_at_iso": "2026-10-19T20:58:01Z",
+  "season": "2026-2027",
+  "name": "MOTM: Tottenham Hotspur vs Coventry City 2026-10-19 20:00:00",
+  "teamA": "Tottenham Hotspur",
+  "teamB": "Coventry City",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Omar Marmoush",
+      "votes": 551,
+      "percentage": 31
+    },
+    {
+      "name": "James Maddison",
+      "votes": 833,
+      "percentage": 47
+    },
+    {
+      "name": "Mohammed Kudus",
+      "votes": 95,
+      "percentage": 6
+    },
+    {
+      "name": "Sandro Tonali",
+      "votes": 73,
+      "percentage": 4
+    },
+    {
+      "name": "Ben Davies",
+      "votes": 95,
+      "percentage": 5
+    },
+    {
+      "name": "Brandon Thomas-Asante",
+      "votes": 38,
+      "percentage": 2
+    },
+    {
+      "name": "Jack Rudoni",
+      "votes": 59,
+      "percentage": 3
+    },
+    {
+      "name": "Matt Grimes",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Milan van Ewijk",
+      "votes": 22,
+      "percentage": 1
+    },
+    {
+      "name": "Frank Onyeka",
+      "votes": 7,
+      "percentage": 1
+    }
+  ]
+}

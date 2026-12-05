@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645203",
+  "config_id": "46781bd6-585c-4fcb-a085-e72a271747b1",
+  "start_at_iso": "2026-08-23T17:28:11Z",
+  "season": "2026-2027",
+  "name": "MOTM: Newcastle United vs Liverpool 2026-08-23 16:30:00",
+  "teamA": "Newcastle United",
+  "teamB": "Liverpool",
+  "mvp_index": 8,
+  "players": [
+    {
+      "name": "Anthony Elanga",
+      "votes": 1315,
+      "percentage": 13
+    },
+    {
+      "name": "Joe Willock",
+      "votes": 148,
+      "percentage": 1
+    },
+    {
+      "name": "William Osula",
+      "votes": 118,
+      "percentage": 1
+    },
+    {
+      "name": "Lukás Hornícek",
+      "votes": 155,
+      "percentage": 2
+    },
+    {
+      "name": "Lewis Miley",
+      "votes": 79,
+      "percentage": 1
+    },
+    {
+      "name": "Cody Gakpo",
+      "votes": 1301,
+      "percentage": 13
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "votes": 156,
+      "percentage": 2
+    },
+    {
+      "name": "Florian Wirtz",
+      "votes": 226,
+      "percentage": 2
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 6418,
+      "percentage": 64
+    },
+    {
+      "name": "Jeremy Jacquet",
+      "votes": 120,
+      "percentage": 1
+    }
+  ]
+}

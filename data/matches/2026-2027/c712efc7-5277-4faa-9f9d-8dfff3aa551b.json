@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645279",
+  "config_id": "c712efc7-5277-4faa-9f9d-8dfff3aa551b",
+  "start_at_iso": "2026-10-31T16:57:12Z",
+  "season": "2026-2027",
+  "name": "MOTM: Coventry City vs Sunderland 2026-10-31 15:00:00",
+  "teamA": "Coventry City",
+  "teamB": "Sunderland",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Taiwo Awoniyi",
+      "votes": 124,
+      "percentage": 27
+    },
+    {
+      "name": "Jack Rudoni",
+      "votes": 147,
+      "percentage": 31
+    },
+    {
+      "name": "Tatsuhiro Sakamoto",
+      "votes": 74,
+      "percentage": 16
+    },
+    {
+      "name": "Victor Torp",
+      "votes": 15,
+      "percentage": 3
+    },
+    {
+      "name": "Yann Gboho",
+      "votes": 9,
+      "percentage": 2
+    },
+    {
+      "name": "Enzo Le Fée",
+      "votes": 52,
+      "percentage": 11
+    },
+    {
+      "name": "Granit Xhaka",
+      "votes": 25,
+      "percentage": 5
+    },
+    {
+      "name": "Luke O'Nien",
+      "votes": 14,
+      "percentage": 3
+    },
+    {
+      "name": "Chris Rigg",
+      "votes": 5,
+      "percentage": 1
+    },
+    {
+      "name": "Noah Sadiki",
+      "votes": 6,
+      "percentage": 1
+    }
+  ]
+}

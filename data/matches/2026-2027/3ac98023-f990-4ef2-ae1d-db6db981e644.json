@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645205",
+  "config_id": "3ac98023-f990-4ef2-ae1d-db6db981e644",
+  "start_at_iso": "2026-08-29T15:52:36Z",
+  "season": "2026-2027",
+  "name": "MOTM: Bournemouth vs Everton 2026-08-29 15:00:00",
+  "teamA": "Bournemouth",
+  "teamB": "Everton",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Alex Scott",
+      "votes": 488,
+      "percentage": 14
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 124,
+      "percentage": 4
+    },
+    {
+      "name": "Đorđe Petrović",
+      "votes": 157,
+      "percentage": 5
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 105,
+      "percentage": 3
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 68,
+      "percentage": 2
+    },
+    {
+      "name": "James Tarkowski",
+      "votes": 1263,
+      "percentage": 36
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "votes": 273,
+      "percentage": 8
+    },
+    {
+      "name": "Jordan Pickford",
+      "votes": 223,
+      "percentage": 6
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 740,
+      "percentage": 21
+    },
+    {
+      "name": "Harrison Armstrong",
+      "votes": 37,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645225",
+  "config_id": "733241f0-acdb-4a84-9f88-7f3df2b555bc",
+  "start_at_iso": "2026-09-12T15:58:46Z",
+  "season": "2026-2027",
+  "name": "MOTM: Bournemouth vs Brentford 2026-09-12 15:00:00",
+  "teamA": "Bournemouth",
+  "teamB": "Brentford",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Marcus Tavernier",
+      "votes": 395,
+      "percentage": 18
+    },
+    {
+      "name": "Justin Kluivert",
+      "votes": 82,
+      "percentage": 4
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 70,
+      "percentage": 3
+    },
+    {
+      "name": "Adrien Truffert",
+      "votes": 38,
+      "percentage": 2
+    },
+    {
+      "name": "Alex Scott",
+      "votes": 225,
+      "percentage": 10
+    },
+    {
+      "name": "Kevin Schade",
+      "votes": 854,
+      "percentage": 40
+    },
+    {
+      "name": "Vitaly Janelt",
+      "votes": 88,
+      "percentage": 4
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "votes": 125,
+      "percentage": 6
+    },
+    {
+      "name": "Yehor Yarmoliuk",
+      "votes": 16,
+      "percentage": 1
+    },
+    {
+      "name": "Mamadou Sangaré",
+      "votes": 253,
+      "percentage": 12
+    }
+  ]
+}

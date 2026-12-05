@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645295",
+  "config_id": "5f646853-7b7a-4e62-9151-1551339e7605",
+  "start_at_iso": "2026-11-21T16:53:21Z",
+  "season": "2026-2027",
+  "name": "MOTM: Bournemouth vs Nottingham Forest 2026-11-21 15:00:00",
+  "teamA": "Bournemouth",
+  "teamB": "Nottingham Forest",
+  "mvp_index": 3,
+  "players": [
+    {
+      "name": "James Hill",
+      "votes": 174,
+      "percentage": 11
+    },
+    {
+      "name": "Marcus Tavernier",
+      "votes": 580,
+      "percentage": 37
+    },
+    {
+      "name": "Justin Kluivert",
+      "votes": 46,
+      "percentage": 3
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 691,
+      "percentage": 44
+    },
+    {
+      "name": "António Silva",
+      "votes": 61,
+      "percentage": 4
+    },
+    {
+      "name": "Matz Sels",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "James McAtee",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "votes": 10,
+      "percentage": 1
+    },
+    {
+      "name": "Jair Cunha",
+      "votes": 3,
+      "percentage": 0
+    },
+    {
+      "name": "Nikola Milenković",
+      "votes": 1,
+      "percentage": 0
+    }
+  ]
+}

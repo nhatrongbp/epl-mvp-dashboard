@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645289",
+  "config_id": "94468211-921b-4f6d-ac01-27558bb5c82f",
+  "start_at_iso": "2026-11-07T16:57:06Z",
+  "season": "2026-2027",
+  "name": "MOTM: Fulham vs Newcastle United 2026-11-07 15:00:00",
+  "teamA": "Fulham",
+  "teamB": "Newcastle United",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Rodrigo Muniz",
+      "votes": 257,
+      "percentage": 17
+    },
+    {
+      "name": "Timothy Castagne",
+      "votes": 33,
+      "percentage": 2
+    },
+    {
+      "name": "Alex Iwobi",
+      "votes": 82,
+      "percentage": 5
+    },
+    {
+      "name": "Sander Berge",
+      "votes": 24,
+      "percentage": 2
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 64,
+      "percentage": 4
+    },
+    {
+      "name": "Jacob Murphy",
+      "votes": 266,
+      "percentage": 17
+    },
+    {
+      "name": "Lewis Hall",
+      "votes": 606,
+      "percentage": 39
+    },
+    {
+      "name": "Lukás Hornícek",
+      "votes": 166,
+      "percentage": 11
+    },
+    {
+      "name": "Malick Thiaw",
+      "votes": 18,
+      "percentage": 1
+    },
+    {
+      "name": "William Osula",
+      "votes": 22,
+      "percentage": 2
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645222",
+  "config_id": "8260e831-0ee7-415e-8890-c1bd9c59a0de",
+  "start_at_iso": "2026-09-05T15:53:46Z",
+  "season": "2026-2027",
+  "name": "MOTM: Manchester City vs Coventry City 2026-09-05 15:00:00",
+  "teamA": "Manchester City",
+  "teamB": "Coventry City",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Erling Haaland",
+      "votes": 6281,
+      "percentage": 76
+    },
+    {
+      "name": "Marc Guéhi",
+      "votes": 442,
+      "percentage": 5
+    },
+    {
+      "name": "Joško Gvardiol",
+      "votes": 499,
+      "percentage": 6
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "votes": 450,
+      "percentage": 6
+    },
+    {
+      "name": "Antoine Semenyo",
+      "votes": 429,
+      "percentage": 5
+    },
+    {
+      "name": "Bobby Thomas",
+      "votes": 103,
+      "percentage": 1
+    },
+    {
+      "name": "Carl Rushworth",
+      "votes": 65,
+      "percentage": 1
+    },
+    {
+      "name": "Jay Dasilva",
+      "votes": 5,
+      "percentage": 0
+    },
+    {
+      "name": "Jack Rudoni",
+      "votes": 14,
+      "percentage": 0
+    },
+    {
+      "name": "Loum Tchaouna",
+      "votes": 12,
+      "percentage": 0
+    }
+  ]
+}

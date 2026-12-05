@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645269",
+  "config_id": "18f5c5e4-637d-4c72-a659-5bee0095188f",
+  "start_at_iso": "2026-10-25T15:55:52Z",
+  "season": "2026-2027",
+  "name": "MOTM: Crystal Palace vs Newcastle United 2026-10-25 14:00:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Newcastle United",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Daichi Kamada",
+      "votes": 26,
+      "percentage": 3
+    },
+    {
+      "name": "Adam Wharton",
+      "votes": 25,
+      "percentage": 2
+    },
+    {
+      "name": "Yéremy Pino Santos",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Dwight McNeil",
+      "votes": 9,
+      "percentage": 1
+    },
+    {
+      "name": "Darío Osorio",
+      "votes": 17,
+      "percentage": 2
+    },
+    {
+      "name": "William Osula",
+      "votes": 448,
+      "percentage": 43
+    },
+    {
+      "name": "Lukás Hornícek",
+      "votes": 244,
+      "percentage": 23
+    },
+    {
+      "name": "Amar Dedic",
+      "votes": 79,
+      "percentage": 8
+    },
+    {
+      "name": "Jacob Murphy",
+      "votes": 65,
+      "percentage": 6
+    },
+    {
+      "name": "Dan Burn",
+      "votes": 117,
+      "percentage": 11
+    }
+  ]
+}

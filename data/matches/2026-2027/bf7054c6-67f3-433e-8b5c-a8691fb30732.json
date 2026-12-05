@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645292",
+  "config_id": "bf7054c6-67f3-433e-8b5c-a8691fb30732",
+  "start_at_iso": "2026-11-08T18:30:06Z",
+  "season": "2026-2027",
+  "name": "MOTM: Manchester United vs Aston Villa 2026-11-08 16:30:00",
+  "teamA": "Manchester United",
+  "teamB": "Aston Villa",
+  "mvp_index": 6,
+  "players": [
+    {
+      "name": "Patrick Dorgu",
+      "votes": 1627,
+      "percentage": 25
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 152,
+      "percentage": 2
+    },
+    {
+      "name": "Bruno Fernandes",
+      "votes": 1181,
+      "percentage": 18
+    },
+    {
+      "name": "Matheus Cunha",
+      "votes": 209,
+      "percentage": 3
+    },
+    {
+      "name": "Joshua Zirkzee",
+      "votes": 145,
+      "percentage": 2
+    },
+    {
+      "name": "Alysson Edward Franco da Rocha dos Santos",
+      "votes": 300,
+      "percentage": 5
+    },
+    {
+      "name": "Nicolas Jackson",
+      "votes": 2375,
+      "percentage": 37
+    },
+    {
+      "name": "John McGinn",
+      "votes": 295,
+      "percentage": 5
+    },
+    {
+      "name": "Leon Goretzka",
+      "votes": 42,
+      "percentage": 1
+    },
+    {
+      "name": "Johan Manzambi",
+      "votes": 134,
+      "percentage": 2
+    }
+  ]
+}

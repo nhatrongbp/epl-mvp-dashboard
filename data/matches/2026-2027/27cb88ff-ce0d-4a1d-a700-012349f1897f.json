@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645301",
+  "config_id": "27cb88ff-ce0d-4a1d-a700-012349f1897f",
+  "start_at_iso": "2026-11-22T18:22:51Z",
+  "season": "2026-2027",
+  "name": "MOTM: Liverpool vs Manchester United 2026-11-22 16:30:00",
+  "teamA": "Liverpool",
+  "teamB": "Manchester United",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Florian Wirtz",
+      "votes": 3930,
+      "percentage": 56
+    },
+    {
+      "name": "Rio Ngumoha",
+      "votes": 1988,
+      "percentage": 28
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "votes": 528,
+      "percentage": 8
+    },
+    {
+      "name": "Milos Kerkez",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Ronald Araujo",
+      "votes": 138,
+      "percentage": 2
+    },
+    {
+      "name": "Bruno Fernandes",
+      "votes": 135,
+      "percentage": 2
+    },
+    {
+      "name": "Youri Tielemans",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "votes": 62,
+      "percentage": 1
+    },
+    {
+      "name": "Senne Lammens",
+      "votes": 172,
+      "percentage": 2
+    },
+    {
+      "name": "Patrick Dorgu",
+      "votes": 36,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645241",
+  "config_id": "8493e3c5-26e7-496f-9253-7cb3a8f37990",
+  "start_at_iso": "2026-09-20T14:58:11Z",
+  "season": "2026-2027",
+  "name": "MOTM: Manchester City vs Sunderland 2026-09-20 14:00:00",
+  "teamA": "Manchester City",
+  "teamB": "Sunderland",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "Antoine Semenyo",
+      "votes": 2934,
+      "percentage": 33
+    },
+    {
+      "name": "Rayan Cherki",
+      "votes": 1065,
+      "percentage": 12
+    },
+    {
+      "name": "Enzo Fernández",
+      "votes": 223,
+      "percentage": 2
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "votes": 72,
+      "percentage": 1
+    },
+    {
+      "name": "Erling Haaland",
+      "votes": 2353,
+      "percentage": 26
+    },
+    {
+      "name": "Brian Brobbey",
+      "votes": 2302,
+      "percentage": 26
+    },
+    {
+      "name": "Enzo Le Fée",
+      "votes": 17,
+      "percentage": 0
+    },
+    {
+      "name": "Granit Xhaka",
+      "votes": 15,
+      "percentage": 0
+    },
+    {
+      "name": "Nilson Angulo",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Noah Sadiki",
+      "votes": 5,
+      "percentage": 0
+    }
+  ]
+}

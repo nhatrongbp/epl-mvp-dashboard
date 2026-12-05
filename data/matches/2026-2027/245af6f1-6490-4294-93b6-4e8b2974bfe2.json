@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645245",
+  "config_id": "245af6f1-6490-4294-93b6-4e8b2974bfe2",
+  "start_at_iso": "2026-10-10T13:24:56Z",
+  "season": "2026-2027",
+  "name": "MOTM: Arsenal vs Leeds United 2026-10-10 12:30:00",
+  "teamA": "Arsenal",
+  "teamB": "Leeds United",
+  "mvp_index": 2,
+  "players": [
+    {
+      "name": "Bruno Guimarães",
+      "votes": 1398,
+      "percentage": 21
+    },
+    {
+      "name": "Declan Rice",
+      "votes": 563,
+      "percentage": 9
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "votes": 4079,
+      "percentage": 62
+    },
+    {
+      "name": "Benjamin White",
+      "votes": 58,
+      "percentage": 1
+    },
+    {
+      "name": "Noni Madueke",
+      "votes": 117,
+      "percentage": 2
+    },
+    {
+      "name": "Gabriel Gudmundsson",
+      "votes": 69,
+      "percentage": 1
+    },
+    {
+      "name": "Anton Stach",
+      "votes": 59,
+      "percentage": 1
+    },
+    {
+      "name": "James Justin",
+      "votes": 106,
+      "percentage": 2
+    },
+    {
+      "name": "Ethan Ampadu",
+      "votes": 22,
+      "percentage": 0
+    },
+    {
+      "name": "James Trafford",
+      "votes": 51,
+      "percentage": 1
+    }
+  ]
+}

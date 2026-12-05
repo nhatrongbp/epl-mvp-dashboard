@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645247",
+  "config_id": "dba17839-eb73-499e-a4da-81eeda9eaa85",
+  "start_at_iso": "2026-10-10T15:54:31Z",
+  "season": "2026-2027",
+  "name": "MOTM: Chelsea vs Bournemouth 2026-10-10 15:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Bournemouth",
+  "mvp_index": 1,
+  "players": [
+    {
+      "name": "Jordan Henderson",
+      "votes": 2789,
+      "percentage": 41
+    },
+    {
+      "name": "João Pedro",
+      "votes": 2911,
+      "percentage": 43
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 714,
+      "percentage": 10
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 390,
+      "percentage": 6
+    },
+    {
+      "name": "Pep Chavarría",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "votes": 20,
+      "percentage": 0
+    },
+    {
+      "name": "Ryan Christie",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Ben Gannon-Doak",
+      "votes": 2,
+      "percentage": 0
+    },
+    {
+      "name": "Rayan Vitor Simplício Rocha",
+      "votes": 6,
+      "percentage": 0
+    },
+    {
+      "name": "Tyler Adams",
+      "votes": 3,
+      "percentage": 0
+    }
+  ]
+}

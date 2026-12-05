@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645307",
+  "config_id": "cf214664-005b-4afb-a855-ab17218503cd",
+  "start_at_iso": "2026-11-29T16:01:31Z",
+  "season": "2026-2027",
+  "name": "MOTM: Crystal Palace vs Hull City 2026-11-29 14:05:00",
+  "teamA": "Crystal Palace",
+  "teamB": "Hull City",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Adam Wharton",
+      "votes": 90,
+      "percentage": 9
+    },
+    {
+      "name": "Jørgen Strand Larsen",
+      "votes": 57,
+      "percentage": 6
+    },
+    {
+      "name": "Quinten Timber",
+      "votes": 8,
+      "percentage": 1
+    },
+    {
+      "name": "Evann Guessand",
+      "votes": 4,
+      "percentage": 0
+    },
+    {
+      "name": "Daichi Kamada",
+      "votes": 13,
+      "percentage": 1
+    },
+    {
+      "name": "Oli McBurnie",
+      "votes": 524,
+      "percentage": 53
+    },
+    {
+      "name": "Regan Slater",
+      "votes": 94,
+      "percentage": 9
+    },
+    {
+      "name": "Sorba Thomas",
+      "votes": 18,
+      "percentage": 2
+    },
+    {
+      "name": "Konstantinos Tzolakis",
+      "votes": 174,
+      "percentage": 18
+    },
+    {
+      "name": "Elliot Stroud",
+      "votes": 10,
+      "percentage": 1
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645207",
+  "config_id": "e71f680d-768f-4471-8428-6f34dda394aa",
+  "start_at_iso": "2026-08-30T14:56:31Z",
+  "season": "2026-2027",
+  "name": "MOTM: Chelsea vs Brighton and Hove Albion 2026-08-30 14:00:00",
+  "teamA": "Chelsea",
+  "teamB": "Brighton and Hove Albion",
+  "mvp_index": 0,
+  "players": [
+    {
+      "name": "João Pedro Junqueira de Jesus",
+      "votes": 8185,
+      "percentage": 65
+    },
+    {
+      "name": "Pedro Lomba Neto",
+      "votes": 440,
+      "percentage": 4
+    },
+    {
+      "name": "Roméo Lavia",
+      "votes": 114,
+      "percentage": 1
+    },
+    {
+      "name": "Morgan Rogers",
+      "votes": 818,
+      "percentage": 7
+    },
+    {
+      "name": "Cole Palmer",
+      "votes": 2053,
+      "percentage": 17
+    },
+    {
+      "name": "Malick Yalcouyé",
+      "votes": 167,
+      "percentage": 1
+    },
+    {
+      "name": "Pascal Groß",
+      "votes": 674,
+      "percentage": 5
+    },
+    {
+      "name": "Charalampos Kostoulas",
+      "votes": 19,
+      "percentage": 0
+    },
+    {
+      "name": "Mats Wieffer",
+      "votes": 13,
+      "percentage": 0
+    },
+    {
+      "name": "Diego Gómez Amarilla",
+      "votes": 35,
+      "percentage": 0
+    }
+  ]
+}

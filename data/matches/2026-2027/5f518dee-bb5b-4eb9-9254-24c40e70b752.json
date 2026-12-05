@@ -1,0 +1,62 @@
+{
+  "opta_id": "2645268",
+  "config_id": "5f518dee-bb5b-4eb9-9254-24c40e70b752",
+  "start_at_iso": "2026-10-24T15:54:11Z",
+  "season": "2026-2027",
+  "name": "MOTM: Coventry City vs Fulham 2026-10-24 15:00:00",
+  "teamA": "Coventry City",
+  "teamB": "Fulham",
+  "mvp_index": 5,
+  "players": [
+    {
+      "name": "Jack Rudoni",
+      "votes": 73,
+      "percentage": 6
+    },
+    {
+      "name": "Matt Grimes",
+      "votes": 19,
+      "percentage": 2
+    },
+    {
+      "name": "Tatsuhiro Sakamoto",
+      "votes": 25,
+      "percentage": 2
+    },
+    {
+      "name": "Jay Dasilva",
+      "votes": 32,
+      "percentage": 3
+    },
+    {
+      "name": "Brandon Thomas-Asante",
+      "votes": 27,
+      "percentage": 2
+    },
+    {
+      "name": "Oscar Bobb",
+      "votes": 599,
+      "percentage": 50
+    },
+    {
+      "name": "Bernd Leno",
+      "votes": 189,
+      "percentage": 16
+    },
+    {
+      "name": "Timothy Castagne",
+      "votes": 63,
+      "percentage": 5
+    },
+    {
+      "name": "Calvin Bassey",
+      "votes": 107,
+      "percentage": 9
+    },
+    {
+      "name": "David Affengruber",
+      "votes": 63,
+      "percentage": 5
+    }
+  ]
+}
