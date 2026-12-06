@@ -1,3 +1,7 @@
 streamlit>=1.50
 requests>=2.31
 websockets>=13
+curl_cffi>=0.14
+playwright>=1.50
+# websockets only supports socks5:// proxies when this is installed.
+python-socks[asyncio]>=2.5

@@ -7,9 +7,12 @@ Run with:
 from __future__ import annotations
 
 import copy
+import csv
+import io
 import json
 import sys
 import time
+from dataclasses import replace
 from pathlib import Path
 
 # Make imports work whether Streamlit is started from the repo root or from
@@ -22,6 +25,8 @@ import config  # noqa: E402
 import discovery  # noqa: E402
 import edge  # noqa: E402
 import monterosa  # noqa: E402
+import profiles  # noqa: E402
+import transport  # noqa: E402
 from attack import VoteJob  # noqa: E402
 from state import ToolState  # noqa: E402
 from utils import (  # noqa: E402
@@ -33,7 +38,7 @@ from utils import (  # noqa: E402
     safe_json,
 )
 
-TOOL_VERSION = "0.3.0"
+TOOL_VERSION = "0.6.0"
 
 STATUS_LABELS = {
     "open": "🟢 ĐANG MỞ",
@@ -734,8 +739,237 @@ def render_preflight_result() -> None:
         )
 
 
+def _compare_csv_bytes(snapshot: dict) -> bytes:
+    fields = [
+        "cell_index",
+        "cell_key",
+        "profile_id",
+        "tier",
+        "is_control",
+        "control_phase",
+        "requested",
+        "sent",
+        "auth_ok",
+        "session_ids",
+        "errors",
+        "closed",
+        "delta_target",
+        "delta_total",
+        "delta_other",
+        "close_codes",
+        "fresh_ok",
+        "verdict",
+        "verdict_detail",
+    ]
+    rows = []
+    for cell in snapshot.get("cells") or []:
+        delta = cell.get("delta") or {}
+        rows.append(
+            {
+                "cell_index": cell.get("cell_index"),
+                "cell_key": cell.get("cell_key"),
+                "profile_id": cell.get("profile_id"),
+                "tier": cell.get("tier"),
+                "is_control": bool(cell.get("is_control")),
+                "control_phase": cell.get("control_phase") or "",
+                "requested": cell.get("requested"),
+                "sent": cell.get("sent"),
+                "auth_ok": cell.get("auth_ok"),
+                "session_ids": json.dumps(
+                    cell.get("session_ids") or [], ensure_ascii=False
+                ),
+                "errors": cell.get("errors"),
+                "closed": cell.get("closed"),
+                "delta_target": delta.get("target"),
+                "delta_total": delta.get("total"),
+                "delta_other": delta.get("other"),
+                "close_codes": json.dumps(
+                    cell.get("close_codes") or {}, ensure_ascii=False
+                ),
+                "fresh_ok": bool(cell.get("fresh_ok")),
+                "verdict": cell.get("verdict"),
+                "verdict_detail": cell.get("verdict_detail") or "",
+            }
+        )
+    stream = io.StringIO()
+    writer = csv.DictWriter(stream, fieldnames=fields)
+    writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue().encode("utf-8-sig")
+
+
+def _render_attempt_table(snapshot: dict) -> None:
+    attempts = snapshot.get("attempts") or []
+    if not attempts:
+        return
+    with st.expander(
+        f"Nhật ký attempt (hiện {len(attempts)} gần nhất)", expanded=False
+    ):
+        rows = []
+        for item in attempts:
+            rows.append(
+                {
+                    "attempt": item.get("attempt"),
+                    "profile": item.get("profile_id"),
+                    "tier": item.get("tier"),
+                    "proxy": item.get("proxy_label") or "direct",
+                    "proxy_fallback": bool(item.get("proxy_fallback")),
+                    "status": item.get("status"),
+                    "auth": item.get("auth_ok"),
+                    "fb_before": bool(item.get("feedback_before")),
+                    "fb_after": bool(item.get("feedback_after")),
+                    "sent": bool(item.get("vote_frame_sent")),
+                    "close_code": item.get("close_code"),
+                    "elapsed": item.get("elapsed"),
+                    "error": item.get("error"),
+                    "post_send_error": item.get("post_send_error"),
+                }
+            )
+        st.dataframe(rows, hide_index=True, width="stretch")
+
+
+def _render_job_downloads(snapshot: dict, job: VoteJob) -> None:
+    log_path = snapshot.get("log_path")
+    if log_path and Path(log_path).exists():
+        st.download_button(
+            "⬇️ Tải audit log JSONL",
+            data=Path(log_path).read_bytes(),
+            file_name=Path(log_path).name,
+            mime="application/x-ndjson",
+            key=f"download_job_{id(job)}",
+        )
+    if snapshot.get("client_mode") == "compare" and snapshot.get("cells"):
+        st.download_button(
+            "⬇️ Tải bảng compare CSV",
+            data=_compare_csv_bytes(snapshot),
+            file_name=(
+                f"compare-{snapshot.get('run_id', 'run')[:8]}-"
+                f"{snapshot.get('poll', {}).get('poll_id', 'poll')}.csv"
+            ),
+            mime="text/csv",
+            key=f"download_compare_{id(job)}",
+        )
+
+
+def _render_compare_campaign(snapshot: dict) -> None:
+    verdict = snapshot.get("verdict")
+    detail = snapshot.get("verdict_detail") or ""
+    cells = snapshot.get("cells") or []
+    summary = snapshot.get("compare_summary") or {}
+
+    if verdict == "DETECTED":
+        st.error(f"🚨 DETECTED — {detail}")
+    elif verdict == "PARTIAL":
+        st.warning(f"🟠 PARTIAL — {detail}")
+    elif verdict == "NOT_DETECTED":
+        st.success(f"✅ NOT_DETECTED — {detail}")
+    elif verdict:
+        st.warning(f"⚪ {verdict} — {detail}")
+    else:
+        st.info(detail or "Chưa có kết luận.")
+
+    control = summary.get("control_start") or {}
+    control_end = summary.get("control_end") or {}
+    st.caption(
+        f"Compare **{snapshot.get('compare_votes')} vote/profile** · "
+        f"control `{summary.get('control_profile') or '—'}` · "
+        f"Δ đầu **{control.get('delta')}** / cuối "
+        f"**{control_end.get('delta')}** · "
+        f"cap {config.MAX_VOTES_PER_JOB} vote/job"
+    )
+    poll_meta = snapshot.get("poll") or {}
+    st.caption(
+        f"Event `{poll_meta.get('event_id')}` · poll "
+        f"`{poll_meta.get('poll_id')}` · option "
+        f"{snapshot.get('option_index')} · run "
+        f"`{str(snapshot.get('run_id') or '')[:8]}`"
+    )
+
+    if not cells:
+        st.info("Chưa có cell compare nào hoàn tất.")
+        return
+
+    rows = []
+    for cell in cells:
+        delta = cell.get("delta") or {}
+        close_codes = cell.get("close_codes") or {}
+        close_text = ", ".join(
+            f"{code}×{count}"
+            for code, count in sorted(close_codes.items())
+        )
+        rows.append(
+            {
+                "Profile": cell.get("profile_id"),
+                "Tier": cell.get("tier"),
+                "Cell": (
+                    f"control {cell.get('control_phase')}"
+                    if cell.get("is_control")
+                    else "profile"
+                ),
+                "Sent": f"{cell.get('sent')}/{cell.get('requested')}",
+                "Auth OK": cell.get("auth_ok"),
+                "Delta": delta.get("target"),
+                "Δ total": delta.get("total"),
+                "Δ other": delta.get("other"),
+                "Close codes": close_text or "—",
+                "Fresh": bool(cell.get("fresh_ok")),
+                "Verdict": cell.get("verdict"),
+            }
+        )
+    st.dataframe(rows, hide_index=True, width="stretch")
+
+    with st.expander("Chi tiết từng cell", expanded=False):
+        for cell in cells:
+            st.markdown(
+                f"**{cell.get('profile_id')}** · "
+                f"`{cell.get('cell_key')}` · "
+                f"**{cell.get('verdict')}**"
+            )
+            st.caption(cell.get("verdict_detail") or "")
+            before = cell.get("baseline") or {}
+            after = cell.get("final") or {}
+            st.write(
+                {
+                    "baseline_total": before.get("total"),
+                    "final_total": after.get("total"),
+                    "baseline_votes": before.get("votes"),
+                    "final_votes": after.get("votes"),
+                    "close_codes": cell.get("close_codes"),
+                    "final_source": cell.get("final_source"),
+                    "elapsed": cell.get("elapsed"),
+                }
+            )
+
+    detected = summary.get("detected") or []
+    partial = summary.get("partial") or []
+    inconclusive = summary.get("inconclusive") or []
+    if detected:
+        st.warning(
+            "Profile bị giảm delta so với control: **"
+            + ", ".join(detected)
+            + "**."
+        )
+    if partial:
+        st.warning(
+            "Profile chỉ được cộng một phần: **"
+            + ", ".join(partial)
+            + "**."
+        )
+    if inconclusive:
+        st.info(
+            "Cell chưa kết luận được: **"
+            + ", ".join(inconclusive)
+            + "**. Xem chi tiết từng cell và log JSONL."
+        )
+
+
 def render_job_result(job: VoteJob) -> None:
     snapshot = job.snapshot()
+    if snapshot.get("client_mode") == "compare":
+        _render_compare_campaign(snapshot)
+        _render_attempt_table(snapshot)
+        _render_job_downloads(snapshot, job)
+        return
     verdict = snapshot.get("verdict")
     detail = snapshot.get("verdict_detail") or ""
     baseline = snapshot.get("vulnerable_baseline")
@@ -773,6 +1007,30 @@ def render_job_result(job: VoteJob) -> None:
         f"`{poll_meta.get('poll_id')}` · option {snapshot.get('option_index')} "
         f"· element UUID `{poll_meta.get('element_uuid') or '—'}` "
         f"· frame `{snapshot.get('frame_format')}`"
+    )
+    client_ids = [
+        item.get("id")
+        for item in snapshot.get("client_profiles") or []
+        if item.get("id")
+    ]
+    verify_profile = (snapshot.get("verify_profile") or {}).get("id")
+    st.caption(
+        f"Client mode: `{snapshot.get('client_mode') or 'single'}` · "
+        f"profiles: {', '.join(client_ids) or '—'}"
+        + (
+            f" · A–B control: `{verify_profile}`"
+            if snapshot.get("mode") == "verify" and verify_profile
+            else ""
+        )
+        + (
+            " · realistic timing"
+            if snapshot.get("realistic_timing")
+            else ""
+        )
+        + (
+            f" · proxy: `{snapshot.get('proxy_mode') or 'direct'}` "
+            f"({snapshot.get('proxy_count') or 0})"
+        )
     )
     if baseline:
         st.caption(
@@ -823,37 +1081,8 @@ def render_job_result(job: VoteJob) -> None:
                     }
                 )
 
-    attempts = snapshot.get("attempts") or []
-    if attempts:
-        with st.expander(
-            f"Nhật ký attempt (hiện {len(attempts)} gần nhất)", expanded=False
-        ):
-            rows = []
-            for item in attempts:
-                rows.append(
-                    {
-                        "attempt": item.get("attempt"),
-                        "status": item.get("status"),
-                        "auth": item.get("auth_ok"),
-                        "fb_before": bool(item.get("feedback_before")),
-                        "fb_after": bool(item.get("feedback_after")),
-                        "sent": bool(item.get("vote_frame_sent")),
-                        "close_code": item.get("close_code"),
-                        "elapsed": item.get("elapsed"),
-                        "error": item.get("error"),
-                        "post_send_error": item.get("post_send_error"),
-                    }
-                )
-            st.dataframe(rows, hide_index=True, width="stretch")
-
-    if snapshot.get("log_path") and Path(snapshot["log_path"]).exists():
-        st.download_button(
-            "⬇️ Tải audit log JSONL",
-            data=Path(snapshot["log_path"]).read_bytes(),
-            file_name=Path(snapshot["log_path"]).name,
-            mime="application/x-ndjson",
-            key=f"download_job_{id(job)}",
-        )
+    _render_attempt_table(snapshot)
+    _render_job_downloads(snapshot, job)
 
 
 job_run_every = (
@@ -1032,19 +1261,317 @@ with tab_test:
                 and baseline.get("frame_format") == config.VOTE_FRAME_FORMAT
                 and int(baseline.get("option_index") or 0) == int(option_index)
             )
+            compare_selected = str(
+                st.session_state.get("client_mode_label") or ""
+            ).startswith("So sánh")
             if baseline_ok:
                 st.caption(
                     f"Baseline vulnerable: {fmt_local(baseline.get('at'))} "
                     f"· option {baseline.get('option_index')} · "
                     f"frame `{baseline.get('frame_format')}`"
                 )
-            else:
+            elif not compare_selected:
                 st.warning(
                     "Chưa có baseline vulnerable cùng poll/option/frame "
                     "format. Chạy **Tái hiện** thành công trước khi dùng A–B; "
                     "nếu không, kết quả 0 delta sẽ là INCONCLUSIVE, không "
                     "phải FIXED."
                 )
+
+            st.markdown("##### Client & network")
+            try:
+                all_profiles = profiles.load_profiles()
+            except ValueError as exc:
+                st.error(
+                    "Không đọc được profiles.local.json; dùng profile mặc "
+                    f"định. {exc}"
+                )
+                all_profiles = profiles.default_profiles()
+            profile_by_id = {profile.id: profile for profile in all_profiles}
+            availability = {
+                profile.id: profiles.profile_availability(profile)
+                for profile in all_profiles
+            }
+            selectable_ids = [
+                profile.id
+                for profile in all_profiles
+                if profile.enabled
+                and profile.tier in ("raw", "curl")
+                and availability[profile.id][0]
+            ]
+            if not selectable_ids:
+                fallback = profiles.baseline_profile()
+                profile_by_id[fallback.id] = fallback
+                availability[fallback.id] = profiles.profile_availability(
+                    fallback
+                )
+                selectable_ids = [fallback.id]
+
+            def client_profile_label(profile_id: str) -> str:
+                profile = profile_by_id.get(profile_id)
+                if profile is None:
+                    return profile_id
+                return f"{profile.label} · {profile.tier}"
+
+            client_mode_label = st.radio(
+                "Client mode",
+                [
+                    "Một profile",
+                    "Trộn profile",
+                    "So sánh từng profile",
+                ],
+                horizontal=True,
+                key="client_mode_label",
+            )
+            compare_mode = client_mode_label.startswith("So sánh")
+            default_single_id = (
+                profiles.BASELINE_PROFILE_ID
+                if profiles.BASELINE_PROFILE_ID in selectable_ids
+                else selectable_ids[0]
+            )
+            if compare_mode:
+                compare_default = [
+                    profile_id
+                    for profile_id in (
+                        profiles.BASELINE_PROFILE_ID,
+                        "t0-chrome-win",
+                        "t1-chrome-win",
+                    )
+                    if profile_id in selectable_ids
+                ]
+                selected_profile_ids = st.multiselect(
+                    "Profile cho compare",
+                    options=selectable_ids,
+                    default=compare_default
+                    or selectable_ids[: min(3, len(selectable_ids))],
+                    format_func=client_profile_label,
+                    key="compare_profiles",
+                    help=(
+                        "Baseline control chạy đầu và cuối campaign. "
+                        "Mỗi profile còn lại là một cell được đo delta riêng."
+                    ),
+                )
+            elif client_mode_label == "Trộn profile":
+                mix_default = [
+                    profile_id
+                    for profile_id in (
+                        profiles.BASELINE_PROFILE_ID,
+                        "t0-chrome-win",
+                    )
+                    if profile_id in selectable_ids
+                ]
+                selected_profile_ids = st.multiselect(
+                    "Profiles (round-robin theo attempt)",
+                    options=selectable_ids,
+                    default=mix_default or selectable_ids[:1],
+                    format_func=client_profile_label,
+                    key="mix_profiles",
+                    help=(
+                        "Mỗi attempt dùng profile kế tiếp trong danh sách. "
+                        "A–B luôn dùng baseline control."
+                    ),
+                )
+            else:
+                if st.session_state.get("single_profile") not in selectable_ids:
+                    st.session_state["single_profile"] = default_single_id
+                selected_profile_ids = [
+                    st.selectbox(
+                        "Profile",
+                        options=selectable_ids,
+                        format_func=client_profile_label,
+                        key="single_profile",
+                    )
+                ]
+
+            selected_profiles = [
+                profile_by_id[profile_id]
+                for profile_id in selected_profile_ids
+                if profile_id in profile_by_id
+            ]
+            if not selected_profiles:
+                selected_profiles = [profiles.baseline_profile()]
+
+            custom_ua_enabled = False
+            custom_ua = ""
+            if any(
+                profile.id == profiles.BASELINE_PROFILE_ID
+                for profile in selected_profiles
+            ):
+                custom_ua_enabled = st.checkbox(
+                    "Dùng UA tùy chỉnh cho t0-baseline",
+                    value=False,
+                    key="custom_baseline_ua",
+                    help=(
+                        "Chỉ đổi UA profile; handshake vẫn giữ mismatch cố ý "
+                        "để làm control."
+                    ),
+                )
+                if custom_ua_enabled:
+                    custom_ua = st.text_input(
+                        "User-Agent baseline",
+                        value=config.DEFAULT_UA,
+                        key="baseline_user_agent",
+                    ).strip()
+            if custom_ua_enabled:
+                selected_profiles = [
+                    replace(
+                        profile,
+                        ua=custom_ua or config.DEFAULT_UA,
+                        label=f"{profile.label} · custom UA",
+                    )
+                    if profile.id == profiles.BASELINE_PROFILE_ID
+                    else profile
+                    for profile in selected_profiles
+                ]
+
+            user_agent = next(
+                (
+                    profile.ua
+                    for profile in selected_profiles
+                    if profile.ua
+                ),
+                config.DEFAULT_UA,
+            )
+            if compare_mode:
+                client_mode = "compare"
+            elif client_mode_label == "Trộn profile":
+                client_mode = "mix"
+            else:
+                client_mode = "single"
+            compare_targets = [
+                profile
+                for profile in selected_profiles
+                if profile.id != profiles.BASELINE_PROFILE_ID
+            ]
+            compare_cell_count = (
+                len(compare_targets) + 2 if compare_mode else 0
+            )
+            blocked_profiles = [
+                f"{profile.id} ({availability[profile.id][1]})"
+                for profile in all_profiles
+                if profile.enabled
+                and profile.tier in ("raw", "curl")
+                and profile.id not in selectable_ids
+            ]
+            if blocked_profiles:
+                st.caption(
+                    "Không chọn được: " + "; ".join(blocked_profiles)
+                )
+            pending_t2 = [
+                profile.id
+                for profile in all_profiles
+                if profile.enabled and profile.tier == "browser"
+            ]
+            if pending_t2:
+                st.caption(
+                    "T2 (Playwright) sẽ bật ở Phase 7: "
+                    + ", ".join(pending_t2)
+                )
+            if client_mode == "mix" and len(selected_profiles) < 2:
+                st.warning(
+                    "Trộn profile cần ít nhất 2 profile; hiện chỉ có 1 nên "
+                    "job sẽ chạy như single profile."
+                )
+            if compare_mode and not compare_targets:
+                st.warning(
+                    "Compare cần ít nhất một profile ngoài `t0-baseline` để "
+                    "so sánh với control."
+                )
+            if compare_mode and compare_targets:
+                st.info(
+                    f"Compare: **{compare_cell_count} cell** "
+                    f"({len(compare_targets)} profile + control đầu/cuối). "
+                    "Mỗi cell đo delta riêng; control `t0-baseline` chạy "
+                    "đầu và cuối campaign."
+                )
+            st.caption(
+                f"Đã chọn **{len(selected_profiles)}** profile · mode "
+                f"`{client_mode}` · cap **{config.MAX_VOTES_PER_JOB}** "
+                "vote/job"
+            )
+
+            use_proxy = False
+            proxy_pool = None
+            proxy_file_ok = True
+            with st.expander("Proxy & timing", expanded=False):
+                use_proxy = st.checkbox(
+                    "Dùng proxy pool",
+                    value=False,
+                    key="proxy_pool_enabled",
+                    help=(
+                        "Đa dạng IP theo profile/attempt. Mỗi proxy lỗi sẽ "
+                        "làm attempt đó fail rõ ràng; không tự fallback "
+                        "direct trừ khi bật MOTM_ALLOW_DIRECT_FALLBACK."
+                    ),
+                )
+                proxy_path = st.text_input(
+                    "File proxy",
+                    value=str(config.PROXIES_FILE),
+                    disabled=not use_proxy,
+                    key="proxy_pool_path",
+                    help=(
+                        "Mỗi dòng một proxy: http(s)://, socks5://, "
+                        "host:port hoặc user:pass@host:port. Dòng bắt đầu "
+                        "bằng # hoặc ; là comment."
+                    ),
+                )
+                proxy_mode = st.selectbox(
+                    "Chế độ gán proxy",
+                    list(transport.PROXY_MODES),
+                    index=list(transport.PROXY_MODES).index("per_attempt"),
+                    disabled=not use_proxy,
+                    key="proxy_pool_mode",
+                )
+                if use_proxy:
+                    try:
+                        proxy_pool = transport.ProxyPool.from_file(
+                            proxy_path,
+                            mode=proxy_mode,
+                            allow_direct_fallback=(
+                                config.ALLOW_DIRECT_FALLBACK
+                            ),
+                        )
+                    except (OSError, ValueError) as exc:
+                        proxy_file_ok = False
+                        st.error(f"Proxy pool: {exc}")
+                    else:
+                        if proxy_mode == "direct":
+                            st.info(
+                                "Chế độ `direct`: không dùng proxy; file "
+                                "proxy bị bỏ qua (dùng làm control)."
+                            )
+                        elif not proxy_pool.entries:
+                            proxy_file_ok = False
+                            st.warning("File proxy không có proxy hợp lệ.")
+                        else:
+                            labels = proxy_pool.labels()
+                            shown = ", ".join(labels[:10])
+                            if len(labels) > 10:
+                                shown += f" … (+{len(labels) - 10})"
+                            st.success(
+                                f"Đã nạp **{len(labels)}** proxy · mode "
+                                f"`{proxy_mode}`"
+                            )
+                            st.caption(f"Proxy labels: {shown}")
+                            st.caption(
+                                "Health check TCP tự chạy khi job bắt đầu "
+                                "nếu đặt `MOTM_PROXY_CHECK=1` (timeout "
+                                f"{config.PROXY_CHECK_TIMEOUT:g}s). Chỉ kiểm "
+                                "tra reachability, không log credential."
+                            )
+                            if proxy_pool.allow_direct_fallback:
+                                st.warning(
+                                    "MOTM_ALLOW_DIRECT_FALLBACK đang bật: "
+                                    "proxy lỗi sẽ fallback direct và được "
+                                    "ghi rõ trong log (`proxy_fallback`)."
+                                )
+                realistic_timing = st.checkbox(
+                    "Timing thực tế (jitter + delay + giữ socket)",
+                    value=False,
+                    disabled=True,
+                    key="realistic_timing",
+                )
+                st.caption("Timing thực tế sẽ bật ở Phase 6/8.")
 
             form_cols = st.columns(3)
             with form_cols[0]:
@@ -1057,7 +1584,31 @@ with tab_test:
                     key="concurrency",
                 )
             with form_cols[1]:
-                if mode == "Tái hiện (bơm N vote)":
+                compare_votes = config.DEFAULT_COMPARE_VOTES
+                if compare_mode:
+                    votes = 1
+                    verify_batch = 0
+                    max_compare_votes = max(
+                        1,
+                        config.MAX_VOTES_PER_JOB
+                        // max(1, compare_cell_count),
+                    )
+                    compare_votes = st.number_input(
+                        "Số vote mỗi profile",
+                        min_value=1,
+                        max_value=max_compare_votes,
+                        value=min(
+                            config.DEFAULT_COMPARE_VOTES,
+                            max_compare_votes,
+                        ),
+                        step=1,
+                        key="compare_votes",
+                        help=(
+                            "Mỗi cell gửi đúng số vote này. Control chạy "
+                            "đầu và cuối; tổng = số vote × số cell."
+                        ),
+                    )
+                elif mode == "Tái hiện (bơm N vote)":
                     votes = st.number_input(
                         "Số vote cần thêm",
                         min_value=1,
@@ -1074,10 +1625,12 @@ with tab_test:
                     verify_batch = st.number_input(
                         "Batch B (số vote mới)",
                         min_value=1,
-                        max_value=config.MAX_VOTES_PER_JOB,
+                        max_value=max(
+                            1, config.MAX_VOTES_PER_JOB - 1
+                        ),
                         value=min(
                             config.DEFAULT_VERIFY_BATCH,
-                            config.MAX_VOTES_PER_JOB,
+                            max(1, config.MAX_VOTES_PER_JOB - 1),
                         ),
                         step=1,
                         key="verify_batch",
@@ -1111,12 +1664,18 @@ with tab_test:
                 f"**{int(config.VOTE_FEEDBACK_TIMEOUT)}s** cho /fb/ tổng hợp "
                 "và lấy fresh snapshot trước khi kết luận."
             )
-            if mode == "Kiểm chứng nhanh A–B":
+            if mode == "Kiểm chứng nhanh A–B" and not compare_mode:
                 st.caption(
                     "A = 1 vote mới, B = batch ở trên. Trước fix kỳ vọng "
                     "A +1, B +N. Sau fix kỳ vọng cả hai đều 0. FIXED chỉ "
                     "được trả khi có baseline vulnerable cùng poll/option/"
                     "frame format."
+                )
+            if compare_mode:
+                st.caption(
+                    "Compare chạy campaign riêng: mỗi profile một cell, "
+                    "control `t0-baseline` chạy đầu và cuối. Lựa chọn "
+                    "Tái hiện/A–B không áp dụng."
                 )
 
             with st.expander("Tùy chọn nâng cao", expanded=False):
@@ -1132,18 +1691,41 @@ with tab_test:
                     ),
                     key="count_per_frame",
                 )
-                user_agent = st.text_input(
-                    "User-Agent",
-                    value=config.DEFAULT_UA,
-                    key="user_agent",
+                st.caption(
+                    "Profile/UA được chọn ở khối **Client & network** phía "
+                    "trên; T1 tự lấy UA thật từ preset curl_cffi."
                 )
                 operator_note = st.text_input(
                     "Ghi chú cho audit log",
                     key="operator_note",
                     placeholder="vd: verify sau deploy 2026-12-05",
                 )
-            if mode != "Tái hiện (bơm N vote)":
+            if mode != "Tái hiện (bơm N vote)" or compare_mode:
                 count_per_frame = 1
+
+            if compare_mode:
+                requested_total = int(compare_votes) * max(
+                    1, compare_cell_count
+                )
+            elif mode == "Tái hiện (bơm N vote)":
+                requested_total = int(votes)
+            else:
+                requested_total = 1 + int(verify_batch or 0)
+            over_cap = requested_total > config.MAX_VOTES_PER_JOB
+            if over_cap:
+                st.error(
+                    f"Job yêu cầu {requested_total} attempt, vượt cap "
+                    f"{config.MAX_VOTES_PER_JOB}/job."
+                )
+            if client_mode == "mix" and mode == "Kiểm chứng nhanh A–B":
+                st.caption(
+                    "A–B luôn dùng baseline control; **mix chỉ áp dụng cho "
+                    "Tái hiện**."
+                )
+            if custom_ua_enabled and not custom_ua:
+                st.warning(
+                    "UA tùy chỉnh đang để trống; job sẽ dùng UA mặc định."
+                )
 
             confirm = st.checkbox(
                 "Tôi xác nhận đây là kiểm thử được phép và hiểu tool sẽ gửi "
@@ -1158,10 +1740,15 @@ with tab_test:
                 )
             real_ok = is_test or typed_poll.strip() == str(poll.get("poll_id"))
             can_run_status = status in ("open", "extra")
+            compare_ok = (not compare_mode) or bool(compare_targets)
             run_disabled = not (
                 confirm
                 and real_ok
                 and can_run_status
+                and compare_ok
+                and not over_cap
+                and bool(selected_profiles)
+                and proxy_file_ok
                 and not (store.job and store.job.is_running())
             )
             if not can_run_status:
@@ -1213,7 +1800,10 @@ with tab_test:
                             store=store,
                             poll=poll,
                             mode="verify"
-                            if mode == "Kiểm chứng nhanh A–B"
+                            if (
+                                mode == "Kiểm chứng nhanh A–B"
+                                and not compare_mode
+                            )
                             else "reproduce",
                             votes=int(votes),
                             verify_batch=int(verify_batch or 0),
@@ -1223,6 +1813,11 @@ with tab_test:
                             post_vote_wait_ms=int(post_wait),
                             count_per_frame=int(count_per_frame),
                             user_agent=user_agent,
+                            client_profiles=selected_profiles,
+                            client_mode=client_mode,
+                            compare_votes=int(compare_votes),
+                            realistic_timing=bool(realistic_timing),
+                            proxy_pool=proxy_pool if use_proxy else None,
                             operator_note=operator_note,
                         )
                         store.job = job
@@ -1231,9 +1826,21 @@ with tab_test:
                         st.rerun(scope="app")
             with action_cols[2]:
                 st.caption(
-                    f"Cap: {config.MAX_VOTES_PER_JOB} vote/job · "
+                    f"Yêu cầu: {requested_total} attempt · "
+                    f"cap {config.MAX_VOTES_PER_JOB} vote/job · "
                     f"{config.MAX_CONCURRENCY} workers"
                 )
+                if client_mode == "mix":
+                    st.caption(
+                        f"Mix: {len(selected_profiles)} profile "
+                        "round-robin"
+                    )
+                if client_mode == "compare":
+                    st.caption(
+                        f"Compare: {int(compare_votes)} vote × "
+                        f"{compare_cell_count} cell "
+                        "(control đầu + cuối)"
+                    )
 
             st.divider()
             st.subheader("Tiến trình & kết quả")

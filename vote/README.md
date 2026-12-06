@@ -117,6 +117,26 @@ WS /fb/       ──► số vote live từng option
 
 > `FIXED` chỉ được trả khi **cùng poll/option/frame format từng được xác nhận vulnerable trước fix**. Tool tự ghi baseline trong session hiện tại khi một lần `Tái hiện` trả `VULNERABLE`; nếu chưa có baseline, A–B 0 delta sẽ là `INCONCLUSIVE`. Nếu poll đã bị disable/stop từ trước, 0 delta chỉ chứng minh “hiện tại không bơm được”, không chứng minh bản fix hoạt động.
 
+**So sánh từng profile (compare campaign)**
+
+- Mỗi profile được đo trong một **cell** riêng; baseline `t0-baseline` chạy
+  control ở đầu và cuối campaign.
+- Mỗi cell: đọc baseline `/fb/` → gửi K vote bằng profile đó → chờ `/fb/`
+  tổng hợp + fresh snapshot → tính delta và verdict.
+- Bảng kết quả gồm: profile, tier, số vote gửi/auth OK, delta, close codes,
+  fresh `/fb/`, verdict.
+- Verdict:
+  - `DETECTED`: delta của profile thấp hơn control rõ rệt (ví dụ 0/K trong khi
+    control +K).
+  - `NOT_DETECTED`: delta xấp xỉ control / số vote gửi.
+  - `PARTIAL`: chỉ một phần vote được cộng.
+  - `INCONCLUSIVE`: control không tăng, thiếu fresh `/fb/`, có attempt lỗi,
+    hoặc option khác tăng bất thường.
+- Tổng vote = K × số cell (profile + control đầu/cuối), vẫn giới hạn
+  100 vote/job. Đặt K mặc định bằng `MOTM_COMPARE_VOTES` (mặc định 3).
+- Có nút tải **JSONL audit** và **CSV bảng compare** để gửi backend đối chiếu
+  theo `run_id` / `session_id`.
+
 **Lưu ý thứ tự option**
 
 - Tool hiển thị option theo thứ tự protocol trong `/create/` hoặc `history` (thường grouped theo đội).

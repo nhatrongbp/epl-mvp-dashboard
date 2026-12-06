@@ -358,11 +358,17 @@ Không có numeric element id trong body vote. Frame cũ có thêm `1:` (ví d�
 
 Poll test `share image test` đã bị thay đổi trong quá trình kiểm tra:
 
-- Option 1: 4 vote
+- Option 1: 10 vote
 - Option 2: 2 vote
 - Option 3: 24 vote (18 từ mass-vote gốc + các lần retest ngày 2026-12-06)
+- Option 4: 1 vote (VoteJob T0 Chrome, Phase 2)
+- Option 5: 1 vote (T0 Chrome, Phase 2)
 - Option 6: 1 vote
-- Tổng: 31 vote (tại thời điểm 2026-12-06)
+- Option 7: 1 vote (T0 baseline, Phase 2)
+- Option 8: 1 vote (spike T2 Firefox, Phase 0)
+- Option 9: 1 vote (spike T2 Edge, Phase 0)
+- Option 10: 1 vote (spike T1 `curl_cffi`, Phase 0)
+- Tổng: 43 vote (tại thời điểm 2026-12-06, sau Phase 2)
 
 Cần reset poll này nếu muốn dùng lại làm baseline.
 

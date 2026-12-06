@@ -10,9 +10,24 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+
+def _env_bool(name: str, default: bool) -> bool:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
 TOOL_DIR = Path(__file__).resolve().parent
 LOG_DIR = TOOL_DIR / "logs"
 EDGE_PROFILE_DIR = TOOL_DIR / ".edge-profile"
+# Optional local overrides; both are gitignored and may be absent.
+PROFILES_FILE = Path(
+    os.getenv("MOTM_PROFILES_FILE", str(TOOL_DIR / "profiles.local.json"))
+)
+PROXIES_FILE = Path(
+    os.getenv("MOTM_PROXIES_FILE", str(TOOL_DIR / "proxies.txt"))
+)
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------------------
@@ -119,6 +134,10 @@ MAX_VOTES_PER_JOB = min(
 )
 DEFAULT_REPRODUCE_VOTES = int(os.getenv("MOTM_DEFAULT_VOTES", "20"))
 DEFAULT_VERIFY_BATCH = int(os.getenv("MOTM_VERIFY_BATCH", "10"))
+# Compare campaign: votes sent per profile cell (control runs first and last).
+DEFAULT_COMPARE_VOTES = max(
+    1, min(int(os.getenv("MOTM_COMPARE_VOTES", "3")), MAX_VOTES_PER_JOB)
+)
 
 MAX_CONCURRENCY_HARD = int(os.getenv("MOTM_MAX_CONCURRENCY_HARD", "20"))
 MAX_CONCURRENCY = min(
@@ -138,6 +157,42 @@ VOTE_FEEDBACK_TIMEOUT = float(os.getenv("MOTM_VOTE_FEEDBACK_TIMEOUT", "25"))
 # There is no numeric element id in the vote body.  Bump this when the wire
 # format changes so A/B comparisons never reuse a baseline from another format.
 VOTE_FRAME_FORMAT = "poll-option-count-v2"
+
+# ---------------------------------------------------------------------------
+# Client diversity / detection lab
+# ---------------------------------------------------------------------------
+# These do not change the vote/concurrency caps above.  T2 is slower and uses
+# a small internal browser-context pool so it cannot exhaust the machine.
+BROWSER_HEADLESS = _env_bool("MOTM_BROWSER_HEADLESS", True)
+BROWSER_CONTEXTS = max(
+    1, min(int(os.getenv("MOTM_BROWSER_CONTEXTS", "2")), MAX_CONCURRENCY)
+)
+BROWSER_LAUNCH_TIMEOUT = float(os.getenv("MOTM_BROWSER_LAUNCH_TIMEOUT", "30"))
+BROWSER_PAGE_TIMEOUT = float(os.getenv("MOTM_BROWSER_PAGE_TIMEOUT", "30"))
+BROWSER_VOTE_TIMEOUT = float(os.getenv("MOTM_BROWSER_VOTE_TIMEOUT", "25"))
+
+REALISTIC_TIMING = _env_bool("MOTM_REALISTIC_TIMING", False)
+REALISTIC_CONNECT_JITTER_MS = int(
+    os.getenv("MOTM_REALISTIC_CONNECT_JITTER_MS", "400")
+)
+REALISTIC_VOTE_DELAY_MIN_MS = int(
+    os.getenv("MOTM_REALISTIC_VOTE_DELAY_MIN_MS", "1000")
+)
+REALISTIC_VOTE_DELAY_MAX_MS = int(
+    os.getenv("MOTM_REALISTIC_VOTE_DELAY_MAX_MS", "5000")
+)
+REALISTIC_SOCKET_HOLD_MIN_MS = int(
+    os.getenv("MOTM_REALISTIC_SOCKET_HOLD_MIN_MS", "3000")
+)
+REALISTIC_SOCKET_HOLD_MAX_MS = int(
+    os.getenv("MOTM_REALISTIC_SOCKET_HOLD_MAX_MS", "10000")
+)
+
+# Proxy handling (phase 5).  A dead proxy should fail the attempt unless this
+# is explicitly enabled; silent direct fallback would invalidate the test.
+PROXY_CHECK = _env_bool("MOTM_PROXY_CHECK", False)
+PROXY_CHECK_TIMEOUT = float(os.getenv("MOTM_PROXY_CHECK_TIMEOUT", "8"))
+ALLOW_DIRECT_FALLBACK = _env_bool("MOTM_ALLOW_DIRECT_FALLBACK", False)
 
 # One local tool user; keep the UI bound to 127.0.0.1 in run.ps1.
 EDGE_DEBUG_PORT = int(os.getenv("MOTM_EDGE_PORT", "9222"))

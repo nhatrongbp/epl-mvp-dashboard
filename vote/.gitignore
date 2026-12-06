@@ -4,3 +4,5 @@ logs/*.jsonl
 logs/*.log
 .edge-profile/
 .pytest_cache/
+profiles.local.json
+proxies.txt

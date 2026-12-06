@@ -28,6 +28,7 @@ from websockets.sync.server import serve  # noqa: E402
 
 import config  # noqa: E402
 import monterosa  # noqa: E402
+import profiles  # noqa: E402
 from attack import VoteJob  # noqa: E402
 from state import ToolState  # noqa: E402
 from utils import now_ts  # noqa: E402
@@ -277,9 +278,40 @@ class MockVoteJobTests(unittest.TestCase):
         self.assertEqual(step["delta"]["target"], 2, step)
         self.assertTrue(step["fresh_ok"], step)
         self.assertEqual(snapshot["verdict"], "VULNERABLE", snapshot)
+        attempt = snapshot["attempts"][0]
+        self.assertEqual(attempt["profile_id"], "job-default")
+        self.assertEqual(attempt["tier"], "raw")
+        self.assertEqual(attempt["ua_sent"], config.DEFAULT_UA)
+        self.assertEqual(attempt["origin_sent"], config.WS_ORIGIN)
         baseline = store.get_vulnerable_baseline(EVENT_ID, POLL_ID)
         self.assertIsNotNone(baseline, store.vulnerable_baselines)
         self.assertEqual(baseline["frame_format"], config.VOTE_FRAME_FORMAT)
+
+    def test_job_can_use_a_named_profile(self):
+        profile = profiles.get_profile(
+            "t0-chrome-win", profiles.default_profiles()
+        )
+        store = ToolState()
+        job = VoteJob(
+            store=store,
+            poll=make_poll(),
+            mode="reproduce",
+            votes=1,
+            option_index=1,
+            concurrency=1,
+            delay_ms=50,
+            post_vote_wait_ms=300,
+            client_profile=profile,
+        )
+        snapshot = self.run_job(job)
+        self.assertEqual(snapshot["status"], "done", snapshot)
+        self.assertEqual(snapshot["client_profile"]["id"], "t0-chrome-win")
+        attempt = snapshot["attempts"][0]
+        self.assertEqual(attempt["profile_id"], "t0-chrome-win")
+        self.assertEqual(attempt["ua_sent"], profile.ua)
+        self.assertEqual(attempt["origin_sent"], profile.origin)
+        self.assertEqual(attempt["enmasse_client"], profile.enmasse_client)
+        self.assertEqual(attempt["lvis_client"], profile.lvis_client)
 
     def test_delayed_feedback_still_counts(self):
         # The real server pushes /fb/ ~10-15s after the vote.  A 1.5s
@@ -326,6 +358,9 @@ class MockVoteJobTests(unittest.TestCase):
         )
         snapshot = self.run_job(job)
         self.assertEqual(snapshot["post_send_closed"], 1, snapshot)
+        self.assertEqual(
+            snapshot["attempts"][0].get("close_code"), 1008, snapshot
+        )
         self.assertGreaterEqual(self.mock.rejected_frames, 1)
         self.assertEqual(snapshot["verdict"], "INCONCLUSIVE", snapshot)
         self.assertIn("đóng", snapshot["verdict_detail"])
@@ -350,6 +385,86 @@ class MockVoteJobTests(unittest.TestCase):
         snapshot = self.run_job(job)
         self.assertEqual(snapshot["verdict"], "INCONCLUSIVE", snapshot)
         self.assertIn("baseline", snapshot["verdict_detail"])
+
+    def test_compare_mode_counts_each_profile(self):
+        by_id = {
+            profile.id: profile for profile in profiles.default_profiles()
+        }
+        store = ToolState()
+        job = VoteJob(
+            store=store,
+            poll=make_poll(),
+            mode="reproduce",
+            votes=1,
+            option_index=1,
+            concurrency=1,
+            delay_ms=50,
+            post_vote_wait_ms=300,
+            client_profiles=[
+                by_id["t0-chrome-win"],
+                by_id["t0-edge-win"],
+            ],
+            client_mode="compare",
+            compare_votes=1,
+        )
+        snapshot = self.run_job(job, timeout=60)
+        self.assertEqual(snapshot["status"], "done", snapshot)
+        self.assertEqual(snapshot["verdict"], "NOT_DETECTED", snapshot)
+        self.assertEqual(snapshot["attempted"], 4, snapshot)
+        self.assertEqual(snapshot["sent"], 4, snapshot)
+        self.assertEqual(
+            [cell["profile_id"] for cell in snapshot["cells"]],
+            [
+                "t0-baseline",
+                "t0-chrome-win",
+                "t0-edge-win",
+                "t0-baseline",
+            ],
+        )
+        self.assertEqual(
+            [cell["control_phase"] for cell in snapshot["cells"]],
+            ["start", None, None, "end"],
+        )
+        self.assertTrue(
+            all(
+                cell["verdict"] == "NOT_DETECTED"
+                for cell in snapshot["cells"]
+            ),
+            snapshot["cells"],
+        )
+        self.assertTrue(
+            all(
+                len(cell.get("session_ids") or []) == 1
+                for cell in snapshot["cells"]
+            ),
+            snapshot["cells"],
+        )
+        self.assertEqual(self.mock.accepted_votes, 4)
+        self.assertEqual(self.mock.counts, [4, 0])
+
+        log_path = Path(snapshot["log_path"])
+        events = [
+            json.loads(line)
+            for line in log_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        cell_results = [
+            event for event in events
+            if event.get("type") == "cell_result"
+        ]
+        self.assertEqual(len(cell_results), 4)
+        self.assertTrue(
+            all(event.get("run_id") == snapshot["run_id"]
+                for event in cell_results)
+        )
+        attempts = [
+            event for event in events if event.get("type") == "attempt"
+        ]
+        self.assertEqual(len(attempts), 4)
+        for attempt in attempts:
+            self.assertEqual(attempt["run_id"], snapshot["run_id"])
+            self.assertTrue(attempt.get("session_id"))
+            self.assertIsNotNone(attempt.get("close_code"))
 
     def test_verify_with_baseline_is_fixed(self):
         # First establish a vulnerable baseline on this poll/option/format.

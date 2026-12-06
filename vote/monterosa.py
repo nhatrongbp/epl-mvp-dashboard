@@ -34,11 +34,18 @@ def new_session_id() -> str:
     return str(uuid.uuid4())
 
 
-def build_auth_frame(session_id: str, user_agent: str | None = None) -> str:
+def build_auth_frame(
+    session_id: str,
+    user_agent: str | None = None,
+    enmasse_client: str | None = None,
+    lvis_client: str | None = None,
+) -> str:
     ua = quote(user_agent or config.DEFAULT_UA, safe="")
+    enmasse = enmasse_client or config.ENMASSE_CLIENT
+    lvis = lvis_client or config.LVIS_CLIENT
     return (
         f"s-0/authr/{_ts()}/{session_id}|8|"
-        f"{config.ENMASSE_CLIENT},{ua},{config.LVIS_CLIENT}"
+        f"{enmasse},{ua},{lvis}"
     )
 
 
@@ -372,15 +379,33 @@ def _to_int(value: Any) -> int | None:
 # ---------------------------------------------------------------------------
 
 
+_UNSET = object()
+
+
 def connect_ws(
     url: str = config.WS_URL,
     open_timeout: float = config.WS_OPEN_TIMEOUT,
     origin: str | None = None,
+    user_agent_header: str | None = None,
+    additional_headers: dict[str, str] | None = None,
+    proxy: Any = _UNSET,
 ):
+    """Open a WebSocket with optional client-identity overrides.
+
+    Defaults preserve the old behaviour for monitors/discovery: no explicit
+    UA header, no extra headers, and websockets' default proxy handling.
+    ``proxy=None`` is meaningful: it disables environment proxies.
+    """
     origin_value = config.WS_ORIGIN if origin is None else origin
     kwargs = {}
     if origin_value:
         kwargs["origin"] = origin_value
+    if user_agent_header is not None:
+        kwargs["user_agent_header"] = user_agent_header
+    if additional_headers:
+        kwargs["additional_headers"] = additional_headers
+    if proxy is not _UNSET:
+        kwargs["proxy"] = proxy
     return connect(
         url,
         open_timeout=open_timeout,
@@ -421,10 +446,19 @@ def subscribe(
     project_id: str = config.PROJECT_ID,
     user_agent: str | None = None,
     session_id: str | None = None,
+    enmasse_client: str | None = None,
+    lvis_client: str | None = None,
 ) -> str:
     """Perform auth + subscribe and return the client session id."""
     sid = session_id or new_session_id()
-    ws.send(build_auth_frame(sid, user_agent))
+    ws.send(
+        build_auth_frame(
+            sid,
+            user_agent,
+            enmasse_client,
+            lvis_client,
+        )
+    )
     if not wait_for_auth(ws):
         raise TimeoutError("authok not received")
     for frame in build_subscribe_frames(event_id, project_id):
@@ -593,6 +627,7 @@ def fetch_feedback(
     immediately after subscribe and is therefore the authoritative final read
     used by the vote job.
     """
-    with connect_ws() as ws:
-        subscribe(ws, event_id, project_id=project_id, user_agent=user_agent)
+    ua = user_agent or config.DEFAULT_UA
+    with connect_ws(user_agent_header=ua, proxy=None) as ws:
+        subscribe(ws, event_id, project_id=project_id, user_agent=ua)
         return wait_for_feedback(ws, poll_id, timeout=timeout)
