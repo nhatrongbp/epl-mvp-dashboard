@@ -79,6 +79,27 @@ MAX_HISTORY_CANDIDATES = int(os.getenv("MOTM_MAX_HISTORY_CANDIDATES", "20"))
 MAX_PROBE_CANDIDATES = int(os.getenv("MOTM_MAX_PROBE_CANDIDATES", "12"))
 PROBE_WORKERS = int(os.getenv("MOTM_PROBE_WORKERS", "4"))
 
+# ---------------------------------------------------------------------------
+# Live monitor / UI refresh
+# ---------------------------------------------------------------------------
+
+# One anonymous WebSocket subscription is kept per event.  The supervisor
+# starts monitors for open/extra polls (and polls starting soon) and stops
+# monitors for events that no longer have anything live to follow.
+MAX_MONITORS = int(os.getenv("MOTM_MAX_MONITORS", "20"))
+MONITOR_WARMUP_MINUTES = float(os.getenv("MOTM_MONITOR_WARMUP_MINUTES", "10"))
+MONITOR_SYNC_SECONDS = float(os.getenv("MOTM_MONITOR_SYNC_SECONDS", "15"))
+# Keep a just-closed event's socket briefly so the final aggregated /fb/
+# (server pushes ~10-15s) is not missed before the monitor is stopped.
+MONITOR_STOP_GRACE_SECONDS = float(
+    os.getenv("MOTM_MONITOR_STOP_GRACE_SECONDS", "60")
+)
+
+# The Streamlit UI reads from in-memory state; these do not add HTTP/WS load.
+LIVE_REFRESH_SECONDS = float(os.getenv("MOTM_LIVE_REFRESH_SECONDS", "2.0"))
+JOB_REFRESH_SECONDS = float(os.getenv("MOTM_JOB_REFRESH_SECONDS", "1.0"))
+STALE_AFTER_SECONDS = float(os.getenv("MOTM_STALE_AFTER_SECONDS", "45"))
+
 # Known long-running test event / poll from the vulnerability report.  Used for
 # labelling and friction, not as a hard allow-list.
 KNOWN_TEST_EVENT_IDS = {

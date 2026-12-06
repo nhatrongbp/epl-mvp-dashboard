@@ -297,8 +297,14 @@ def _merge_live_into_polls(
     return list(by_poll.values())
 
 
-def finalise_poll(poll: dict, at_ts: int | None = None) -> dict:
-    """Compute status/counts from live and history data."""
+def poll_timing(
+    poll: dict, at_ts: int | None = None
+) -> tuple[str, int | None, int]:
+    """Return ``(status, end_at, extra_time)`` for a poll at ``at_ts``.
+
+    This is intentionally read-only so background workers can use it on the
+    shared poll dict without mutating or deep-copying it.
+    """
     at_ts = at_ts or now_ts()
     start_at = poll.get("start_at")
     duration = poll.get("duration")
@@ -320,6 +326,13 @@ def finalise_poll(poll: dict, at_ts: int | None = None) -> dict:
             status = "closed"
     else:
         status = "unknown"
+    return status, end_at, extra_time
+
+
+def finalise_poll(poll: dict, at_ts: int | None = None) -> dict:
+    """Compute status/counts from live and history data."""
+    at_ts = at_ts or now_ts()
+    status, end_at, extra_time = poll_timing(poll, at_ts)
 
     live = poll.get("live") or {}
     history = poll.get("history_counts") or {}

@@ -5,8 +5,10 @@ from __future__ import annotations
 import copy
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any
 
+import config
 import discovery
 import monterosa
 from utils import now_ts
@@ -24,6 +26,7 @@ class ToolState:
         # exists on the same poll and vote-frame format.
         self.vulnerable_baselines: dict[str, dict] = {}
         self.job = None
+        self.monitors_enabled = True
         self._monitor_manager = None
 
     # ------------------------------------------------------------------
@@ -292,9 +295,25 @@ class ToolState:
     # Snapshots / lookup
     # ------------------------------------------------------------------
 
-    def snapshot_polls(self) -> list[dict]:
+    def snapshot_polls(self, include_raw_frames: bool = False) -> list[dict]:
+        """Copy the polls for UI rendering.
+
+        ``raw_frames`` is kept in the store for debugging but is deliberately
+        omitted by default: creating full WebSocket payloads again on every
+        2s UI tick was the most expensive part of the snapshot.
+        """
         with self.lock:
-            polls = copy.deepcopy(list(self.polls.values()))
+            if include_raw_frames:
+                polls = copy.deepcopy(list(self.polls.values()))
+            else:
+                polls = [
+                    {
+                        key: copy.deepcopy(value)
+                        for key, value in poll.items()
+                        if key != "raw_frames"
+                    }
+                    for poll in self.polls.values()
+                ]
         return sorted(
             polls,
             key=lambda poll: (
@@ -361,13 +380,42 @@ class ToolState:
     # ------------------------------------------------------------------
 
     def monitor_manager(self):
-        if self._monitor_manager is None:
-            from monitor import MonitorManager
+        with self.lock:
+            if self._monitor_manager is None:
+                from monitor import MonitorManager
 
-            self._monitor_manager = MonitorManager(self)
-        return self._monitor_manager
+                self._monitor_manager = MonitorManager(self)
+                self._monitor_manager.start_supervisor()
+            return self._monitor_manager
+
+    def monitors_are_enabled(self) -> bool:
+        with self.lock:
+            return self.monitors_enabled
+
+    def set_monitors_enabled(self, enabled: bool) -> None:
+        """Globally enable/disable background event monitors.
+
+        Disabling stops only event monitors; an already-running vote job keeps
+        its own observer and vote sockets.
+        """
+        enabled = bool(enabled)
+        with self.lock:
+            self.monitors_enabled = enabled
+            manager = self._monitor_manager
+        if not enabled:
+            if manager is not None:
+                manager.stop_all()
+            return
+        self.sync_monitors()
 
     def ensure_monitor(self, event_id: str) -> None:
+        with self.lock:
+            enabled = self.monitors_enabled
+        if not enabled:
+            self.set_monitor_status(
+                event_id, "disabled", "monitor realtime đang tắt"
+            )
+            return
         self.monitor_manager().ensure(event_id)
 
     def ensure_monitors_for_polls(self, polls: list[dict]) -> None:
@@ -377,7 +425,122 @@ class ToolState:
             if poll.get("status") in ("open", "extra") and poll.get("event_id")
         }
         for event_id in event_ids:
-            self.monitor_manager().ensure(event_id)
+            self.ensure_monitor(event_id)
+
+    def sync_monitors(self) -> None:
+        """Start/stop event monitors based on the current poll store.
+
+        The supervisor calls this periodically, so a scheduled poll gets a
+        monitor before it opens and a closed event releases its socket even if
+        the UI is paused.  Only events known to the store are pruned; a monitor
+        explicitly added for an unknown event is left alone.
+        """
+        with self.lock:
+            enabled = self.monitors_enabled
+            manager = self._monitor_manager
+        if not enabled:
+            if manager is not None:
+                manager.stop_all()
+            return
+
+        at_ts = now_ts()
+        warmup_seconds = config.MONITOR_WARMUP_MINUTES * 60
+        active: list[str] = []
+        warm: list[str] = []
+        keep_only: list[str] = []
+        with self.lock:
+            known_events = {
+                str(poll["event_id"])
+                for poll in self.polls.values()
+                if poll.get("event_id")
+            }
+            for poll in self.polls.values():
+                event_id = str(poll.get("event_id") or "")
+                if not event_id:
+                    continue
+                status, end_at, extra_time = discovery.poll_timing(
+                    poll, at_ts
+                )
+                if status in ("open", "extra"):
+                    if event_id not in active:
+                        active.append(event_id)
+                elif status == "scheduled":
+                    start_at = poll.get("start_at")
+                    if (
+                        start_at
+                        and int(start_at) - at_ts <= warmup_seconds
+                        and event_id not in active
+                        and event_id not in warm
+                    ):
+                        warm.append(event_id)
+                elif status == "unknown":
+                    # Keep an existing monitor for a poll whose timing is not
+                    # known yet (for example /fb/ arrived before /p/).
+                    if event_id not in keep_only:
+                        keep_only.append(event_id)
+                elif (
+                    status == "closed"
+                    and end_at is not None
+                    and at_ts
+                    <= int(end_at)
+                    + extra_time
+                    + config.MONITOR_STOP_GRACE_SECONDS
+                    and event_id not in keep_only
+                ):
+                    # Let an already-running monitor collect one last /fb/.
+                    # This never starts a new monitor for a closed event.
+                    keep_only.append(event_id)
+
+        ensure_events = (active + warm)[: config.MAX_MONITORS]
+        keep = (
+            ensure_events
+            + [event for event in keep_only if event not in ensure_events]
+        )[: config.MAX_MONITORS]
+        manager = self.monitor_manager()
+        with self.lock:
+            still_enabled = self.monitors_enabled
+        if not still_enabled:
+            manager.stop_all()
+            return
+        for event_id in ensure_events:
+            manager.ensure(event_id)
+        manager.prune(set(keep), known_events)
+
+    def refresh_events_once(self, event_ids: list[str]) -> list[str]:
+        """Fetch one fresh snapshot per event with short-lived WS probes.
+
+        This is the manual-refresh path used when background monitors are
+        disabled.  It is read-only: probes never send a vote.  Events are
+        deduplicated and probed in parallel with the normal probe worker cap.
+        """
+        unique = list(
+            dict.fromkeys(str(event_id) for event_id in event_ids if event_id)
+        )[: config.MAX_PROBE_CANDIDATES]
+        if not unique:
+            return []
+        errors: list[str] = []
+        workers = max(1, min(config.PROBE_WORKERS, len(unique)))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(monterosa.probe_event, event_id): event_id
+                for event_id in unique
+            }
+            for future in as_completed(futures):
+                event_id = futures[future]
+                try:
+                    probe = future.result()
+                except Exception as exc:  # noqa: BLE001 - network boundary
+                    errors.append(f"{event_id}: {exc}")
+                    continue
+                if probe.get("error"):
+                    errors.append(f"{event_id}: {probe['error']}")
+                for create in probe.get("creates") or []:
+                    self.apply_create(event_id, create)
+                for meta in probe.get("polls") or []:
+                    self.apply_poll_meta(event_id, meta)
+                for feedback in probe.get("feedbacks") or []:
+                    self.apply_feedback(event_id, feedback)
+        return errors
 
     def monitor_status_snapshot(self) -> dict:
         with self.lock:

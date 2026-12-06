@@ -33,7 +33,7 @@ from utils import (  # noqa: E402
     safe_json,
 )
 
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.3.0"
 
 STATUS_LABELS = {
     "open": "🟢 ĐANG MỞ",
@@ -167,17 +167,23 @@ def id_line(label: str, value) -> None:
 
 
 def monitor_text(store: ToolState, event_id: str) -> str:
+    if not store.monitors_are_enabled():
+        return "monitor realtime đang tắt"
     status = store.monitor_status_snapshot().get(event_id) or {}
     state = status.get("state")
     if state == "connected":
         last = status.get("last_frame_at")
         if last:
-            return f"live · frame cuối {fmt_local(last, with_seconds=False)}"
+            return f"live · dữ liệu cuối {fmt_local(last, with_seconds=False)}"
         return "live · đã kết nối"
     if state == "connecting":
         return "đang kết nối…"
     if state == "error":
         return f"lỗi monitor: {status.get('error')}"
+    if state == "capped":
+        return f"chưa theo dõi (tối đa {config.MAX_MONITORS} monitor)"
+    if state == "stopped":
+        return "đã dừng theo dõi"
     return "chưa theo dõi"
 
 
@@ -267,7 +273,7 @@ def render_poll_card(poll: dict, store: ToolState, compact: bool = False) -> Non
 def scan_now() -> dict:
     result = discovery.discover_polls()
     store.merge_discovered(result.get("polls") or [], result)
-    store.ensure_monitors_for_polls(result.get("polls") or [])
+    store.sync_monitors()
     st.session_state.pop("initial_scan_error", None)
     st.session_state["last_scan_message"] = (
         f"{len(result.get('polls') or [])} poll · "
@@ -319,6 +325,49 @@ with st.sidebar:
         st.error(st.session_state["initial_scan_error"])
 
     st.divider()
+    st.subheader("Làm mới dữ liệu")
+    auto_refresh = st.toggle(
+        f"Tự động làm mới ({config.LIVE_REFRESH_SECONDS:g} giây)",
+        value=True,
+        key="auto_refresh",
+        help=(
+            "Tắt để đóng băng UI khi đang đọc/so sánh số liệu. "
+            "Monitor WebSocket vẫn chạy, nên bấm Làm mới sẽ thấy "
+            "bản mới nhất ngay."
+        ),
+    )
+    st.caption(
+        "Tắt tự động không ngắt monitor. Monitor tự bật cho poll "
+        f"sắp mở/đang mở (tối đa {config.MAX_MONITORS} event) và tự tắt "
+        "khi event đóng."
+    )
+    monitors_on = store.monitors_are_enabled()
+    st.caption(
+        f"Monitor realtime: **{'đang bật' if monitors_on else 'đang tắt'}**."
+    )
+    if monitors_on:
+        if st.button(
+            "⏸ Dừng tất cả monitor",
+            key="stop_all_monitors",
+            width="stretch",
+        ):
+            store.set_monitors_enabled(False)
+            st.rerun()
+    else:
+        st.caption(
+            "Đang ở chế độ thủ công: không có monitor nền. Nút "
+            "**Làm mới** trong tab Live sẽ probe WS một lần (không gửi vote)."
+        )
+        if st.button(
+            "▶️ Bật monitor realtime",
+            key="start_monitors",
+            width="stretch",
+            type="primary",
+        ):
+            store.set_monitors_enabled(True)
+            st.rerun()
+
+    st.divider()
     st.subheader("Test poll đang mở")
     st.caption("Event `e10d4851…`, poll `485511` (nếu backend chưa reset).")
     if st.button("Chọn poll test 485511", width="stretch"):
@@ -338,9 +387,7 @@ with st.sidebar:
                         "e10d4851-47e9-4ac3-bcb3-199b84cd28f2"
                     )
                     store.merge_discovered(result.get("polls") or [], {})
-                    store.ensure_monitors_for_polls(
-                        result.get("polls") or []
-                    )
+                    store.sync_monitors()
                     matches = [
                         poll
                         for poll in store.snapshot_polls()
@@ -400,7 +447,10 @@ tab_live, tab_test, tab_edge = st.tabs(
 # ---------------------------------------------------------------------------
 
 
-@st.fragment(run_every=2.0)
+live_run_every = config.LIVE_REFRESH_SECONDS if auto_refresh else None
+
+
+@st.fragment(run_every=live_run_every)
 def render_live_panel(store: ToolState) -> None:
     polls = [live_view(poll) for poll in store.snapshot_polls()]
     mode = st.session_state.get("live_filter_mode", "Đang mở / extra")
@@ -416,7 +466,7 @@ def render_live_panel(store: ToolState) -> None:
     metrics = st.columns(4)
     metrics[0].metric("Poll đang mở", open_count)
     metrics[1].metric("Extra time", extra_count)
-    metrics[2].metric("Đang có live WS", live_count)
+    metrics[2].metric("Có dữ liệu live", live_count)
     metrics[3].metric("Tổng poll đã thấy", len(polls))
 
     if mode == "Đang mở / extra":
@@ -442,11 +492,111 @@ def render_live_panel(store: ToolState) -> None:
             ).lower()
         ]
 
-    st.caption(
-        f"Tự động làm mới 2s · {len(visible)} hiển thị · "
-        f"quét cuối "
-        f"{(store.last_scan or {}).get('scanned_at') and fmt_local(store.last_scan['scanned_at']) or '—'}"
+    live_polls = [
+        poll for poll in polls if poll.get("status") in ("open", "extra")
+    ]
+    latest_ts = max(
+        (
+            int((poll.get("counts") or {}).get("updated_at") or 0)
+            for poll in polls
+        ),
+        default=0,
     )
+    live_ts = max(
+        (
+            int((poll.get("counts") or {}).get("updated_at") or 0)
+            for poll in live_polls
+        ),
+        default=0,
+    )
+    monitors_on = store.monitors_are_enabled()
+    monitor_states = store.monitor_status_snapshot()
+    connected_monitors = sum(
+        1
+        for poll in live_polls
+        if (monitor_states.get(poll.get("event_id")) or {}).get("state")
+        == "connected"
+    )
+
+    probe_errors = st.session_state.pop("live_probe_errors", None)
+    if probe_errors:
+        st.warning(
+            "Probe lỗi: " + " · ".join(str(error) for error in probe_errors[:5])
+        )
+
+    header = st.columns([1.0, 5.0])
+    with header[0]:
+        clicked = st.button(
+            "🔄 Làm mới" if monitors_on else "🔄 Probe & làm mới",
+            key="live_refresh_now",
+            width="stretch",
+            help=(
+                "Đọc lại snapshot mới nhất trong bộ nhớ. Monitor WS vẫn "
+                "chạy, nên nút này hữu ích khi đã tắt tự động làm mới."
+                if monitors_on
+                else "Monitor realtime đang tắt: nút này mở WS probe "
+                "một lần (không gửi vote) để lấy snapshot mới."
+            ),
+        )
+    if clicked and not monitors_on:
+        targets = [
+            poll.get("event_id")
+            for poll in visible
+            if poll.get("status") in ("open", "extra")
+            and poll.get("event_id")
+        ]
+        if targets:
+            with st.spinner(
+                "Đang probe WS một lần (không gửi vote)…"
+            ):
+                try:
+                    errors = store.refresh_events_once(targets)
+                except Exception as exc:  # noqa: BLE001 - show UI error
+                    errors = [f"{type(exc).__name__}: {exc}"]
+            st.session_state["live_probe_errors"] = errors
+            st.rerun(scope="app")
+        else:
+            st.info("Không có poll open/extra trong bộ lọc để probe.")
+    with header[1]:
+        mode_text = (
+            f"UI tự động {config.LIVE_REFRESH_SECONDS:g}s"
+            if auto_refresh
+            else "⏸ UI đang tạm dừng tự động"
+        )
+        age_text = (
+            f" · {fmt_countdown(now_ts() - latest_ts)} trước"
+            if latest_ts
+            else ""
+        )
+        scanned_at = (store.last_scan or {}).get("scanned_at")
+        monitor_summary = (
+            f"poll có monitor live {connected_monitors}/{len(live_polls)}"
+            if monitors_on
+            else "monitor tắt · probe thủ công"
+        )
+        st.caption(
+            f"{mode_text} · {len(visible)} hiển thị · "
+            f"dữ liệu cập nhật {fmt_local(latest_ts) if latest_ts else '—'}"
+            f"{age_text} · {monitor_summary}"
+            f" · quét cuối {fmt_local(scanned_at)}"
+        )
+
+    if live_polls and live_ts and (
+        now_ts() - live_ts > config.STALE_AFTER_SECONDS
+    ):
+        if monitors_on:
+            stale_help = (
+                "Kiểm tra monitor hoặc bấm **Quét lại danh sách**."
+            )
+        else:
+            stale_help = (
+                "Monitor đang tắt; bấm **Probe & làm mới** hoặc bật "
+                "monitor realtime ở sidebar."
+            )
+        st.warning(
+            "Chưa có dữ liệu live mới trong "
+            f"**{fmt_countdown(now_ts() - live_ts)}**. {stale_help}"
+        )
     if store.scan_errors:
         with st.expander(
             f"⚠️ Lỗi quét ({len(store.scan_errors)}) — không chặn dữ liệu khác"
@@ -523,7 +673,7 @@ with tab_live:
                                 st.error("pollId phải là số.")
                                 polls = []
                         store.merge_discovered(polls, {})
-                        store.ensure_monitors_for_polls(polls)
+                        store.sync_monitors()
                         if polls:
                             st.success(f"Đã thêm {len(polls)} poll.")
                             select_poll(
@@ -706,8 +856,21 @@ def render_job_result(job: VoteJob) -> None:
         )
 
 
-@st.fragment(run_every=1.0)
+job_run_every = (
+    config.JOB_REFRESH_SECONDS
+    if store.job is not None and store.job.is_running()
+    else None
+)
+
+
+@st.fragment(run_every=job_run_every)
 def render_job_panel(job: VoteJob | None) -> None:
+    if job is not None and job.is_running():
+        st.session_state["job_was_running"] = True
+    elif st.session_state.pop("job_was_running", False):
+        # The job finished between ticks.  Force one full rerun so this
+        # fragment is recreated with run_every=None instead of polling forever.
+        st.rerun(scope="app")
     if job is None:
         st.info(
             "Chưa có job. Chọn poll, option và bấm Chạy để bắt đầu."
@@ -741,11 +904,13 @@ def render_job_panel(job: VoteJob | None) -> None:
     if status == "running":
         if st.button("⏹ Dừng job", type="secondary", key="stop_job"):
             job.stop()
+            st.session_state.pop("job_was_running", None)
             st.rerun(scope="app")
     else:
         render_job_result(job)
         if st.button("🧹 Xóa kết quả job này", key="clear_job"):
             store.job = None
+            st.session_state.pop("job_was_running", None)
             st.rerun(scope="app")
 
 
@@ -1196,9 +1361,7 @@ with tab_edge:
                                 store.merge_discovered(
                                     result.get("polls") or [], {}
                                 )
-                                store.ensure_monitors_for_polls(
-                                    result.get("polls") or []
-                                )
+                                store.sync_monitors()
                                 if result.get("polls"):
                                     st.success(
                                         f"Đã thêm {len(result['polls'])} poll."
