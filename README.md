@@ -1,21 +1,24 @@
 # MVP Predictor Dashboard
 
-A tool that aggregates Premier League **Man of the Match (MOTM)** fan-voting data into a per-season player database and visualizes it in a web dashboard.
+A tool that aggregates Premier League **Man of the Match (MOTM)** fan-voting data into per-season player statistics and visualizes it in a web dashboard.
 
-The vote data comes from the Monterosa CDN API. Each match records every player's vote count and vote share (%), plus which player won the MOTM vote. The pipeline downloads, cleans, aggregates, and displays this data, split by football season (e.g. `2025-2026`, `2026-2027`) so that statistics never leak across seasons.
+The vote data comes from the Monterosa CDN API. Each match records every player's vote count and vote share (%), plus which player won the MOTM vote. The pipeline downloads, cleans and aggregates this data, split by football season (e.g. `2025-2026`, `2026-2027`) so that statistics never leak across seasons.
 
 ## Project structure
 
 ```
-main.py             Standalone Windows beep timer (unrelated to the dashboard; packaged via main.spec)
-fetch_data.py       Downloads match data from the Monterosa API -> data/matches/{season}/{config_id}.json
+app.py              Streamlit multipage entrypoint (Dashboard + Vote Tool)
+views/dashboard.py  Dashboard page: data fetch, season/team filters, sorting, MVP suggestion, comparison
+data_store.py       Per-season NDJSON storage helpers and legacy-layout migration
+fetch_data.py       Downloads match data from the Monterosa API -> data/matches/{season}.json
 seasons.py          Shared helpers: season detection (get_season) and valid-match check (is_valid_match)
-build_db.py         Aggregates per-season match data -> data/players/{season}.json
-app.py              Streamlit dashboard (season selector, team filter, sorting, MVP suggestion, comparison)
+player_stats.py     Derives per-season player statistics from match data at runtime
 assets/             Team logo PNGs (used by the dashboard)
-data/matches/       Raw per-match vote data, organized into season folders
-data/players/       Aggregated per-season player statistics
+data/matches/       One NDJSON file per season, one match per line
+vote/               MOTM Vote QA tool, also available as a page in the dashboard
 ```
+
+Player statistics are **not stored**. They are computed from `data/matches/{season}.json` every time the dashboard loads a season.
 
 ## Season rule
 
@@ -37,45 +40,58 @@ python -m venv venv
 # activate it
 venv\Scripts\Activate.ps1
 
-# install dependencies
+# install dependencies (dashboard + vote tool)
 venv\Scripts\pip install -r requirements.txt
 ```
 
 ## 1. Fetch data
 
-Downloads the match list and each match's vote history:
+The dashboard has a **⬇️ Fetch matches** button in the sidebar. It opens a dialog with live progress and a summary when done:
+
+- Fetches only matches that are not stored yet.
+- Shows saved / already-present / failed counts, updated seasons and failed match IDs.
+- To refetch every match (useful for final vote counts), use the CLI with `--force` below.
+
+The CLI does the same:
 
 ```powershell
+# fetch new matches only
 venv\Scripts\python fetch_data.py
+
+# refetch every match
+venv\Scripts\python fetch_data.py --force
 ```
 
-- Saves each match to `data/matches/{season}/{config_id}.json`.
-- Skips events that are not valid MOTM matches (test data).
-- Skips matches already downloaded, unless `FORCE_REFRESH = True` in `fetch_data.py`.
+Data layout:
 
-## 2. Build the player database
+- `data/matches/{season}.json` — NDJSON, one compact JSON object per line.
+- A refetched match replaces its old line (deduplicated by `config_id`).
+- Writes are atomic, so an interrupted fetch does not corrupt the season file.
+- Events that are not valid MOTM matches (test data) are skipped.
 
-Aggregates all matches of a season into `data/players/{season}.json`:
+### Migrating the old per-match layout
+
+If the repo still has `data/matches/{season}/{config_id}.json` folders, run once:
 
 ```powershell
-# build every season
-venv\Scripts\python build_db.py
-
-# build a single season only
-venv\Scripts\python build_db.py --season 2026-2027
+venv\Scripts\python fetch_data.py --migrate-legacy
 ```
 
-Each player entry contains:
+This consolidates the files into `data/matches/{season}.json` and removes the old folders. Add `--keep-legacy` to keep the old files.
+
+## 2. Player statistics (derived)
+
+There is no build step. The dashboard reads the season's matches and aggregates them in memory:
 
 | Field                  | Meaning                                        |
 | ---------------------- | ---------------------------------------------- |
 | `mvp_count`            | Times the player won the MOTM vote             |
 | `total_votes`          | Total fan votes received                       |
 | `total_percentage`     | Sum of vote-share percentages across matches   |
-| `over_10_pct_matches`  | Matches where the player had >10% of votes     |
+| `over_10_pct_matches`  | Matches where the player had at least 10%      |
 | `avg_pct`              | Average vote share per counted match           |
 
-Run `fetch_data.py` again after new matches get votes, then rebuild with `build_db.py` to refresh the data.
+Only matches where a player had at least 10% of the votes contribute to that player's totals.
 
 ## 3. Run the dashboard
 
@@ -83,16 +99,16 @@ Run `fetch_data.py` again after new matches get votes, then rebuild with `build_
 venv\Scripts\streamlit run app.py
 ```
 
-Opens at `http://localhost:8501`. The sidebar lets you:
+Opens at `http://localhost:8501`. The top navigation has two pages:
 
-- Pick a **season** (defaults to the most recent one)
-- Filter by **team** (logo updates automatically)
-- Sort players by any metric (MVP count, votes, vote share, etc.)
-- Use the **Compare Players** section to compare selected players side by side
+- **Dashboard** (`/`) — data fetch, season selector, team filter, sorting, MVP suggestion and player comparison.
+- **Vote Tool** (`/vote`) — the MOTM vote QA lab described below.
 
 ## MOTM Vote QA tool
 
 `vote/` is a separate internal QA tool for monitoring live Man of the Match polls and reproducing/verifying the vote-injection issue described in `vote/BAO-CAO-LO-HONG-VOTE-MOTM.md`. It sends real votes and must only be used on authorized test/staging polls.
+
+It can be opened from the multipage app or run standalone:
 
 ```powershell
 .\vote\run.ps1

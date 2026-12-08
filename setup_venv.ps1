@@ -20,7 +20,8 @@ Write-Host "Installing dependencies..."
 if (-not $?) { exit 1 }
 
 Write-Host ""
-Write-Host "Done. Run the pipeline from this folder:"
-Write-Host "  venv\Scripts\python fetch_data.py"
-Write-Host "  venv\Scripts\python build_db.py"
+Write-Host "Done. Run the app from this folder:"
 Write-Host "  venv\Scripts\streamlit run app.py"
+Write-Host ""
+Write-Host "Optional: fetch data from the command line first:"
+Write-Host "  venv\Scripts\python fetch_data.py"

@@ -25,6 +25,8 @@ venv\Scripts\streamlit run vote\app.py --server.address 127.0.0.1 --server.port 
 
 Mở `http://127.0.0.1:8765` (script `run.ps1` tự mở Edge). Tool chỉ bind localhost.
 
+Tool cũng nằm trong app chính: chạy `venv\Scripts\streamlit run app.py` từ thư mục gốc repo rồi chọn **Vote Tool** ở sidebar (đường dẫn `/vote`).
+
 Chạy test (parser + mock WebSocket cho vulnerable path, không gửi vote thật):
 
 ```powershell

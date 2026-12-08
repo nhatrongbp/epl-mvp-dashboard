@@ -1,3 +1,9 @@
 requests>=2.31
-streamlit>=1.36
+streamlit>=1.50
 pandas>=2.0
+
+# Vote Tool page (also listed in vote/requirements.txt)
+websockets>=13
+curl_cffi>=0.14
+playwright>=1.50
+python-socks[asyncio]>=2.5
