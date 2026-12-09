@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">MVP Predictor</string>
+
+    <string name="tab_players">Cầu thủ</string>
+    <string name="tab_matches">Trận đấu</string>
+    <string name="tab_data">Dữ liệu</string>
+
+    <string name="m0_badge">M0 HOÀN TẤT</string>
+    <string name="m0_hero_title">Khung app đã sẵn sàng</string>
+    <string name="m0_hero_body">Compose, Material 3, điều hướng và quy trình build nội bộ đã xong. Dữ liệu và dashboard sẽ được triển khai ở M1.</string>
+    <string name="m0_hero_footer">Bản nội bộ · v0.1.0</string>
+    <string name="m0_plan_title">Các mốc tiếp theo</string>
+    <string name="m0_plan_subtitle">Những phần sẽ làm tiếp</string>
+
+    <string name="milestone_players_title">Dashboard cầu thủ</string>
+    <string name="milestone_players_body">Bộ lọc season/đội, gợi ý MVP, thống kê có sắp xếp và so sánh cầu thủ.</string>
+    <string name="milestone_players_badge">M1–M2</string>
+
+    <string name="milestone_matches_title">Duyệt trận đấu</string>
+    <string name="milestone_matches_body">Toàn bộ trận của đội đang chọn, mới nhất trước, kèm chi tiết vote MOTM.</string>
+    <string name="milestone_matches_badge">M3</string>
+
+    <string name="milestone_data_title">Pipeline dữ liệu</string>
+    <string name="milestone_data_body">Import seed, tải trận mới từ CDN và lưu local an toàn.</string>
+    <string name="milestone_data_badge">M4</string>
+
+    <string name="m0_note_title">Chưa có dữ liệu</string>
+    <string name="m0_note_body">M0 mới dựng project và khung giao diện. Snapshot 518 trận sẽ được import ở M1.</string>
+
+    <string name="placeholder_matches_title">Duyệt trận đấu</string>
+    <string name="placeholder_matches_body">Danh sách trận và chi tiết vote MOTM sẽ nằm ở đây.</string>
+
+    <string name="placeholder_data_title">Dữ liệu &amp; tải về</string>
+    <string name="placeholder_data_body">Import seed, tiến độ tải, báo lỗi và điều khiển dữ liệu local sẽ nằm ở đây.</string>
+
+    <string name="placeholder_badge">Sẽ có ở %1$s</string>
+
+    <string name="content_app_logo">Logo MVP Predictor</string>
+    <string name="content_hero_logo">Linh vật MVP Predictor</string>
+    <string name="content_milestone_icon">Biểu tượng mốc</string>
+    <string name="content_tab_icon">Biểu tượng tab</string>
+
+    <string name="chip_compose">Compose</string>
+    <string name="chip_material3">Material 3</string>
+</resources>
