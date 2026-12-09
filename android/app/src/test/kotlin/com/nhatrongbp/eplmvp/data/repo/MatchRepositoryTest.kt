@@ -1,0 +1,150 @@
+package com.nhatrongbp.eplmvp.data.repo
+
+import com.nhatrongbp.eplmvp.data.seed.SeedImporter
+import com.nhatrongbp.eplmvp.data.seed.SeedSource
+import com.nhatrongbp.eplmvp.data.store.MatchFileStore
+import com.nhatrongbp.eplmvp.domain.Match
+import com.nhatrongbp.eplmvp.domain.PlayerVote
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import java.io.File
+import java.io.InputStream
+import java.nio.file.Files
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class MatchRepositoryTest {
+    private lateinit var tempDir: File
+
+    @Before
+    fun setUp() {
+        tempDir = Files.createTempDirectory("match-repository").toFile()
+    }
+
+    @After
+    fun tearDown() {
+        tempDir.deleteRecursively()
+    }
+
+    @Test
+    fun `seeds, computes stats and selects team matches`() = runTest {
+        val older = match(
+            configId = "older",
+            startAtIso = "2025-08-16T13:25:17Z",
+            teamA = "Arsenal",
+            teamB = "Chelsea",
+            players = listOf(
+                PlayerVote("Saka", 40, 40.0),
+                PlayerVote("Palmer", 60, 60.0),
+            ),
+            mvpIndex = 0,
+        )
+        val newer = match(
+            configId = "newer",
+            startAtIso = "2025-08-17T13:25:17Z",
+            teamA = "Liverpool",
+            teamB = "Arsenal",
+            players = listOf(
+                PlayerVote("Salah", 60, 60.0),
+                PlayerVote("Saka", 40, 40.0),
+            ),
+            mvpIndex = 0,
+        )
+
+        val repository = repository(
+            mapOf(
+                "2025-2026.json" to listOf(older, newer)
+                    .joinToString("\n") { JSON.encodeToString(Match.serializer(), it) } + "\n",
+            ),
+        )
+
+        assertEquals(listOf("2025-2026"), repository.seasons())
+
+        val data = repository.seasonData("2025-2026")
+        assertEquals(2, data.matches.size)
+        assertEquals(listOf("ARS", "CHE", "LIV"), data.teams)
+        assertEquals(1, data.players.single { it.key == "ARS Saka" }.mvpCount)
+
+        val arsenalMatches = repository.matchesForTeam("2025-2026", "ARS")
+        assertEquals(listOf("newer", "older"), arsenalMatches.map { it.configId })
+        assertFalse(arsenalMatches[0].isHomeTeam("ARS"))
+        assertTrue(arsenalMatches[1].isHomeTeam("ARS"))
+    }
+
+    @Test
+    fun `second read uses cache until invalidated`() = runTest {
+        val repository = repository(
+            mapOf(
+                "2025-2026.json" to JSON.encodeToString(
+                    Match.serializer(),
+                    match(configId = "a"),
+                ) + "\n",
+            ),
+        )
+
+        assertEquals(1, repository.seasonData("2025-2026").matches.size)
+        File(tempDir, "2025-2026.json").writeText(
+            JSON.encodeToString(Match.serializer(), match(configId = "b")) + "\n",
+        )
+
+        assertEquals(1, repository.seasonData("2025-2026").matches.size)
+        assertEquals("a", repository.seasonData("2025-2026").matches.single().configId)
+
+        repository.invalidate("2025-2026")
+
+        assertEquals("b", repository.seasonData("2025-2026").matches.single().configId)
+    }
+
+    private fun TestScope.repository(seeds: Map<String, String>): MatchRepository {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        return MatchRepository(
+            store = MatchFileStore(tempDir, ioDispatcher = dispatcher),
+            seedImporter = SeedImporter(
+                seedSource = FakeSeedSource(seeds),
+                matchDir = tempDir,
+                ioDispatcher = dispatcher,
+            ),
+        )
+    }
+
+    private fun match(
+        configId: String,
+        startAtIso: String = "2025-08-16T13:25:17Z",
+        teamA: String = "Arsenal",
+        teamB: String = "Chelsea",
+        players: List<PlayerVote> = listOf(PlayerVote("Saka", 10, 100.0)),
+        mvpIndex: Int? = 0,
+    ) = Match(
+        configId = configId,
+        startAtIso = startAtIso,
+        season = "2025-2026",
+        name = "MOTM: $teamA vs $teamB",
+        teamA = teamA,
+        teamB = teamB,
+        mvpIndex = mvpIndex,
+        players = players,
+    )
+
+    private class FakeSeedSource(
+        private val seeds: Map<String, String>,
+    ) : SeedSource {
+        override fun listSeedNames(): List<String> = seeds.keys.sorted()
+        override fun openSeed(name: String): InputStream =
+            seeds.getValue(name).toByteArray(Charsets.UTF_8).inputStream()
+    }
+
+    private companion object {
+        val JSON = Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = true
+        }
+    }
+}

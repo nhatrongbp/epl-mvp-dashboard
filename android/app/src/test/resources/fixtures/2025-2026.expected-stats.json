@@ -1,0 +1,2494 @@
+{
+  "season": "2025-2026",
+  "match_count": 380,
+  "teams": [
+    "ARS",
+    "AVL",
+    "BHA",
+    "BOU",
+    "BRE",
+    "BUR",
+    "CHE",
+    "CRY",
+    "EVE",
+    "FUL",
+    "LEE",
+    "LIV",
+    "MCI",
+    "MUN",
+    "NEW",
+    "NFO",
+    "SUN",
+    "TOT",
+    "WHU",
+    "WOL"
+  ],
+  "players": [
+    {
+      "player": "ARS Benjamin White",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1383,
+      "total_percentage": 19,
+      "avg_pct": 19.0
+    },
+    {
+      "player": "ARS Bukayo Saka",
+      "team": "ARS",
+      "mvp_count": 2,
+      "over_10_pct_matches": 10,
+      "total_votes": 23153,
+      "total_percentage": 255,
+      "avg_pct": 25.5
+    },
+    {
+      "player": "ARS David Raya Martín",
+      "team": "ARS",
+      "mvp_count": 2,
+      "over_10_pct_matches": 8,
+      "total_votes": 13668,
+      "total_percentage": 204,
+      "avg_pct": 25.5
+    },
+    {
+      "player": "ARS Declan Rice",
+      "team": "ARS",
+      "mvp_count": 6,
+      "over_10_pct_matches": 16,
+      "total_votes": 35701,
+      "total_percentage": 446,
+      "avg_pct": 27.88
+    },
+    {
+      "player": "ARS Eberechi Eze",
+      "team": "ARS",
+      "mvp_count": 1,
+      "over_10_pct_matches": 4,
+      "total_votes": 12040,
+      "total_percentage": 171,
+      "avg_pct": 42.75
+    },
+    {
+      "player": "ARS Gabriel Fernando de Jesus",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 598,
+      "total_percentage": 25,
+      "avg_pct": 25.0
+    },
+    {
+      "player": "ARS Gabriel Martinelli Silva",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 2906,
+      "total_percentage": 44,
+      "avg_pct": 22.0
+    },
+    {
+      "player": "ARS Gabriel dos Santos Magalhães",
+      "team": "ARS",
+      "mvp_count": 13,
+      "over_10_pct_matches": 18,
+      "total_votes": 53794,
+      "total_percentage": 693,
+      "avg_pct": 38.5
+    },
+    {
+      "player": "ARS Jurriën Timber",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 9,
+      "total_votes": 13897,
+      "total_percentage": 176,
+      "avg_pct": 19.56
+    },
+    {
+      "player": "ARS Kai Havertz",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1067,
+      "total_percentage": 17,
+      "avg_pct": 17.0
+    },
+    {
+      "player": "ARS Leandro Trossard",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 3778,
+      "total_percentage": 45,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "ARS Martin Ødegaard",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 3180,
+      "total_percentage": 37,
+      "avg_pct": 18.5
+    },
+    {
+      "player": "ARS Martín Zubimendi Ibáñez",
+      "team": "ARS",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 3720,
+      "total_percentage": 80,
+      "avg_pct": 40.0
+    },
+    {
+      "player": "ARS Mikel Merino Zazón",
+      "team": "ARS",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 3917,
+      "total_percentage": 48,
+      "avg_pct": 24.0
+    },
+    {
+      "player": "ARS Noni Madueke",
+      "team": "ARS",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 3439,
+      "total_percentage": 62,
+      "avg_pct": 20.67
+    },
+    {
+      "player": "ARS Riccardo Calafiori",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 928,
+      "total_percentage": 28,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "ARS Viktor Gyökeres",
+      "team": "ARS",
+      "mvp_count": 4,
+      "over_10_pct_matches": 8,
+      "total_votes": 21570,
+      "total_percentage": 290,
+      "avg_pct": 36.25
+    },
+    {
+      "player": "ARS William Saliba",
+      "team": "ARS",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 2093,
+      "total_percentage": 24,
+      "avg_pct": 12.0
+    },
+    {
+      "player": "AVL Amadou Onana",
+      "team": "AVL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 114,
+      "total_percentage": 13,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "AVL Boubacar Kamara",
+      "team": "AVL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1166,
+      "total_percentage": 35,
+      "avg_pct": 17.5
+    },
+    {
+      "player": "AVL Donyell Malen",
+      "team": "AVL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 1352,
+      "total_percentage": 66,
+      "avg_pct": 66.0
+    },
+    {
+      "player": "AVL Emiliano Buendía Stati",
+      "team": "AVL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 5,
+      "total_votes": 3097,
+      "total_percentage": 125,
+      "avg_pct": 25.0
+    },
+    {
+      "player": "AVL Emiliano Martínez Romero",
+      "team": "AVL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 8,
+      "total_votes": 3809,
+      "total_percentage": 178,
+      "avg_pct": 22.25
+    },
+    {
+      "player": "AVL Ezri Konsa Ngoyo",
+      "team": "AVL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 4,
+      "total_votes": 958,
+      "total_percentage": 44,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "AVL John McGinn",
+      "team": "AVL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 2889,
+      "total_percentage": 64,
+      "avg_pct": 21.33
+    },
+    {
+      "player": "AVL Marco Bizot",
+      "team": "AVL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 44,
+      "total_percentage": 42,
+      "avg_pct": 42.0
+    },
+    {
+      "player": "AVL Matty Cash",
+      "team": "AVL",
+      "mvp_count": 3,
+      "over_10_pct_matches": 6,
+      "total_votes": 4042,
+      "total_percentage": 165,
+      "avg_pct": 27.5
+    },
+    {
+      "player": "AVL Morgan Rogers",
+      "team": "AVL",
+      "mvp_count": 6,
+      "over_10_pct_matches": 15,
+      "total_votes": 22848,
+      "total_percentage": 582,
+      "avg_pct": 38.8
+    },
+    {
+      "player": "AVL Ollie Watkins",
+      "team": "AVL",
+      "mvp_count": 9,
+      "over_10_pct_matches": 10,
+      "total_votes": 15946,
+      "total_percentage": 485,
+      "avg_pct": 48.5
+    },
+    {
+      "player": "AVL Tammy Abraham",
+      "team": "AVL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 837,
+      "total_percentage": 30,
+      "avg_pct": 30.0
+    },
+    {
+      "player": "AVL Tyrone Mings",
+      "team": "AVL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 795,
+      "total_percentage": 36,
+      "avg_pct": 36.0
+    },
+    {
+      "player": "BHA Bart Verbruggen",
+      "team": "BHA",
+      "mvp_count": 1,
+      "over_10_pct_matches": 8,
+      "total_votes": 3212,
+      "total_percentage": 159,
+      "avg_pct": 19.88
+    },
+    {
+      "player": "BHA Brajan Gruda",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 69,
+      "total_percentage": 14,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "BHA Charalampos Kostoulas",
+      "team": "BHA",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 384,
+      "total_percentage": 29,
+      "avg_pct": 29.0
+    },
+    {
+      "player": "BHA Danny Welbeck",
+      "team": "BHA",
+      "mvp_count": 6,
+      "over_10_pct_matches": 9,
+      "total_votes": 9900,
+      "total_percentage": 357,
+      "avg_pct": 39.67
+    },
+    {
+      "player": "BHA Diego Gómez Amarilla",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1285,
+      "total_percentage": 36,
+      "avg_pct": 36.0
+    },
+    {
+      "player": "BHA Ferdi Kadıoğlu",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 964,
+      "total_percentage": 34,
+      "avg_pct": 17.0
+    },
+    {
+      "player": "BHA Georginio Rutter",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 354,
+      "total_percentage": 15,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "BHA Jack Hinshelwood",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 311,
+      "total_percentage": 14,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "BHA Jan Paul van Hecke",
+      "team": "BHA",
+      "mvp_count": 5,
+      "over_10_pct_matches": 11,
+      "total_votes": 6352,
+      "total_percentage": 286,
+      "avg_pct": 26.0
+    },
+    {
+      "player": "BHA Joël Veltman",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 202,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "BHA Mats Wieffer",
+      "team": "BHA",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 750,
+      "total_percentage": 50,
+      "avg_pct": 50.0
+    },
+    {
+      "player": "BHA Matt O'Riley",
+      "team": "BHA",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 19,
+      "total_percentage": 38,
+      "avg_pct": 38.0
+    },
+    {
+      "player": "BHA Maxim De Cuyper",
+      "team": "BHA",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 998,
+      "total_percentage": 64,
+      "avg_pct": 32.0
+    },
+    {
+      "player": "BHA Mitoma Kaoru",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 880,
+      "total_percentage": 20,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "BHA Pascal Groß",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 1668,
+      "total_percentage": 49,
+      "avg_pct": 16.33
+    },
+    {
+      "player": "BHA Yankuba Minteh",
+      "team": "BHA",
+      "mvp_count": 1,
+      "over_10_pct_matches": 5,
+      "total_votes": 2026,
+      "total_percentage": 114,
+      "avg_pct": 22.8
+    },
+    {
+      "player": "BHA Yasin Ayari",
+      "team": "BHA",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 296,
+      "total_percentage": 14,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "BOU Adrien Truffert",
+      "team": "BOU",
+      "mvp_count": 1,
+      "over_10_pct_matches": 5,
+      "total_votes": 2443,
+      "total_percentage": 85,
+      "avg_pct": 17.0
+    },
+    {
+      "player": "BOU Alex Scott",
+      "team": "BOU",
+      "mvp_count": 1,
+      "over_10_pct_matches": 4,
+      "total_votes": 2688,
+      "total_percentage": 82,
+      "avg_pct": 20.5
+    },
+    {
+      "player": "BOU Amine Adli",
+      "team": "BOU",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 547,
+      "total_percentage": 22,
+      "avg_pct": 22.0
+    },
+    {
+      "player": "BOU Antoine Semenyo",
+      "team": "BOU",
+      "mvp_count": 5,
+      "over_10_pct_matches": 10,
+      "total_votes": 25357,
+      "total_percentage": 534,
+      "avg_pct": 53.4
+    },
+    {
+      "player": "BOU Eli Junior Kroupi",
+      "team": "BOU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 20,
+      "total_percentage": 24,
+      "avg_pct": 24.0
+    },
+    {
+      "player": "BOU Francisco Evanilson de Lima Barbosa",
+      "team": "BOU",
+      "mvp_count": 2,
+      "over_10_pct_matches": 3,
+      "total_votes": 2173,
+      "total_percentage": 76,
+      "avg_pct": 25.33
+    },
+    {
+      "player": "BOU Hamed Traorè",
+      "team": "BOU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 3,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "BOU James Hill",
+      "team": "BOU",
+      "mvp_count": 2,
+      "over_10_pct_matches": 6,
+      "total_votes": 4848,
+      "total_percentage": 147,
+      "avg_pct": 24.5
+    },
+    {
+      "player": "BOU Junior Kroupi",
+      "team": "BOU",
+      "mvp_count": 1,
+      "over_10_pct_matches": 5,
+      "total_votes": 4317,
+      "total_percentage": 118,
+      "avg_pct": 23.6
+    },
+    {
+      "player": "BOU Marcos Senesi Barón",
+      "team": "BOU",
+      "mvp_count": 6,
+      "over_10_pct_matches": 13,
+      "total_votes": 11808,
+      "total_percentage": 373,
+      "avg_pct": 28.69
+    },
+    {
+      "player": "BOU Marcus Tavernier",
+      "team": "BOU",
+      "mvp_count": 2,
+      "over_10_pct_matches": 8,
+      "total_votes": 3062,
+      "total_percentage": 218,
+      "avg_pct": 27.25
+    },
+    {
+      "player": "BOU Rayan Vitor Simplício Rocha",
+      "team": "BOU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 4,
+      "total_votes": 1584,
+      "total_percentage": 59,
+      "avg_pct": 14.75
+    },
+    {
+      "player": "BOU Đorđe Petrović",
+      "team": "BOU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 4,
+      "total_votes": 1375,
+      "total_percentage": 54,
+      "avg_pct": 13.5
+    },
+    {
+      "player": "BRE Caoimhín Kelleher",
+      "team": "BRE",
+      "mvp_count": 4,
+      "over_10_pct_matches": 11,
+      "total_votes": 8444,
+      "total_percentage": 289,
+      "avg_pct": 26.27
+    },
+    {
+      "player": "BRE Dango Ouattara",
+      "team": "BRE",
+      "mvp_count": 2,
+      "over_10_pct_matches": 5,
+      "total_votes": 2525,
+      "total_percentage": 155,
+      "avg_pct": 31.0
+    },
+    {
+      "player": "BRE Igor Thiago Nascimento Rodrigues",
+      "team": "BRE",
+      "mvp_count": 10,
+      "over_10_pct_matches": 13,
+      "total_votes": 27966,
+      "total_percentage": 743,
+      "avg_pct": 57.15
+    },
+    {
+      "player": "BRE Jordan Henderson",
+      "team": "BRE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 986,
+      "total_percentage": 35,
+      "avg_pct": 35.0
+    },
+    {
+      "player": "BRE Keane Lewis-Potter",
+      "team": "BRE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 2294,
+      "total_percentage": 69,
+      "avg_pct": 34.5
+    },
+    {
+      "player": "BRE Kevin Schade",
+      "team": "BRE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 4090,
+      "total_percentage": 91,
+      "avg_pct": 30.33
+    },
+    {
+      "player": "BRE Michael Kayode",
+      "team": "BRE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 414,
+      "total_percentage": 22,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "BRE Mikkel Damsgaard",
+      "team": "BRE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1166,
+      "total_percentage": 40,
+      "avg_pct": 20.0
+    },
+    {
+      "player": "BRE Nathan Collins",
+      "team": "BRE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 480,
+      "total_percentage": 11,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "BUR Armando Broja",
+      "team": "BUR",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 564,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "BUR Hannibal Mejbri",
+      "team": "BUR",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 244,
+      "total_percentage": 20,
+      "avg_pct": 20.0
+    },
+    {
+      "player": "BUR Jaidon Anthony",
+      "team": "BUR",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 525,
+      "total_percentage": 39,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "BUR Josh Cullen",
+      "team": "BUR",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 195,
+      "total_percentage": 29,
+      "avg_pct": 29.0
+    },
+    {
+      "player": "BUR Kyle Walker",
+      "team": "BUR",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 445,
+      "total_percentage": 23,
+      "avg_pct": 23.0
+    },
+    {
+      "player": "BUR Lyle Foster",
+      "team": "BUR",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 6,
+      "total_percentage": 16,
+      "avg_pct": 16.0
+    },
+    {
+      "player": "BUR Marcus Edwards",
+      "team": "BUR",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 448,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "BUR Martin Dúbravka",
+      "team": "BUR",
+      "mvp_count": 2,
+      "over_10_pct_matches": 5,
+      "total_votes": 3631,
+      "total_percentage": 127,
+      "avg_pct": 25.4
+    },
+    {
+      "player": "BUR Maxime Estève",
+      "team": "BUR",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 521,
+      "total_percentage": 50,
+      "avg_pct": 25.0
+    },
+    {
+      "player": "BUR Quilindschy Hartman",
+      "team": "BUR",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 4,
+      "total_percentage": 11,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "BUR Zian Flemming",
+      "team": "BUR",
+      "mvp_count": 2,
+      "over_10_pct_matches": 3,
+      "total_votes": 979,
+      "total_percentage": 108,
+      "avg_pct": 36.0
+    },
+    {
+      "player": "CHE Alejandro Garnacho Ferreyra",
+      "team": "CHE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 2774,
+      "total_percentage": 39,
+      "avg_pct": 39.0
+    },
+    {
+      "player": "CHE Cole Palmer",
+      "team": "CHE",
+      "mvp_count": 2,
+      "over_10_pct_matches": 6,
+      "total_votes": 8455,
+      "total_percentage": 175,
+      "avg_pct": 29.17
+    },
+    {
+      "player": "CHE Enzo Fernández",
+      "team": "CHE",
+      "mvp_count": 4,
+      "over_10_pct_matches": 10,
+      "total_votes": 17259,
+      "total_percentage": 313,
+      "avg_pct": 31.3
+    },
+    {
+      "player": "CHE Estêvão Almeida de Oliveira Gonçalves",
+      "team": "CHE",
+      "mvp_count": 2,
+      "over_10_pct_matches": 3,
+      "total_votes": 4668,
+      "total_percentage": 87,
+      "avg_pct": 29.0
+    },
+    {
+      "player": "CHE Josh Acheampong",
+      "team": "CHE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 684,
+      "total_percentage": 20,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "CHE João Pedro Junqueira de Jesus",
+      "team": "CHE",
+      "mvp_count": 8,
+      "over_10_pct_matches": 16,
+      "total_votes": 47404,
+      "total_percentage": 688,
+      "avg_pct": 43.0
+    },
+    {
+      "player": "CHE Malo Gusto",
+      "team": "CHE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 4152,
+      "total_percentage": 46,
+      "avg_pct": 46.0
+    },
+    {
+      "player": "CHE Marc Cucurella Saseta",
+      "team": "CHE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 4,
+      "total_votes": 2645,
+      "total_percentage": 61,
+      "avg_pct": 15.25
+    },
+    {
+      "player": "CHE Moisés Caicedo Corozo",
+      "team": "CHE",
+      "mvp_count": 2,
+      "over_10_pct_matches": 4,
+      "total_votes": 7566,
+      "total_percentage": 141,
+      "avg_pct": 35.25
+    },
+    {
+      "player": "CHE Pedro Lomba Neto",
+      "team": "CHE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 4633,
+      "total_percentage": 87,
+      "avg_pct": 29.0
+    },
+    {
+      "player": "CHE Reece James",
+      "team": "CHE",
+      "mvp_count": 2,
+      "over_10_pct_matches": 6,
+      "total_votes": 11410,
+      "total_percentage": 143,
+      "avg_pct": 23.83
+    },
+    {
+      "player": "CHE Robert Lynch Sánchez",
+      "team": "CHE",
+      "mvp_count": 3,
+      "over_10_pct_matches": 4,
+      "total_votes": 3997,
+      "total_percentage": 109,
+      "avg_pct": 27.25
+    },
+    {
+      "player": "CHE Trevoh Chalobah",
+      "team": "CHE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 4,
+      "total_votes": 5314,
+      "total_percentage": 73,
+      "avg_pct": 18.25
+    },
+    {
+      "player": "CRY Adam Wharton",
+      "team": "CRY",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 326,
+      "total_percentage": 21,
+      "avg_pct": 10.5
+    },
+    {
+      "player": "CRY Chris Richards",
+      "team": "CRY",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 298,
+      "total_percentage": 25,
+      "avg_pct": 12.5
+    },
+    {
+      "player": "CRY Daniel Muñoz Mejía",
+      "team": "CRY",
+      "mvp_count": 2,
+      "over_10_pct_matches": 10,
+      "total_votes": 8899,
+      "total_percentage": 243,
+      "avg_pct": 24.3
+    },
+    {
+      "player": "CRY Dean Henderson",
+      "team": "CRY",
+      "mvp_count": 3,
+      "over_10_pct_matches": 7,
+      "total_votes": 2919,
+      "total_percentage": 141,
+      "avg_pct": 20.14
+    },
+    {
+      "player": "CRY Eddie Nketiah",
+      "team": "CRY",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1139,
+      "total_percentage": 21,
+      "avg_pct": 21.0
+    },
+    {
+      "player": "CRY Evann Guessand",
+      "team": "CRY",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 308,
+      "total_percentage": 13,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "CRY Ismaïla Sarr",
+      "team": "CRY",
+      "mvp_count": 3,
+      "over_10_pct_matches": 7,
+      "total_votes": 5022,
+      "total_percentage": 226,
+      "avg_pct": 32.29
+    },
+    {
+      "player": "CRY Jaydee Canvot",
+      "team": "CRY",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 142,
+      "total_percentage": 11,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "CRY Jean-Philippe Mateta",
+      "team": "CRY",
+      "mvp_count": 4,
+      "over_10_pct_matches": 8,
+      "total_votes": 11087,
+      "total_percentage": 305,
+      "avg_pct": 38.12
+    },
+    {
+      "player": "CRY Jørgen Strand Larsen",
+      "team": "CRY",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 894,
+      "total_percentage": 65,
+      "avg_pct": 32.5
+    },
+    {
+      "player": "CRY Marc Guéhi",
+      "team": "CRY",
+      "mvp_count": 6,
+      "over_10_pct_matches": 10,
+      "total_votes": 16406,
+      "total_percentage": 405,
+      "avg_pct": 40.5
+    },
+    {
+      "player": "CRY Maxence Lacroix",
+      "team": "CRY",
+      "mvp_count": 1,
+      "over_10_pct_matches": 6,
+      "total_votes": 1873,
+      "total_percentage": 103,
+      "avg_pct": 17.17
+    },
+    {
+      "player": "CRY Tyrick Mitchell",
+      "team": "CRY",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 219,
+      "total_percentage": 21,
+      "avg_pct": 21.0
+    },
+    {
+      "player": "EVE Idrissa Gana Gueye",
+      "team": "EVE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 292,
+      "total_percentage": 16,
+      "avg_pct": 16.0
+    },
+    {
+      "player": "EVE Iliman Ndiaye",
+      "team": "EVE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 6,
+      "total_votes": 4474,
+      "total_percentage": 136,
+      "avg_pct": 22.67
+    },
+    {
+      "player": "EVE Jack Grealish",
+      "team": "EVE",
+      "mvp_count": 4,
+      "over_10_pct_matches": 6,
+      "total_votes": 9236,
+      "total_percentage": 229,
+      "avg_pct": 38.17
+    },
+    {
+      "player": "EVE James Garner",
+      "team": "EVE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 7,
+      "total_votes": 3990,
+      "total_percentage": 119,
+      "avg_pct": 17.0
+    },
+    {
+      "player": "EVE James Tarkowski",
+      "team": "EVE",
+      "mvp_count": 6,
+      "over_10_pct_matches": 10,
+      "total_votes": 9843,
+      "total_percentage": 294,
+      "avg_pct": 29.4
+    },
+    {
+      "player": "EVE Jordan Pickford",
+      "team": "EVE",
+      "mvp_count": 2,
+      "over_10_pct_matches": 11,
+      "total_votes": 9735,
+      "total_percentage": 309,
+      "avg_pct": 28.09
+    },
+    {
+      "player": "EVE Kiernan Dewsbury-Hall",
+      "team": "EVE",
+      "mvp_count": 2,
+      "over_10_pct_matches": 10,
+      "total_votes": 8559,
+      "total_percentage": 268,
+      "avg_pct": 26.8
+    },
+    {
+      "player": "EVE Michael Keane",
+      "team": "EVE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 1481,
+      "total_percentage": 54,
+      "avg_pct": 27.0
+    },
+    {
+      "player": "EVE Norberto Bercique Gomes Betuncal",
+      "team": "EVE",
+      "mvp_count": 2,
+      "over_10_pct_matches": 3,
+      "total_votes": 2906,
+      "total_percentage": 91,
+      "avg_pct": 30.33
+    },
+    {
+      "player": "EVE Thierno Barry",
+      "team": "EVE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 4,
+      "total_votes": 3019,
+      "total_percentage": 79,
+      "avg_pct": 19.75
+    },
+    {
+      "player": "FUL Alex Iwobi",
+      "team": "FUL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 5,
+      "total_votes": 2065,
+      "total_percentage": 118,
+      "avg_pct": 23.6
+    },
+    {
+      "player": "FUL Antonee Robinson",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 220,
+      "total_percentage": 32,
+      "avg_pct": 32.0
+    },
+    {
+      "player": "FUL Bernd Leno",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 6,
+      "total_votes": 1589,
+      "total_percentage": 95,
+      "avg_pct": 15.83
+    },
+    {
+      "player": "FUL Calvin Bassey",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 550,
+      "total_percentage": 44,
+      "avg_pct": 14.67
+    },
+    {
+      "player": "FUL Emile Smith Rowe",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 447,
+      "total_percentage": 20,
+      "avg_pct": 20.0
+    },
+    {
+      "player": "FUL Harrison Reed",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1786,
+      "total_percentage": 20,
+      "avg_pct": 20.0
+    },
+    {
+      "player": "FUL Harry Wilson",
+      "team": "FUL",
+      "mvp_count": 7,
+      "over_10_pct_matches": 10,
+      "total_votes": 26468,
+      "total_percentage": 582,
+      "avg_pct": 58.2
+    },
+    {
+      "player": "FUL Issa Diop",
+      "team": "FUL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 372,
+      "total_percentage": 37,
+      "avg_pct": 37.0
+    },
+    {
+      "player": "FUL Joachim Andersen",
+      "team": "FUL",
+      "mvp_count": 2,
+      "over_10_pct_matches": 6,
+      "total_votes": 2644,
+      "total_percentage": 157,
+      "avg_pct": 26.17
+    },
+    {
+      "player": "FUL Josh King",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 563,
+      "total_percentage": 13,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "FUL Kenny Tete",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 696,
+      "total_percentage": 29,
+      "avg_pct": 14.5
+    },
+    {
+      "player": "FUL Raúl Jiménez Rodríguez",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 2135,
+      "total_percentage": 81,
+      "avg_pct": 27.0
+    },
+    {
+      "player": "FUL Rodrigo Muniz Carvalho",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 15,
+      "total_percentage": 30,
+      "avg_pct": 30.0
+    },
+    {
+      "player": "FUL Ryan Sessegnon",
+      "team": "FUL",
+      "mvp_count": 2,
+      "over_10_pct_matches": 2,
+      "total_votes": 1354,
+      "total_percentage": 86,
+      "avg_pct": 43.0
+    },
+    {
+      "player": "FUL Samuel Chukwueze",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1807,
+      "total_percentage": 14,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "FUL Tom Cairney",
+      "team": "FUL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 565,
+      "total_percentage": 29,
+      "avg_pct": 14.5
+    },
+    {
+      "player": "LEE Anton Stach",
+      "team": "LEE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 6,
+      "total_votes": 2369,
+      "total_percentage": 124,
+      "avg_pct": 20.67
+    },
+    {
+      "player": "LEE Brenden Aaronson",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1595,
+      "total_percentage": 27,
+      "avg_pct": 13.5
+    },
+    {
+      "player": "LEE Dominic Calvert-Lewin",
+      "team": "LEE",
+      "mvp_count": 9,
+      "over_10_pct_matches": 10,
+      "total_votes": 14845,
+      "total_percentage": 502,
+      "avg_pct": 50.2
+    },
+    {
+      "player": "LEE Ethan Ampadu",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 256,
+      "total_percentage": 15,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "LEE Gabriel Gudmundsson",
+      "team": "LEE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 223,
+      "total_percentage": 39,
+      "avg_pct": 19.5
+    },
+    {
+      "player": "LEE Ilia Gruev",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 509,
+      "total_percentage": 18,
+      "avg_pct": 18.0
+    },
+    {
+      "player": "LEE James Justin",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 757,
+      "total_percentage": 31,
+      "avg_pct": 15.5
+    },
+    {
+      "player": "LEE Joe Rodon",
+      "team": "LEE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 1281,
+      "total_percentage": 73,
+      "avg_pct": 36.5
+    },
+    {
+      "player": "LEE Karl Darlow",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 797,
+      "total_percentage": 28,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "LEE Lucas Estella Perri",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1012,
+      "total_percentage": 31,
+      "avg_pct": 15.5
+    },
+    {
+      "player": "LEE Lukas Nmecha",
+      "team": "LEE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 630,
+      "total_percentage": 37,
+      "avg_pct": 37.0
+    },
+    {
+      "player": "LEE Noah Okafor",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 3210,
+      "total_percentage": 88,
+      "avg_pct": 29.33
+    },
+    {
+      "player": "LEE Pascal Struijk",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 366,
+      "total_percentage": 21,
+      "avg_pct": 10.5
+    },
+    {
+      "player": "LEE Sean Longstaff",
+      "team": "LEE",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 437,
+      "total_percentage": 61,
+      "avg_pct": 30.5
+    },
+    {
+      "player": "LEE Tanaka Ao",
+      "team": "LEE",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1387,
+      "total_percentage": 31,
+      "avg_pct": 15.5
+    },
+    {
+      "player": "LIV Alexander Isak",
+      "team": "LIV",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 2261,
+      "total_percentage": 37,
+      "avg_pct": 18.5
+    },
+    {
+      "player": "LIV Alexis Mac Allister",
+      "team": "LIV",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 3677,
+      "total_percentage": 67,
+      "avg_pct": 33.5
+    },
+    {
+      "player": "LIV Alisson Becker",
+      "team": "LIV",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 3631,
+      "total_percentage": 39,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "LIV Andrew Robertson",
+      "team": "LIV",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 751,
+      "total_percentage": 15,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "LIV Cody Gakpo",
+      "team": "LIV",
+      "mvp_count": 1,
+      "over_10_pct_matches": 4,
+      "total_votes": 6670,
+      "total_percentage": 94,
+      "avg_pct": 23.5
+    },
+    {
+      "player": "LIV Dominik Szoboszlai",
+      "team": "LIV",
+      "mvp_count": 3,
+      "over_10_pct_matches": 13,
+      "total_votes": 16029,
+      "total_percentage": 335,
+      "avg_pct": 25.77
+    },
+    {
+      "player": "LIV Florian Wirtz",
+      "team": "LIV",
+      "mvp_count": 5,
+      "over_10_pct_matches": 7,
+      "total_votes": 21925,
+      "total_percentage": 288,
+      "avg_pct": 41.14
+    },
+    {
+      "player": "LIV Hugo Ekitiké",
+      "team": "LIV",
+      "mvp_count": 7,
+      "over_10_pct_matches": 9,
+      "total_votes": 33757,
+      "total_percentage": 389,
+      "avg_pct": 43.22
+    },
+    {
+      "player": "LIV Ibrahima Konaté",
+      "team": "LIV",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 3847,
+      "total_percentage": 48,
+      "avg_pct": 16.0
+    },
+    {
+      "player": "LIV Jeremie Frimpong",
+      "team": "LIV",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 1824,
+      "total_percentage": 28,
+      "avg_pct": 28.0
+    },
+    {
+      "player": "LIV Joe Gomez",
+      "team": "LIV",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 906,
+      "total_percentage": 13,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "LIV Milos Kerkez",
+      "team": "LIV",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 129,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "LIV Mohamed Salah",
+      "team": "LIV",
+      "mvp_count": 5,
+      "over_10_pct_matches": 11,
+      "total_votes": 18151,
+      "total_percentage": 356,
+      "avg_pct": 32.36
+    },
+    {
+      "player": "LIV Rio Ngumoha",
+      "team": "LIV",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 4698,
+      "total_percentage": 90,
+      "avg_pct": 30.0
+    },
+    {
+      "player": "LIV Ryan Gravenberch",
+      "team": "LIV",
+      "mvp_count": 0,
+      "over_10_pct_matches": 4,
+      "total_votes": 7458,
+      "total_percentage": 100,
+      "avg_pct": 25.0
+    },
+    {
+      "player": "LIV Virgil van Dijk",
+      "team": "LIV",
+      "mvp_count": 2,
+      "over_10_pct_matches": 9,
+      "total_votes": 15235,
+      "total_percentage": 263,
+      "avg_pct": 29.22
+    },
+    {
+      "player": "MCI Antoine Semenyo",
+      "team": "MCI",
+      "mvp_count": 4,
+      "over_10_pct_matches": 6,
+      "total_votes": 21598,
+      "total_percentage": 310,
+      "avg_pct": 51.67
+    },
+    {
+      "player": "MCI Bernardo Mota Veiga de Carvalho e Silva",
+      "team": "MCI",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 524,
+      "total_percentage": 19,
+      "avg_pct": 19.0
+    },
+    {
+      "player": "MCI Erling Haaland",
+      "team": "MCI",
+      "mvp_count": 16,
+      "over_10_pct_matches": 21,
+      "total_votes": 98182,
+      "total_percentage": 1263,
+      "avg_pct": 60.14
+    },
+    {
+      "player": "MCI Gianluigi Donnarumma",
+      "team": "MCI",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 1769,
+      "total_percentage": 39,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "MCI Joško Gvardiol",
+      "team": "MCI",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1711,
+      "total_percentage": 22,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "MCI Jérémy Doku",
+      "team": "MCI",
+      "mvp_count": 2,
+      "over_10_pct_matches": 4,
+      "total_votes": 11046,
+      "total_percentage": 153,
+      "avg_pct": 38.25
+    },
+    {
+      "player": "MCI Marc Guéhi",
+      "team": "MCI",
+      "mvp_count": 2,
+      "over_10_pct_matches": 5,
+      "total_votes": 8557,
+      "total_percentage": 120,
+      "avg_pct": 24.0
+    },
+    {
+      "player": "MCI Matheus Nunes",
+      "team": "MCI",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 850,
+      "total_percentage": 13,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "MCI Nico O'Reilly",
+      "team": "MCI",
+      "mvp_count": 1,
+      "over_10_pct_matches": 4,
+      "total_votes": 8667,
+      "total_percentage": 120,
+      "avg_pct": 30.0
+    },
+    {
+      "player": "MCI Omar Marmoush",
+      "team": "MCI",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1973,
+      "total_percentage": 29,
+      "avg_pct": 29.0
+    },
+    {
+      "player": "MCI Phil Foden",
+      "team": "MCI",
+      "mvp_count": 2,
+      "over_10_pct_matches": 5,
+      "total_votes": 16280,
+      "total_percentage": 212,
+      "avg_pct": 42.4
+    },
+    {
+      "player": "MCI Rayan Cherki",
+      "team": "MCI",
+      "mvp_count": 2,
+      "over_10_pct_matches": 7,
+      "total_votes": 15965,
+      "total_percentage": 194,
+      "avg_pct": 27.71
+    },
+    {
+      "player": "MCI Tijjani Reijnders",
+      "team": "MCI",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 2669,
+      "total_percentage": 81,
+      "avg_pct": 27.0
+    },
+    {
+      "player": "MUN Amad Diallo",
+      "team": "MUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1785,
+      "total_percentage": 22,
+      "avg_pct": 22.0
+    },
+    {
+      "player": "MUN Ayden Heaven",
+      "team": "MUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1813,
+      "total_percentage": 32,
+      "avg_pct": 16.0
+    },
+    {
+      "player": "MUN Benjamin Sesko",
+      "team": "MUN",
+      "mvp_count": 3,
+      "over_10_pct_matches": 5,
+      "total_votes": 14858,
+      "total_percentage": 200,
+      "avg_pct": 40.0
+    },
+    {
+      "player": "MUN Bruno Borges Fernandes",
+      "team": "MUN",
+      "mvp_count": 16,
+      "over_10_pct_matches": 23,
+      "total_votes": 125742,
+      "total_percentage": 1180,
+      "avg_pct": 51.3
+    },
+    {
+      "player": "MUN Bryan Mbeumo",
+      "team": "MUN",
+      "mvp_count": 4,
+      "over_10_pct_matches": 10,
+      "total_votes": 30645,
+      "total_percentage": 335,
+      "avg_pct": 33.5
+    },
+    {
+      "player": "MUN Carlos Henrique Casimiro",
+      "team": "MUN",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 9596,
+      "total_percentage": 85,
+      "avg_pct": 28.33
+    },
+    {
+      "player": "MUN Diogo Dalot Teixeira",
+      "team": "MUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1700,
+      "total_percentage": 28,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "MUN Harry Maguire",
+      "team": "MUN",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 4494,
+      "total_percentage": 42,
+      "avg_pct": 21.0
+    },
+    {
+      "player": "MUN Joshua Zirkzee",
+      "team": "MUN",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 2445,
+      "total_percentage": 45,
+      "avg_pct": 22.5
+    },
+    {
+      "player": "MUN Kobbie Mainoo",
+      "team": "MUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 4378,
+      "total_percentage": 36,
+      "avg_pct": 36.0
+    },
+    {
+      "player": "MUN Leny Yoro",
+      "team": "MUN",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 651,
+      "total_percentage": 30,
+      "avg_pct": 30.0
+    },
+    {
+      "player": "MUN Mason Mount",
+      "team": "MUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1487,
+      "total_percentage": 26,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "MUN Matheus Santos Carneiro da Cunha",
+      "team": "MUN",
+      "mvp_count": 2,
+      "over_10_pct_matches": 4,
+      "total_votes": 12191,
+      "total_percentage": 146,
+      "avg_pct": 36.5
+    },
+    {
+      "player": "MUN Matthijs de Ligt",
+      "team": "MUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1696,
+      "total_percentage": 31,
+      "avg_pct": 15.5
+    },
+    {
+      "player": "MUN Patrick Dorgu",
+      "team": "MUN",
+      "mvp_count": 2,
+      "over_10_pct_matches": 4,
+      "total_votes": 15174,
+      "total_percentage": 145,
+      "avg_pct": 36.25
+    },
+    {
+      "player": "MUN Senne Lammens",
+      "team": "MUN",
+      "mvp_count": 2,
+      "over_10_pct_matches": 5,
+      "total_votes": 9940,
+      "total_percentage": 132,
+      "avg_pct": 26.4
+    },
+    {
+      "player": "NEW Aaron Ramsdale",
+      "team": "NEW",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 602,
+      "total_percentage": 12,
+      "avg_pct": 12.0
+    },
+    {
+      "player": "NEW Anthony Gordon",
+      "team": "NEW",
+      "mvp_count": 2,
+      "over_10_pct_matches": 2,
+      "total_votes": 2777,
+      "total_percentage": 96,
+      "avg_pct": 48.0
+    },
+    {
+      "player": "NEW Bruno Guimarães Rodriguez Moura",
+      "team": "NEW",
+      "mvp_count": 6,
+      "over_10_pct_matches": 11,
+      "total_votes": 19874,
+      "total_percentage": 455,
+      "avg_pct": 41.36
+    },
+    {
+      "player": "NEW Dan Burn",
+      "team": "NEW",
+      "mvp_count": 0,
+      "over_10_pct_matches": 5,
+      "total_votes": 1857,
+      "total_percentage": 77,
+      "avg_pct": 15.4
+    },
+    {
+      "player": "NEW Harvey Barnes",
+      "team": "NEW",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 4311,
+      "total_percentage": 109,
+      "avg_pct": 36.33
+    },
+    {
+      "player": "NEW Jacob Murphy",
+      "team": "NEW",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 433,
+      "total_percentage": 23,
+      "avg_pct": 11.5
+    },
+    {
+      "player": "NEW Lewis Hall",
+      "team": "NEW",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1243,
+      "total_percentage": 29,
+      "avg_pct": 14.5
+    },
+    {
+      "player": "NEW Lewis Miley",
+      "team": "NEW",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 365,
+      "total_percentage": 12,
+      "avg_pct": 12.0
+    },
+    {
+      "player": "NEW Malick Thiaw",
+      "team": "NEW",
+      "mvp_count": 2,
+      "over_10_pct_matches": 3,
+      "total_votes": 4831,
+      "total_percentage": 110,
+      "avg_pct": 36.67
+    },
+    {
+      "player": "NEW Nick Pope",
+      "team": "NEW",
+      "mvp_count": 1,
+      "over_10_pct_matches": 5,
+      "total_votes": 2003,
+      "total_percentage": 85,
+      "avg_pct": 17.0
+    },
+    {
+      "player": "NEW Nick Woltemade",
+      "team": "NEW",
+      "mvp_count": 3,
+      "over_10_pct_matches": 6,
+      "total_votes": 8393,
+      "total_percentage": 214,
+      "avg_pct": 35.67
+    },
+    {
+      "player": "NEW Sandro Tonali",
+      "team": "NEW",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 309,
+      "total_percentage": 11,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "NEW Sven Botman",
+      "team": "NEW",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 153,
+      "total_percentage": 12,
+      "avg_pct": 12.0
+    },
+    {
+      "player": "NEW Tino Livramento",
+      "team": "NEW",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 471,
+      "total_percentage": 14,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "NEW William Osula",
+      "team": "NEW",
+      "mvp_count": 2,
+      "over_10_pct_matches": 4,
+      "total_votes": 2534,
+      "total_percentage": 134,
+      "avg_pct": 33.5
+    },
+    {
+      "player": "NFO Callum Hudson-Odoi",
+      "team": "NFO",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 2346,
+      "total_percentage": 83,
+      "avg_pct": 41.5
+    },
+    {
+      "player": "NFO Chris Wood",
+      "team": "NFO",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 62,
+      "total_percentage": 70,
+      "avg_pct": 70.0
+    },
+    {
+      "player": "NFO Elliot Anderson",
+      "team": "NFO",
+      "mvp_count": 1,
+      "over_10_pct_matches": 10,
+      "total_votes": 4834,
+      "total_percentage": 206,
+      "avg_pct": 20.6
+    },
+    {
+      "player": "NFO Ibrahim Sangaré",
+      "team": "NFO",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 495,
+      "total_percentage": 15,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "NFO Igor Jesus Maciel da Cruz",
+      "team": "NFO",
+      "mvp_count": 2,
+      "over_10_pct_matches": 3,
+      "total_votes": 2284,
+      "total_percentage": 105,
+      "avg_pct": 35.0
+    },
+    {
+      "player": "NFO Matz Sels",
+      "team": "NFO",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1314,
+      "total_percentage": 34,
+      "avg_pct": 17.0
+    },
+    {
+      "player": "NFO Morgan Gibbs-White",
+      "team": "NFO",
+      "mvp_count": 7,
+      "over_10_pct_matches": 11,
+      "total_votes": 12484,
+      "total_percentage": 458,
+      "avg_pct": 41.64
+    },
+    {
+      "player": "NFO Murillo Costa dos Santos",
+      "team": "NFO",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 1075,
+      "total_percentage": 38,
+      "avg_pct": 38.0
+    },
+    {
+      "player": "NFO Neco Williams",
+      "team": "NFO",
+      "mvp_count": 2,
+      "over_10_pct_matches": 5,
+      "total_votes": 2447,
+      "total_percentage": 133,
+      "avg_pct": 26.6
+    },
+    {
+      "player": "NFO Nicolás Domínguez",
+      "team": "NFO",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 309,
+      "total_percentage": 11,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "NFO Nikola Milenković",
+      "team": "NFO",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 127,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "NFO Ola Aina",
+      "team": "NFO",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 541,
+      "total_percentage": 30,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "NFO Taiwo Awoniyi",
+      "team": "NFO",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 1227,
+      "total_percentage": 48,
+      "avg_pct": 24.0
+    },
+    {
+      "player": "SUN Brian Brobbey",
+      "team": "SUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 5,
+      "total_votes": 2827,
+      "total_percentage": 106,
+      "avg_pct": 21.2
+    },
+    {
+      "player": "SUN Chemsdine Talbi",
+      "team": "SUN",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 1842,
+      "total_percentage": 44,
+      "avg_pct": 22.0
+    },
+    {
+      "player": "SUN Daniel Ballard",
+      "team": "SUN",
+      "mvp_count": 1,
+      "over_10_pct_matches": 5,
+      "total_votes": 3476,
+      "total_percentage": 126,
+      "avg_pct": 25.2
+    },
+    {
+      "player": "SUN Eliezer Mayenda Dossou",
+      "team": "SUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 183,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "SUN Enzo Le Fée",
+      "team": "SUN",
+      "mvp_count": 3,
+      "over_10_pct_matches": 5,
+      "total_votes": 1967,
+      "total_percentage": 135,
+      "avg_pct": 27.0
+    },
+    {
+      "player": "SUN Granit Xhaka",
+      "team": "SUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 10,
+      "total_votes": 4680,
+      "total_percentage": 178,
+      "avg_pct": 17.8
+    },
+    {
+      "player": "SUN Habib Diarra",
+      "team": "SUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 965,
+      "total_percentage": 37,
+      "avg_pct": 18.5
+    },
+    {
+      "player": "SUN Melker Ellborg",
+      "team": "SUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 207,
+      "total_percentage": 13,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "SUN Nordi Mukiele",
+      "team": "SUN",
+      "mvp_count": 5,
+      "over_10_pct_matches": 13,
+      "total_votes": 10409,
+      "total_percentage": 382,
+      "avg_pct": 29.38
+    },
+    {
+      "player": "SUN Omar Alderete",
+      "team": "SUN",
+      "mvp_count": 2,
+      "over_10_pct_matches": 5,
+      "total_votes": 1798,
+      "total_percentage": 95,
+      "avg_pct": 19.0
+    },
+    {
+      "player": "SUN Reinildo Mandava",
+      "team": "SUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 84,
+      "total_percentage": 13,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "SUN Robin Roefs",
+      "team": "SUN",
+      "mvp_count": 2,
+      "over_10_pct_matches": 14,
+      "total_votes": 7005,
+      "total_percentage": 254,
+      "avg_pct": 18.14
+    },
+    {
+      "player": "SUN Trai Hume",
+      "team": "SUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 179,
+      "total_percentage": 14,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "SUN Wilson Isidor",
+      "team": "SUN",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 1212,
+      "total_percentage": 58,
+      "avg_pct": 19.33
+    },
+    {
+      "player": "TOT Antonín Kinský",
+      "team": "TOT",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 744,
+      "total_percentage": 28,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "TOT Archie Gray",
+      "team": "TOT",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 1086,
+      "total_percentage": 27,
+      "avg_pct": 27.0
+    },
+    {
+      "player": "TOT Brennan Johnson",
+      "team": "TOT",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 626,
+      "total_percentage": 15,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "TOT Conor Gallagher",
+      "team": "TOT",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 906,
+      "total_percentage": 47,
+      "avg_pct": 47.0
+    },
+    {
+      "player": "TOT Cristian Romero",
+      "team": "TOT",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 3049,
+      "total_percentage": 64,
+      "avg_pct": 32.0
+    },
+    {
+      "player": "TOT Dominic Solanke-Mitchell",
+      "team": "TOT",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 3525,
+      "total_percentage": 40,
+      "avg_pct": 40.0
+    },
+    {
+      "player": "TOT Guglielmo Vicario",
+      "team": "TOT",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 317,
+      "total_percentage": 18,
+      "avg_pct": 18.0
+    },
+    {
+      "player": "TOT João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
+      "team": "TOT",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 2395,
+      "total_percentage": 106,
+      "avg_pct": 35.33
+    },
+    {
+      "player": "TOT João Palhinha",
+      "team": "TOT",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 1344,
+      "total_percentage": 34,
+      "avg_pct": 34.0
+    },
+    {
+      "player": "TOT Lucas Bergvall",
+      "team": "TOT",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 407,
+      "total_percentage": 17,
+      "avg_pct": 17.0
+    },
+    {
+      "player": "TOT Mathys Tel",
+      "team": "TOT",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 302,
+      "total_percentage": 12,
+      "avg_pct": 12.0
+    },
+    {
+      "player": "TOT Micky van de Ven",
+      "team": "TOT",
+      "mvp_count": 7,
+      "over_10_pct_matches": 12,
+      "total_votes": 13562,
+      "total_percentage": 409,
+      "avg_pct": 34.08
+    },
+    {
+      "player": "TOT Mohammed Kudus",
+      "team": "TOT",
+      "mvp_count": 4,
+      "over_10_pct_matches": 4,
+      "total_votes": 9123,
+      "total_percentage": 216,
+      "avg_pct": 54.0
+    },
+    {
+      "player": "TOT Pedro Porro Sauceda",
+      "team": "TOT",
+      "mvp_count": 1,
+      "over_10_pct_matches": 6,
+      "total_votes": 2526,
+      "total_percentage": 105,
+      "avg_pct": 17.5
+    },
+    {
+      "player": "TOT Richarlison de Andrade",
+      "team": "TOT",
+      "mvp_count": 0,
+      "over_10_pct_matches": 7,
+      "total_votes": 4142,
+      "total_percentage": 151,
+      "avg_pct": 21.57
+    },
+    {
+      "player": "TOT Xavi Simons",
+      "team": "TOT",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 2877,
+      "total_percentage": 91,
+      "avg_pct": 45.5
+    },
+    {
+      "player": "WHU Aaron Wan-Bissaka",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 886,
+      "total_percentage": 28,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "WHU Alphonse Areola",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 242,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    },
+    {
+      "player": "WHU Axel Disasi",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 157,
+      "total_percentage": 13,
+      "avg_pct": 13.0
+    },
+    {
+      "player": "WHU Callum Wilson",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 3,
+      "total_votes": 1280,
+      "total_percentage": 68,
+      "avg_pct": 22.67
+    },
+    {
+      "player": "WHU Crysencio Summerville",
+      "team": "WHU",
+      "mvp_count": 3,
+      "over_10_pct_matches": 4,
+      "total_votes": 4647,
+      "total_percentage": 175,
+      "avg_pct": 43.75
+    },
+    {
+      "player": "WHU El Hadji Malick Diouf",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 53,
+      "total_percentage": 15,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "WHU Freddie Potts",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 337,
+      "total_percentage": 15,
+      "avg_pct": 15.0
+    },
+    {
+      "player": "WHU Jarrod Bowen",
+      "team": "WHU",
+      "mvp_count": 8,
+      "over_10_pct_matches": 15,
+      "total_votes": 13541,
+      "total_percentage": 524,
+      "avg_pct": 34.93
+    },
+    {
+      "player": "WHU Konstantinos Mavropanos",
+      "team": "WHU",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 2301,
+      "total_percentage": 96,
+      "avg_pct": 32.0
+    },
+    {
+      "player": "WHU Lucas Tolentino Coelho de Lima",
+      "team": "WHU",
+      "mvp_count": 1,
+      "over_10_pct_matches": 3,
+      "total_votes": 1717,
+      "total_percentage": 82,
+      "avg_pct": 27.33
+    },
+    {
+      "player": "WHU Mads Hermansen",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 308,
+      "total_percentage": 11,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "WHU Mateus Gonçalo Espanha Fernandes",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 361,
+      "total_percentage": 11,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "WHU Soungoutou Magassa",
+      "team": "WHU",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 948,
+      "total_percentage": 17,
+      "avg_pct": 17.0
+    },
+    {
+      "player": "WHU Tomáš Souček",
+      "team": "WHU",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 1545,
+      "total_percentage": 46,
+      "avg_pct": 23.0
+    },
+    {
+      "player": "WOL André Trindade da Costa Neto",
+      "team": "WOL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 1,
+      "total_votes": 1368,
+      "total_percentage": 34,
+      "avg_pct": 34.0
+    },
+    {
+      "player": "WOL Hugo Bueno López",
+      "team": "WOL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 2,
+      "total_votes": 1117,
+      "total_percentage": 28,
+      "avg_pct": 14.0
+    },
+    {
+      "player": "WOL Jhon Arias",
+      "team": "WOL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 241,
+      "total_percentage": 12,
+      "avg_pct": 12.0
+    },
+    {
+      "player": "WOL José Malheiro de Sá",
+      "team": "WOL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 5,
+      "total_votes": 3428,
+      "total_percentage": 116,
+      "avg_pct": 23.2
+    },
+    {
+      "player": "WOL João Victor Gomes da Silva",
+      "team": "WOL",
+      "mvp_count": 1,
+      "over_10_pct_matches": 2,
+      "total_votes": 1311,
+      "total_percentage": 61,
+      "avg_pct": 30.5
+    },
+    {
+      "player": "WOL Jørgen Strand Larsen",
+      "team": "WOL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 4,
+      "total_percentage": 11,
+      "avg_pct": 11.0
+    },
+    {
+      "player": "WOL Ladislav Krejcí",
+      "team": "WOL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 528,
+      "total_percentage": 12,
+      "avg_pct": 12.0
+    },
+    {
+      "player": "WOL Mateus Mané",
+      "team": "WOL",
+      "mvp_count": 2,
+      "over_10_pct_matches": 4,
+      "total_votes": 2922,
+      "total_percentage": 148,
+      "avg_pct": 37.0
+    },
+    {
+      "player": "WOL Santiago Ignacio Bueno",
+      "team": "WOL",
+      "mvp_count": 0,
+      "over_10_pct_matches": 1,
+      "total_votes": 178,
+      "total_percentage": 10,
+      "avg_pct": 10.0
+    }
+  ]
+}

@@ -5,27 +5,27 @@
     <string name="tab_matches">Matches</string>
     <string name="tab_data">Data</string>
 
-    <string name="m0_badge">M0 COMPLETE</string>
-    <string name="m0_hero_title">The app shell is ready</string>
-    <string name="m0_hero_body">Compose, Material 3, navigation and the internal build pipeline are in place. Data and dashboard logic land in M1.</string>
-    <string name="m0_hero_footer">Internal build · v0.1.0</string>
+    <string name="m0_badge">M1 DATA LAYER</string>
+    <string name="m0_hero_title">Seed data is ready</string>
+    <string name="m0_hero_body">Both seasons import into local storage on first launch, and player stats match the desktop engine. The Players dashboard lands in M2.</string>
+    <string name="m0_hero_footer">Internal build · v0.2.0</string>
     <string name="m0_plan_title">Next milestones</string>
     <string name="m0_plan_subtitle">What gets built next</string>
 
     <string name="milestone_players_title">Players dashboard</string>
     <string name="milestone_players_body">Season and team filters, MVP suggestion, sortable stats and player comparison.</string>
-    <string name="milestone_players_badge">M1–M2</string>
+    <string name="milestone_players_badge">M2</string>
 
     <string name="milestone_matches_title">Match browser</string>
     <string name="milestone_matches_body">Every match for the selected team, newest first, with the full MOTM vote breakdown.</string>
     <string name="milestone_matches_badge">M3</string>
 
     <string name="milestone_data_title">Data pipeline</string>
-    <string name="milestone_data_body">Seed import, incremental fetch from the CDN and atomic local storage.</string>
+    <string name="milestone_data_body">Incremental CDN fetch, progress, failure reports and reset controls.</string>
     <string name="milestone_data_badge">M4</string>
 
-    <string name="m0_note_title">No data loaded yet</string>
-    <string name="m0_note_body">M0 only sets up the project and UI shell. The 518-match seed snapshot is imported in M1.</string>
+    <string name="m0_note_title">Data engine ready</string>
+    <string name="m0_note_body">NDJSON storage, seed import and parity-tested stats are in place. The interactive dashboard is next.</string>
 
     <string name="placeholder_matches_title">Match browser</string>
     <string name="placeholder_matches_body">Team match cards and full MOTM vote breakdowns will live here.</string>

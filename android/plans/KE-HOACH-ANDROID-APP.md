@@ -1,8 +1,8 @@
 # Kế hoạch Android app — MVP Predictor (nội bộ)
 
 - Ngày lập: 2026-12-09
-- Trạng thái: M0 hoàn tất (2026-12-09); M1 là bước tiếp theo
-- Build M0 đã cài và chạy trên thiết bị `R5GL41MZQ1Z`
+- Trạng thái: M0, M1 hoàn tất (2026-12-09); M2 là bước tiếp theo
+- Build M1 đã cài và chạy trên thiết bị `R5GL41MZQ1Z`; seed import đủ 518 trận
 - Vị trí dự án dự kiến: `android/`
 - Tài liệu tham chiếu: `README.md`, `views/dashboard.py`, `fetch_data.py`, `data_store.py`, `player_stats.py`, `seasons.py`
 
@@ -526,6 +526,7 @@ android/
     PARITY.md                  # bổ sung khi bắt đầu code
   tools/
     sync-desktop-assets.ps1    # copy seed/logo từ project Python
+    generate-parity-fixture.py # sinh fixture/thống kê từ Python
   settings.gradle.kts
   build.gradle.kts
   gradle/
@@ -567,7 +568,7 @@ android/
           components/...
           theme/...
     src/test/
-      java/...                 # unit test, parity test
+      kotlin/...               # unit test, parity test
       resources/...            # fixture JSON
 ```
 
