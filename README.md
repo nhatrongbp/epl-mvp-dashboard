@@ -100,6 +100,12 @@ Only matches where a player had at least 10% of the votes contribute to that pla
 venv\Scripts\streamlit run app.py
 ```
 
+or
+
+```
+.\venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
+```
+
 Opens at `http://localhost:8501`. The top navigation has two pages:
 
 - **Dashboard** (`/`) — data fetch, season selector, team filter, sorting, MVP suggestion, player comparison, and a **Matches** tab listing every match of the selected team in the selected season.

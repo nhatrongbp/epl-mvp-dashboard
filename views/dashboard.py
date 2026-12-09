@@ -31,12 +31,12 @@ def team_logo_data_uri(team):
 
 
 def render_team_logo(team):
-    """Render an inline logo that has its box reserved before painting."""
+    """Render a responsive logo that fills the sidebar logo column."""
     st.markdown(
         f'<div style="display:flex; justify-content:center;">'
         f'<img src="{team_logo_data_uri(team)}" width="200" height="200" '
         f'alt="{team} logo" '
-        f'style="width:200px; max-width:100%; height:auto; aspect-ratio:1/1;">'
+        f'style="width:100%; max-width:100%; height:auto; aspect-ratio:1/1;">'
         f"</div>",
         unsafe_allow_html=True,
     )
@@ -387,8 +387,7 @@ with st.sidebar:
     if selected_team:
         logo_col1, logo_col2, logo_col3 = st.columns([1, 2, 1])
         with logo_col2:
-            with st.container(height=130, border=False):
-                render_team_logo(selected_team)
+            render_team_logo(selected_team)
 
     if not seasons:
         if st.button(

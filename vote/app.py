@@ -28,6 +28,7 @@ import edge  # noqa: E402
 import monitor_presence  # noqa: E402
 import monterosa  # noqa: E402
 import profiles  # noqa: E402
+import scan_animation  # noqa: E402
 import transport  # noqa: E402
 from attack import VoteJob  # noqa: E402
 from state import ToolState  # noqa: E402
@@ -41,6 +42,10 @@ from utils import (  # noqa: E402
 )
 
 TOOL_VERSION = "0.6.0"
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+ASSETS_DIR = BASE_DIR / "assets"
+CURSED_LOGO_PATH = ASSETS_DIR / "logo_cursed.png"
 
 STATUS_LABELS = {
     "open": "🟢 ĐANG MỞ",
@@ -80,6 +85,13 @@ store.sync_monitors()
 def live_view(poll: dict) -> dict:
     poll = copy.deepcopy(poll)
     return discovery.finalise_poll(poll)
+
+
+def render_vote_sidebar_logo() -> None:
+    """Render the cursed MOTM logo at the top of the sidebar."""
+    logo_cols = st.columns([1, 2, 1])
+    with logo_cols[1]:
+        st.image(str(CURSED_LOGO_PATH), width="stretch")
 
 
 def current_status_text(poll: dict) -> str:
@@ -295,15 +307,33 @@ def scan_now() -> dict:
     return result
 
 
+scan_overlay_slot = st.empty()
+
+
+def show_scan_overlay(
+    label: str = scan_animation.DEFAULT_LABEL,
+    size_px: int = scan_animation.DEFAULT_SIZE_PX,
+) -> None:
+    scan_overlay_slot.markdown(
+        scan_animation.scan_loader_html(size_px=size_px, label=label),
+        unsafe_allow_html=True,
+    )
+
+
 if "initial_scan_done" not in st.session_state:
-    with st.spinner("Đang quét danh sách MOTM live/recent…"):
-        try:
-            scan_now()
-        except Exception as exc:  # noqa: BLE001
-            st.session_state["initial_scan_error"] = (
-                f"{type(exc).__name__}: {exc}"
-            )
-        st.session_state["initial_scan_done"] = True
+    show_scan_overlay(
+        size_px=240,
+        label="Đang quét danh sách MOTM live/recent",
+    )
+    try:
+        scan_now()
+    except Exception as exc:  # noqa: BLE001
+        st.session_state["initial_scan_error"] = (
+            f"{type(exc).__name__}: {exc}"
+        )
+    finally:
+        scan_overlay_slot.empty()
+    st.session_state["initial_scan_done"] = True
 
 if not st.session_state.get("selected_poll_key") and store.snapshot_polls():
     open_polls = [
@@ -318,19 +348,22 @@ if not st.session_state.get("selected_poll_key") and store.snapshot_polls():
 
 
 with st.sidebar:
-    st.title("⚽ MOTM QA Lab")
+    render_vote_sidebar_logo()
+    st.title("🗳️ MOTM QA Lab")
     st.caption(f"v{TOOL_VERSION} · công cụ kiểm thử nội bộ")
     st.warning(
         "Tool gửi **vote thật** lên Monterosa. Chỉ chạy khi đã được phép "
         "và ưu tiên poll test/staging."
     )
     if st.button("🔄 Quét lại danh sách", width="stretch"):
-        with st.spinner("Đang quét…"):
-            try:
-                scan_now()
-                st.rerun()
-            except Exception as exc:  # noqa: BLE001
-                st.error(f"Quét lỗi: {exc}")
+        show_scan_overlay()
+        try:
+            scan_now()
+            scan_overlay_slot.empty()
+            st.rerun()
+        except Exception as exc:  # noqa: BLE001
+            scan_overlay_slot.empty()
+            st.error(f"Quét lỗi: {exc}")
     if st.session_state.get("last_scan_message"):
         st.caption(st.session_state["last_scan_message"])
     if st.session_state.get("initial_scan_error"):
@@ -438,7 +471,7 @@ with st.sidebar:
     st.caption(f"UTC: {fmt_utc(now_ts())}")
 
 
-st.title("⚽ MOTM Vote QA Lab")
+st.title("🗳️ MOTM Vote QA Lab")
 st.caption(
     "Theo dõi poll Man of the Match, tái hiện lỗ hổng bơm vote và kiểm "
     "chứng nhanh sau khi backend fix."
