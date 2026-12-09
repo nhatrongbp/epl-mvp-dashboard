@@ -1,8 +1,8 @@
 # Kế hoạch Android app — MVP Predictor (nội bộ)
 
 - Ngày lập: 2026-12-09
-- Trạng thái: M0–M2 hoàn tất (2026-12-09); M3 là bước tiếp theo
-- Build M2 đã cài và chạy trên thiết bị `R5GL41MZQ1Z`; seed import đủ 518 trận
+- Trạng thái: M0–M3 hoàn tất (2026-12-09); M4 là bước tiếp theo
+- Build M3 đã cài và chạy trên thiết bị `R5GL41MZQ1Z`; seed import đủ 518 trận
 - Vị trí dự án dự kiến: `android/`
 - Tài liệu tham chiếu: `README.md`, `views/dashboard.py`, `fetch_data.py`, `data_store.py`, `player_stats.py`, `seasons.py`
 
@@ -447,7 +447,7 @@ Bottom navigation 3 tab:
   - Logo + tên 2 đội.
   - MOTM winner + %.
 - Tap card → Match Detail.
-- Pull-to-refresh để fetch trận mới.
+- Pull-to-refresh để fetch trận mới (làm ở M4 cùng FetchManager).
 - Empty state nếu chưa có trận.
 
 ### 8.4 Match Detail

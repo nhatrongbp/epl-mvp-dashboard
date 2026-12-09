@@ -66,6 +66,9 @@ For every valid MOTM match:
 - Home/Away is decided by `teamA`.
 - Total votes is the sum of every player's votes.
 - Winner is `mvp_index` when it is in range; otherwise there is no winner.
+- The match detail list is sorted by votes descending (then stored index) for
+  mobile readability. Team assignment and the winner still come from the
+  original stored index, never from the display order.
 
 ## Parity fixture
 

@@ -53,13 +53,46 @@
     <string name="players_error_body">Your saved matches are still on the device. Try again.</string>
     <string name="players_retry">Retry</string>
 
-    <string name="placeholder_matches_title">Match browser</string>
-    <string name="placeholder_matches_body">Team match cards and full MOTM vote breakdowns will live here.</string>
+    <string name="matches_loading">Loading matches…</string>
+    <string name="matches_home">Home</string>
+    <string name="matches_away">Away</string>
+    <string name="matches_card_motm">MOTM: %1$s</string>
+    <string name="matches_card_no_motm">MOTM: —</string>
+    <string name="matches_change_team">Change team</string>
+    <string name="matches_unknown_team">Unknown team</string>
+    <string name="matches_no_matches_title">No matches for %1$s</string>
+    <string name="matches_no_matches_body">No valid MOTM matches in %1$s yet. Change team or fetch new data.</string>
+    <string name="matches_error_title">Couldn’t load matches</string>
+    <string name="matches_error_body">Your saved matches are still on the device. Try again.</string>
+    <string name="matches_retry">Retry</string>
+
+    <string name="matches_detail_title">Match detail</string>
+    <string name="matches_detail_back">Back to matches</string>
+    <string name="matches_detail_loading">Loading match…</string>
+    <string name="matches_detail_error_title">Couldn’t load match</string>
+    <string name="matches_detail_error_body">The saved match data couldn’t be read. Try again.</string>
+    <string name="matches_detail_not_found_title">Match not found</string>
+    <string name="matches_detail_not_found_body">This match is no longer in the saved season data. Go back to the match list.</string>
+    <string name="matches_detail_retry">Retry</string>
+    <string name="matches_detail_total_votes">Total votes</string>
+    <string name="matches_detail_motm">MOTM</string>
+    <string name="matches_detail_no_motm">No MOTM recorded</string>
+    <string name="matches_detail_no_motm_body">This match has no valid MOTM winner.</string>
+    <string name="matches_detail_votes_title">Vote breakdown</string>
+    <string name="matches_detail_votes_body">All players, highest votes first</string>
+    <string name="matches_detail_no_players">No player votes were saved for this match.</string>
+    <string name="matches_detail_versus">vs</string>
+    <string name="matches_detail_share">Vote share</string>
+
+    <plurals name="matches_count">
+        <item quantity="one">%1$d match · newest first</item>
+        <item quantity="other">%1$d matches · newest first</item>
+    </plurals>
+
     <string name="placeholder_data_title">Data &amp; fetch</string>
     <string name="placeholder_data_body">Seed import, fetch progress, failure reports and local data controls will live here.</string>
     <string name="placeholder_badge">Coming in %1$s</string>
 
-    <string name="milestone_matches_badge">M3</string>
     <string name="milestone_data_badge">M4</string>
 
     <string name="content_team_logo">%1$s logo</string>

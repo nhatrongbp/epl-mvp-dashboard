@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import com.nhatrongbp.eplmvp.domain.PlayerSortField
 import com.nhatrongbp.eplmvp.domain.PlayerStat
+import com.nhatrongbp.eplmvp.ui.components.TeamPickerTags
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardUiState
 import com.nhatrongbp.eplmvp.ui.theme.MVPPredictorTheme
 import org.junit.Assert.assertEquals
@@ -44,9 +45,9 @@ class PlayersScreenTest {
         setScreen(onSelectTeam = { selected = it })
 
         composeRule.onNodeWithTag(PlayersTestTags.TeamSelector).performClick()
-        waitForTag(PlayersTestTags.TeamPickerSheet)
+        waitForTag(TeamPickerTags.Sheet)
 
-        composeRule.onNodeWithTag(PlayersTestTags.teamOption("CHE"))
+        composeRule.onNodeWithTag(TeamPickerTags.option("CHE"))
             .performScrollTo()
             .performClick()
 

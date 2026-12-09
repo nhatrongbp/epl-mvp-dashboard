@@ -25,22 +25,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -54,7 +48,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -63,7 +56,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -77,7 +69,12 @@ import com.nhatrongbp.eplmvp.R
 import com.nhatrongbp.eplmvp.domain.PlayerSortField
 import com.nhatrongbp.eplmvp.domain.PlayerStat
 import com.nhatrongbp.eplmvp.domain.TeamCodes
+import com.nhatrongbp.eplmvp.ui.components.LoadingState
+import com.nhatrongbp.eplmvp.ui.components.MessageState
+import com.nhatrongbp.eplmvp.ui.components.SeasonSelectorButton
 import com.nhatrongbp.eplmvp.ui.components.TeamLogo
+import com.nhatrongbp.eplmvp.ui.components.TeamPickerSheet
+import com.nhatrongbp.eplmvp.ui.components.TeamSelectorCard
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardUiState
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardViewModel
 import com.nhatrongbp.eplmvp.ui.format.formatPercent
@@ -97,7 +94,6 @@ object PlayersTestTags {
     const val CompareButton = "players_compare_button"
     const val CompareBar = "players_compare_bar"
     const val CompareOpen = "players_compare_open"
-    const val TeamPickerSheet = "players_team_picker_sheet"
     const val CompareSheet = "players_compare_sheet"
     const val DetailSheet = "players_detail_sheet"
 
@@ -105,8 +101,6 @@ object PlayersTestTags {
         "players_sort_${field.name.lowercase()}"
 
     fun playerRow(key: String): String = "players_row_$key"
-
-    fun teamOption(code: String): String = "players_team_option_$code"
 }
 
 @Composable
@@ -167,7 +161,9 @@ fun PlayersScreen(
             .testTag(PlayersTestTags.Screen),
     ) {
         when {
-            state.isLoading -> LoadingState()
+            state.isLoading -> LoadingState(
+                message = stringResource(R.string.players_loading),
+            )
             state.loadError -> ErrorState(onRetry = onRetry)
             state.seasons.isEmpty() -> NoDataState(onOpenData = onOpenData)
             else -> {
@@ -310,159 +306,19 @@ private fun PlayersHeader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.weight(1f))
-            SeasonSelector(
+            SeasonSelectorButton(
                 season = season,
                 seasons = seasons,
                 onSelectSeason = onSelectSeason,
+                modifier = Modifier.testTag(PlayersTestTags.SeasonSelector),
             )
         }
 
         TeamSelectorCard(
             team = team,
             onChangeTeam = onChangeTeam,
+            modifier = Modifier.testTag(PlayersTestTags.TeamSelector),
         )
-    }
-}
-
-@Composable
-private fun SeasonSelector(
-    season: String?,
-    seasons: List<String>,
-    onSelectSeason: (String) -> Unit,
-) {
-    var expanded by remember { mutableStateOf(false) }
-
-    Box {
-        FilledTonalButton(
-            onClick = { expanded = true },
-            modifier = Modifier.testTag(PlayersTestTags.SeasonSelector),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Filled.DateRange,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.size(8.dp))
-            Text(
-                text = seasonLabel(season),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            Icon(
-                imageVector = Icons.Filled.KeyboardArrowDown,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-        }
-
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-        ) {
-            seasons.forEach { item ->
-                DropdownMenuItem(
-                    text = { Text(seasonLabel(item)) },
-                    onClick = {
-                        expanded = false
-                        onSelectSeason(item)
-                    },
-                    trailingIcon = {
-                        if (item == season) {
-                            Icon(
-                                imageVector = Icons.Filled.Check,
-                                contentDescription = null,
-                            )
-                        }
-                    },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun TeamSelectorCard(
-    team: String?,
-    onChangeTeam: () -> Unit,
-) {
-    Card(
-        onClick = onChangeTeam,
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag(PlayersTestTags.TeamSelector),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-        border = BorderStroke(
-            width = 1.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-        ),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(62.dp)
-                    .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (team != null) {
-                    TeamLogo(
-                        teamCode = team,
-                        contentDescription = stringResource(R.string.content_team_logo, team),
-                        modifier = Modifier.size(52.dp),
-                    )
-                } else {
-                    Icon(
-                        imageVector = Icons.Filled.Person,
-                        contentDescription = null,
-                        modifier = Modifier.size(30.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.players_team_label),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = team ?: "—",
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                if (team != null) {
-                    Text(
-                        text = TeamCodes.displayName(team),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.players_change_team),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
-        }
     }
 }
 
@@ -957,25 +813,6 @@ private fun CompareActionBar(
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun LoadingState() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(28.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        CircularProgressIndicator()
-        Spacer(Modifier.height(16.dp))
-        Text(
-            text = stringResource(R.string.players_loading),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
 private fun ErrorState(onRetry: () -> Unit) {
     MessageState(
         icon = Icons.Filled.Warning,
@@ -1012,57 +849,6 @@ private fun NoPlayersState(teamCode: String?, season: String?) {
         actionLabel = null,
         onAction = null,
     )
-}
-
-@Composable
-private fun MessageState(
-    icon: ImageVector,
-    title: String,
-    body: String,
-    actionLabel: String?,
-    onAction: (() -> Unit)?,
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(28.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Surface(
-            modifier = Modifier.size(84.dp),
-            shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        ) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    modifier = Modifier.size(38.dp),
-                )
-            }
-        }
-
-        Spacer(Modifier.height(16.dp))
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            text = body,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        if (actionLabel != null && onAction != null) {
-            Spacer(Modifier.height(18.dp))
-            Button(onClick = onAction) {
-                Text(actionLabel)
-            }
-        }
-    }
 }
 
 // ---------------------------------------------------------------------------
