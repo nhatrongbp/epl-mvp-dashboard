@@ -1,6 +1,9 @@
 package com.nhatrongbp.eplmvp.di
 
 import android.content.Context
+import com.nhatrongbp.eplmvp.data.api.MonterosaApi
+import com.nhatrongbp.eplmvp.data.fetch.FetchManager
+import com.nhatrongbp.eplmvp.data.prefs.SettingsStore
 import com.nhatrongbp.eplmvp.data.repo.MatchRepository
 import com.nhatrongbp.eplmvp.data.seed.AssetSeedSource
 import com.nhatrongbp.eplmvp.data.seed.SeedImporter
@@ -15,7 +18,9 @@ import java.io.File
  * Manual dependency container for the app.
  *
  * The store and seed importer share one mutex so a startup seed import cannot
- * race a future fetch write against the same season files.
+ * race a fetch write against the same season files. The fetch manager is
+ * application-scoped so progress and already-written matches survive rotation
+ * and tab changes.
  */
 class AppContainer(context: Context) {
     val appContext: Context = context.applicationContext
@@ -40,5 +45,16 @@ class AppContainer(context: Context) {
     val matchRepository = MatchRepository(
         store = matchFileStore,
         seedImporter = seedImporter,
+    )
+
+    val settingsStore = SettingsStore(appContext)
+
+    val monterosaApi = MonterosaApi()
+
+    val fetchManager = FetchManager(
+        api = monterosaApi,
+        repository = matchRepository,
+        historyStore = settingsStore,
+        scope = applicationScope,
     )
 }

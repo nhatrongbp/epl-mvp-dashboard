@@ -17,6 +17,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -51,6 +52,11 @@ class DashboardViewModel(
 
     init {
         loadInitial()
+        viewModelScope.launch {
+            repository.dataVersion.drop(1).collect {
+                reloadAfterDataChange()
+            }
+        }
     }
 
     fun selectSeason(season: String) {
@@ -174,6 +180,58 @@ class DashboardViewModel(
             } catch (_: Exception) {
                 _uiState.update { it.copy(isLoading = false, loadError = true) }
             }
+        }
+    }
+
+    /**
+     * Reloads after a fetch or reset wrote season files elsewhere. Keeps the
+     * current team when it still exists and falls back to the newest season if
+     * the selected one disappeared (for example after a reset).
+     */
+    private suspend fun reloadAfterDataChange() {
+        loadJob?.cancel()
+        try {
+            val seasons = repository.seasons()
+            val state = _uiState.value
+            if (seasons.isEmpty()) {
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        loadError = false,
+                        seasons = emptyList(),
+                        selectedSeason = null,
+                        teams = emptyList(),
+                        selectedTeam = null,
+                        players = emptyList(),
+                        mvp = null,
+                        matches = emptyList(),
+                        compareMode = false,
+                        compareSelection = emptySet(),
+                    )
+                }
+                return
+            }
+
+            val season = state.selectedSeason?.takeIf { it in seasons } ?: seasons.first()
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    loadError = false,
+                    seasons = seasons,
+                    selectedSeason = season,
+                    compareMode = false,
+                    compareSelection = emptySet(),
+                )
+            }
+            loadSeason(
+                season = season,
+                preferredTeam = state.selectedTeam,
+                forceReload = true,
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            _uiState.update { it.copy(isLoading = false, loadError = true) }
         }
     }
 

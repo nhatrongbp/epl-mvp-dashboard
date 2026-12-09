@@ -70,6 +70,24 @@ For every valid MOTM match:
   mobile readability. Team assignment and the winner still come from the
   original stored index, never from the display order.
 
+### Fetch transform (`fetch_data.transform_match`)
+
+- Listings are filtered by `name.startsWith("MOTM")` (case-sensitive).
+- The listing id is the `config_id`; `custom_fields.all.optaId` becomes
+  `opta_id`.
+- `season` comes from `start_at_iso`; an absent timestamp stores `unknown`,
+  an invalid timestamp fails that match.
+- The detail `config.name` is the match name.
+- `teamA` / `teamB` come from `timeline[0].custom_fields.all`.
+- `options.all` and `results` must have the same length; a mismatch fails the
+  match and does not stop the job.
+- `mvp_index` is the first player with the highest `votes`; an empty poll
+  stores `-1` like the desktop script.
+- Retry counts and backoff match the desktop: listings 8 attempts, detail 3
+  attempts, `2^attempt + random(2..4)` seconds between attempts.
+- Save one match at a time (deduped by `config_id`, atomic file replace), so a
+  killed process keeps completed matches and the next run skips them.
+
 ## Parity fixture
 
 `app/src/test/resources/fixtures/2025-2026.json` is a copy of the desktop

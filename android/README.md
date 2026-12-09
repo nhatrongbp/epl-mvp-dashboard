@@ -13,15 +13,19 @@ và cài trực tiếp cho team.
   player detail và compare 2–3 cầu thủ.
 - **M3 hoàn tất**: Matches browser theo team, card trận có Home/Away và MOTM,
   match detail với tổng vote và breakdown từng cầu thủ.
-- M4–M5: xem kế hoạch tại [`plans/KE-HOACH-ANDROID-APP.md`](plans/KE-HOACH-ANDROID-APP.md).
+- **M4 hoàn tất**: fetch pipeline với OkHttp (retry/backoff, skip trận đã có,
+  force refresh, cancel), Data tab hiển thị tiến độ/summary/trận lỗi, lịch sử
+  lần fetch cuối, reset về seed và pull-to-refresh ở Matches.
+- M5: xem kế hoạch tại [`plans/KE-HOACH-ANDROID-APP.md`](plans/KE-HOACH-ANDROID-APP.md).
   Quy tắc parity nằm tại [`plans/PARITY.md`](plans/PARITY.md).
 
 ## Tech stack hiện tại
 
 - Kotlin 2.3.20, Jetpack Compose (BOM 2026.03.01), Material 3
 - AGP 9.2.1, Gradle 9.5.1, compileSdk/targetSdk 36, minSdk 26
+- OkHttp 4.12 (CDN), DataStore Preferences (lịch sử fetch)
 - Package: `com.nhatrongbp.eplmvp`
-- App name: `MVP Predictor`, version 0.4.0
+- App name: `MVP Predictor`, version 0.5.0
 
 ## Build, test & cài máy thật
 
@@ -105,8 +109,29 @@ triển; Android build/test không phụ thuộc runtime vào project Python.
 - Winner luôn lấy theo `mvp_index`; nếu index không hợp lệ thì hiển thị
   "No MOTM recorded".
 - Bottom navigation được ẩn ở match detail; nút back nằm trên app bar.
-- UI test nằm ở `app/src/androidTest/` (Players, Matches, Match detail) và chạy
-  bằng `:app:connectedDebugAndroidTest`.
+- UI test nằm ở `app/src/androidTest/` (Players, Matches, Match detail, Data) và
+  chạy bằng `:app:connectedDebugAndroidTest`.
+
+## Data tab và fetch (M4)
+
+- `FetchManager` chạy ở application scope nên tiến độ không mất khi đổi tab,
+  xoay máy hoặc rời màn hình. Mỗi trận được upsert ngay sau khi tải xong;
+  app bị kill giữa chừng vẫn giữ các trận đã ghi, lần fetch sau tự skip.
+- **Fetch new matches**: tải listings, bỏ qua `config_id` đã có trong file
+  season, chỉ tải detail của trận mới.
+- **Refresh all data**: tải lại mọi trận MOTM để cập nhật phiếu chốt; có
+  dialog xác nhận vì tốn thời gian và dữ liệu.
+- **Reset to bundled seed**: xoá toàn bộ file season local rồi import lại
+  snapshot trong APK; có dialog xác nhận.
+- Retry: listings 8 lần, detail 3 lần; backoff `2^attempt + random(2..4)` giây.
+  Lỗi một trận không dừng job; trận lỗi hiện `config_id` + tên trong Data tab.
+- Lần fetch gần nhất được lưu bằng DataStore và hiển thị cùng summary, season
+  bị ảnh hưởng và danh sách trận lỗi.
+- Local data card hiển thị số trận, khoảng ngày và dung lượng từng season.
+- Matches có pull-to-refresh để chạy fetch mới; Players/Matches tự reload khi
+  `MatchRepository.dataVersion` tăng sau fetch/reset.
+- UI test của Data tab nằm ở
+  `app/src/androidTest/kotlin/com/nhatrongbp/eplmvp/ui/data/DataScreenTest.kt`.
 
 ## Cấu trúc chính
 
@@ -114,22 +139,25 @@ triển; Android build/test không phụ thuộc runtime vào project Python.
 app/src/main/kotlin/com/nhatrongbp/eplmvp/
   App.kt                 Application + seed import lúc khởi động
   MainActivity.kt        Entry point Compose
-  di/AppContainer.kt     Manual DI, shared storage mutex
+  di/AppContainer.kt     Manual DI, shared storage mutex, fetch manager
   domain/                Season, team codes, Match, PlayerStats, MatchVotes, MatchDates
+  data/api/              Monterosa client, JSON models, fetch transform/mapper
+  data/fetch/            FetchManager, fetch state, summary, failed matches
+  data/prefs/            DataStore-backed last-fetch history
   data/store/            MatchFileStore NDJSON + atomic write + cache
   data/seed/             SeedSource, AssetSeedSource, SeedImporter
-  data/repo/             MatchRepository, SeasonData
+  data/repo/             MatchRepository, SeasonData, SeasonOverview
   ui/nav/                Bottom navigation + match detail route
   ui/dashboard/          DashboardViewModel dùng chung Players/Matches
-  ui/format/             Format số vote, %, season
+  ui/format/             Format số vote, %, season, ngày fetch, dung lượng
   ui/players/            Players dashboard, sort, compare
-  ui/matches/            Matches browser + match detail
-  ui/data/               Data tab (placeholder M4)
+  ui/matches/            Matches browser + match detail + pull-to-refresh
+  ui/data/               Data tab: fetch, progress, history, reset, about
   ui/components/         AppMark, TeamLogo, selectors, screen states
   ui/theme/              Material 3 theme + typography
-app/src/test/kotlin/     Unit test + parity test
+app/src/test/kotlin/     Unit test, API/mapper/fetch tests + parity test
 app/src/test/resources/  Fixture JSON sinh từ Python
-app/src/androidTest/     Compose UI test cho Players, Matches, Match detail
+app/src/androidTest/     Compose UI test cho Players, Matches, detail, Data
 ```
 
 ## App icon

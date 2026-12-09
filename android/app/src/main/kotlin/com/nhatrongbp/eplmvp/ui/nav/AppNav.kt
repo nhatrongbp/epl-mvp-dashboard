@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -40,7 +41,8 @@ import com.nhatrongbp.eplmvp.R
 import com.nhatrongbp.eplmvp.di.AppContainer
 import com.nhatrongbp.eplmvp.ui.components.AppMark
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardViewModel
-import com.nhatrongbp.eplmvp.ui.data.DataScreen
+import com.nhatrongbp.eplmvp.ui.data.DataRoute
+import com.nhatrongbp.eplmvp.ui.data.DataViewModel
 import com.nhatrongbp.eplmvp.ui.matches.MatchDetailRoute
 import com.nhatrongbp.eplmvp.ui.matches.MatchDetailViewModel
 import com.nhatrongbp.eplmvp.ui.matches.MatchesRoute
@@ -83,6 +85,16 @@ fun MVPApp(container: AppContainer) {
         DashboardViewModel.factory(container.matchRepository)
     }
     val dashboardViewModel: DashboardViewModel = viewModel(factory = dashboardFactory)
+
+    val dataFactory = remember(container) {
+        DataViewModel.factory(
+            repository = container.matchRepository,
+            fetchManager = container.fetchManager,
+            historyStore = container.settingsStore,
+        )
+    }
+    val dataViewModel: DataViewModel = viewModel(factory = dataFactory)
+    val dataState by dataViewModel.uiState.collectAsStateWithLifecycle()
 
     val navigateToTab: (String) -> Unit = { route ->
         navController.navigate(route) {
@@ -180,6 +192,8 @@ fun MVPApp(container: AppContainer) {
             composable(Routes.MATCHES) {
                 MatchesRoute(
                     viewModel = dashboardViewModel,
+                    isRefreshing = dataState.fetchState.isRunning,
+                    onRefresh = { dataViewModel.startFetch(forceRefresh = false) },
                     onOpenData = { navigateToTab(Routes.DATA) },
                     onOpenMatch = { season, configId ->
                         navController.navigate(Routes.matchDetail(season, configId)) {
@@ -189,7 +203,7 @@ fun MVPApp(container: AppContainer) {
                 )
             }
             composable(Routes.DATA) {
-                DataScreen()
+                DataRoute(viewModel = dataViewModel)
             }
             composable(
                 route = Routes.MATCH_DETAIL,

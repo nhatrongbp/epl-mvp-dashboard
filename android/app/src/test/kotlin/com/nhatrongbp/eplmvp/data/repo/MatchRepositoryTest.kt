@@ -103,6 +103,61 @@ class MatchRepositoryTest {
         assertEquals("b", repository.seasonData("2025-2026").matches.single().configId)
     }
 
+    @Test
+    fun `reset deletes fetched seasons and restores the bundled seed`() = runTest {
+        val repository = repository(
+            mapOf(
+                "2025-2026.json" to JSON.encodeToString(
+                    Match.serializer(),
+                    match(configId = "seed"),
+                ) + "\n",
+            ),
+        )
+        assertEquals(listOf("2025-2026"), repository.seasons())
+
+        repository.saveMatch(
+            match(
+                configId = "fetched",
+                startAtIso = "2026-08-21T20:52:16Z",
+            ).copy(season = null),
+        )
+        assertEquals(
+            listOf("2026-2027", "2025-2026"),
+            repository.seasons(),
+        )
+        val versionBeforeReset = repository.dataVersion.value
+
+        repository.resetToSeed()
+
+        assertEquals(listOf("2025-2026"), repository.seasons())
+        assertEquals(
+            listOf("seed"),
+            repository.seasonData("2025-2026", forceReload = true)
+                .matches.map { it.configId },
+        )
+        assertEquals(versionBeforeReset + 1, repository.dataVersion.value)
+    }
+
+    @Test
+    fun `season overviews report counts dates and sizes`() = runTest {
+        val repository = repository(
+            mapOf(
+                "2025-2026.json" to listOf(
+                    match(configId = "older", startAtIso = "2025-08-16T13:25:17Z"),
+                    match(configId = "newer", startAtIso = "2025-08-17T13:25:17Z"),
+                ).joinToString("\n") { JSON.encodeToString(Match.serializer(), it) } + "\n",
+            ),
+        )
+
+        val overview = repository.seasonOverviews().single()
+
+        assertEquals("2025-2026", overview.season)
+        assertEquals(2, overview.matchCount)
+        assertEquals("2025-08-16T13:25:17Z", overview.firstDateIso)
+        assertEquals("2025-08-17T13:25:17Z", overview.lastDateIso)
+        assertTrue(overview.bytes > 0)
+    }
+
     private fun TestScope.repository(seeds: Map<String, String>): MatchRepository {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
         return MatchRepository(

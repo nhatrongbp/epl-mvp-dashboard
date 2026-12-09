@@ -89,11 +89,63 @@
         <item quantity="other">%1$d matches · newest first</item>
     </plurals>
 
-    <string name="placeholder_data_title">Data &amp; fetch</string>
-    <string name="placeholder_data_body">Seed import, fetch progress, failure reports and local data controls will live here.</string>
-    <string name="placeholder_badge">Coming in %1$s</string>
+    <string name="data_loading">Loading data info…</string>
+    <string name="data_fetch_idle_title">Keep data up to date</string>
+    <string name="data_fetch_idle_body">Download the latest MOTM matches from the Premier League CDN. Saved matches stay available offline.</string>
+    <string name="data_fetch_running_title">Fetching data</string>
+    <string name="data_fetch_stage_list">Downloading match list…</string>
+    <string name="data_fetch_stage_fetching">Downloading %1$s</string>
+    <string name="data_fetch_stage_saved">Saved %1$s</string>
+    <string name="data_fetch_stage_skipped">Already saved %1$s</string>
+    <string name="data_fetch_stage_failed">Failed %1$s</string>
+    <string name="data_fetch_progress">%1$d of %2$d</string>
+    <string name="data_fetch_counts">Saved %1$d · Skipped %2$d · Failed %3$d</string>
+    <string name="data_fetch_cancel">Cancel fetch</string>
+    <string name="data_fetch_done_title">Fetch complete</string>
+    <string name="data_fetch_seasons">Seasons updated: %1$s</string>
+    <string name="data_fetch_error_title">Couldn’t fetch data</string>
+    <string name="data_fetch_error_body">Your saved matches were not changed. Check your connection and try again.</string>
+    <string name="data_fetch_retry">Try again</string>
 
-    <string name="milestone_data_badge">M4</string>
+    <string name="data_actions_title">Data controls</string>
+    <string name="data_fetch_new">Fetch new matches</string>
+    <string name="data_fetch_force">Refresh all data</string>
+    <string name="data_fetch_force_hint">Re-download every MOTM match to pick up final vote totals.</string>
+    <string name="data_reset">Reset to bundled seed</string>
+    <string name="data_reset_hint">Delete local matches and restore the snapshot that shipped with the app.</string>
+    <string name="data_reset_running">Resetting local data…</string>
+    <string name="data_reset_done">Local data restored from the bundled seed.</string>
+    <string name="data_reset_error">Couldn’t reset local data. Your files were not changed.</string>
+
+    <string name="data_history_title">Last fetch</string>
+    <string name="data_history_empty">No fetch has run on this device yet.</string>
+    <string name="data_history_summary">Saved %1$d · Already present %2$d · Failed %3$d</string>
+    <string name="data_history_events">%1$d MOTM events · %2$d non-MOTM events</string>
+    <string name="data_history_forced">Full refresh</string>
+    <string name="data_history_seasons">Seasons: %1$s</string>
+    <string name="data_history_failed_title">Failed matches</string>
+    <string name="data_history_failed_more">…and %1$d more</string>
+
+    <string name="data_info_title">Local data</string>
+    <string name="data_info_matches">%1$d matches</string>
+    <string name="data_info_dates">%1$s – %2$s</string>
+    <string name="data_info_total">Total: %1$d matches · %2$s</string>
+    <string name="data_info_empty">No local season files.</string>
+    <string name="data_info_error">Couldn’t read local data info.</string>
+    <string name="data_info_retry">Retry</string>
+
+    <string name="data_about_title">About</string>
+    <string name="data_about_source">Source: cdn.monterosa.cloud (Premier League MOTM polls)</string>
+    <string name="data_about_version">App version %1$s</string>
+    <string name="data_about_note">Internal team build. Not published on Google Play.</string>
+
+    <string name="data_confirm_force_title">Refresh all data?</string>
+    <string name="data_confirm_force_body">Every MOTM match will be downloaded again. This can take a few minutes and uses mobile data.</string>
+    <string name="data_confirm_force_action">Refresh all</string>
+    <string name="data_confirm_reset_title">Reset to bundled seed?</string>
+    <string name="data_confirm_reset_body">Every local match file will be deleted and replaced with the seed snapshot from the APK. Fetched matches that are not in the seed will be lost.</string>
+    <string name="data_confirm_reset_action">Reset data</string>
+    <string name="data_confirm_cancel">Cancel</string>
 
     <string name="content_team_logo">%1$s logo</string>
     <string name="content_app_logo">MVP Predictor logo</string>

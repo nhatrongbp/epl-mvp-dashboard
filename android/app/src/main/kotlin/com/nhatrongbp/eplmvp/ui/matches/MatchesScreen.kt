@@ -23,11 +23,13 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -74,6 +76,8 @@ object MatchesTestTags {
 @Composable
 fun MatchesRoute(
     viewModel: DashboardViewModel,
+    isRefreshing: Boolean,
+    onRefresh: () -> Unit,
     onOpenData: () -> Unit,
     onOpenMatch: (season: String, configId: String) -> Unit,
     modifier: Modifier = Modifier,
@@ -90,10 +94,13 @@ fun MatchesRoute(
                 onOpenMatch(season, match.configId)
             }
         },
+        isRefreshing = isRefreshing,
+        onRefresh = onRefresh,
         modifier = modifier,
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MatchesScreen(
     state: DashboardUiState,
@@ -103,6 +110,8 @@ fun MatchesScreen(
     onOpenData: () -> Unit,
     onOpenMatch: (Match) -> Unit,
     modifier: Modifier = Modifier,
+    isRefreshing: Boolean = false,
+    onRefresh: () -> Unit = {},
 ) {
     var teamPickerOpen by rememberSaveable { mutableStateOf(false) }
 
@@ -132,69 +141,75 @@ fun MatchesScreen(
                 onAction = onOpenData,
             )
 
-            else -> LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .testTag(MatchesTestTags.List),
-                contentPadding = PaddingValues(
-                    start = 20.dp,
-                    end = 20.dp,
-                    top = 12.dp,
-                    bottom = 28.dp,
-                ),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+            else -> PullToRefreshBox(
+                isRefreshing = isRefreshing,
+                onRefresh = onRefresh,
+                modifier = Modifier.fillMaxSize(),
             ) {
-                item(key = "header") {
-                    MatchesHeader(
-                        season = state.selectedSeason,
-                        seasons = state.seasons,
-                        team = state.selectedTeam,
-                        onSelectSeason = onSelectSeason,
-                        onChangeTeam = { teamPickerOpen = true },
-                    )
-                }
-
-                if (state.matches.isEmpty()) {
-                    item(key = "empty") {
-                        MessageState(
-                            icon = Icons.Filled.DateRange,
-                            title = stringResource(
-                                R.string.matches_no_matches_title,
-                                state.selectedTeam ?: "—",
-                            ),
-                            body = stringResource(
-                                R.string.matches_no_matches_body,
-                                seasonLabel(state.selectedSeason),
-                            ),
-                            actionLabel = stringResource(R.string.matches_change_team),
-                            onAction = { teamPickerOpen = true },
-                            modifier = Modifier
-                                .fillParentMaxHeight(0.68f)
-                                .testTag(MatchesTestTags.Empty),
-                        )
-                    }
-                } else {
-                    item(key = "summary") {
-                        Text(
-                            text = pluralStringResource(
-                                R.plurals.matches_count,
-                                state.matches.size,
-                                state.matches.size,
-                            ),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .testTag(MatchesTestTags.List),
+                    contentPadding = PaddingValues(
+                        start = 20.dp,
+                        end = 20.dp,
+                        top = 12.dp,
+                        bottom = 28.dp,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    item(key = "header") {
+                        MatchesHeader(
+                            season = state.selectedSeason,
+                            seasons = state.seasons,
+                            team = state.selectedTeam,
+                            onSelectSeason = onSelectSeason,
+                            onChangeTeam = { teamPickerOpen = true },
                         )
                     }
 
-                    items(
-                        items = state.matches,
-                        key = { it.configId },
-                    ) { match ->
-                        MatchCard(
-                            match = match,
-                            teamCode = state.selectedTeam,
-                            onClick = { onOpenMatch(match) },
-                        )
+                    if (state.matches.isEmpty()) {
+                        item(key = "empty") {
+                            MessageState(
+                                icon = Icons.Filled.DateRange,
+                                title = stringResource(
+                                    R.string.matches_no_matches_title,
+                                    state.selectedTeam ?: "—",
+                                ),
+                                body = stringResource(
+                                    R.string.matches_no_matches_body,
+                                    seasonLabel(state.selectedSeason),
+                                ),
+                                actionLabel = stringResource(R.string.matches_change_team),
+                                onAction = { teamPickerOpen = true },
+                                modifier = Modifier
+                                    .fillParentMaxHeight(0.68f)
+                                    .testTag(MatchesTestTags.Empty),
+                            )
+                        }
+                    } else {
+                        item(key = "summary") {
+                            Text(
+                                text = pluralStringResource(
+                                    R.plurals.matches_count,
+                                    state.matches.size,
+                                    state.matches.size,
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+
+                        items(
+                            items = state.matches,
+                            key = { it.configId },
+                        ) { match ->
+                            MatchCard(
+                                match = match,
+                                teamCode = state.selectedTeam,
+                                onClick = { onOpenMatch(match) },
+                            )
+                        }
                     }
                 }
             }

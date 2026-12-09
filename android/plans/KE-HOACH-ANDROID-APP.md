@@ -1,8 +1,8 @@
 # Kế hoạch Android app — MVP Predictor (nội bộ)
 
 - Ngày lập: 2026-12-09
-- Trạng thái: M0–M3 hoàn tất (2026-12-09); M4 là bước tiếp theo
-- Build M3 đã cài và chạy trên thiết bị `R5GL41MZQ1Z`; seed import đủ 518 trận
+- Trạng thái: M0–M4 hoàn tất (2026-12-10); M5 là bước tiếp theo
+- Build M4 (0.5.0) đã cài và chạy trên thiết bị `R5GL41MZQ1Z`; seed import đủ 518 trận
 - Vị trí dự án dự kiến: `android/`
 - Tài liệu tham chiếu: `README.md`, `views/dashboard.py`, `fetch_data.py`, `data_store.py`, `player_stats.py`, `seasons.py`
 

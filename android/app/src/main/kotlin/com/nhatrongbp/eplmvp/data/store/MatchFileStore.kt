@@ -96,6 +96,33 @@ class MatchFileStore(
         }
     }
 
+    /**
+     * Removes every local season file. Used by "reset to seed" before the
+     * bundled snapshot is imported again.
+     */
+    suspend fun clearAllSeasons() {
+        withContext(ioDispatcher) {
+            mutex.withLock {
+                matchDir.listFiles()?.forEach { file ->
+                    val isSeasonFile = file.isFile &&
+                        (file.name.endsWith(".json") || file.name.endsWith(".json.tmp"))
+                    if (isSeasonFile) {
+                        file.delete()
+                    }
+                }
+                cache.clear()
+            }
+        }
+    }
+
+    /** On-disk size of one season file, in bytes. */
+    suspend fun fileSize(season: String): Long = withContext(ioDispatcher) {
+        mutex.withLock {
+            val path = seasonPath(season)
+            if (path.exists()) path.length() else 0L
+        }
+    }
+
     private fun listSeasonsLocked(): List<String> {
         if (!matchDir.isDirectory) return emptyList()
 

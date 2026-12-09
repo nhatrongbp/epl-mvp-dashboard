@@ -88,11 +88,63 @@
         <item quantity="other">%1$d trận · mới nhất trước</item>
     </plurals>
 
-    <string name="placeholder_data_title">Dữ liệu &amp; tải về</string>
-    <string name="placeholder_data_body">Import seed, tiến độ tải, báo lỗi và điều khiển dữ liệu local sẽ nằm ở đây.</string>
-    <string name="placeholder_badge">Sẽ có ở %1$s</string>
+    <string name="data_loading">Đang tải thông tin dữ liệu…</string>
+    <string name="data_fetch_idle_title">Cập nhật dữ liệu</string>
+    <string name="data_fetch_idle_body">Tải các trận MOTM mới nhất từ CDN của Premier League. Dữ liệu đã lưu vẫn xem được khi offline.</string>
+    <string name="data_fetch_running_title">Đang tải dữ liệu</string>
+    <string name="data_fetch_stage_list">Đang tải danh sách trận…</string>
+    <string name="data_fetch_stage_fetching">Đang tải %1$s</string>
+    <string name="data_fetch_stage_saved">Đã lưu %1$s</string>
+    <string name="data_fetch_stage_skipped">Đã có %1$s</string>
+    <string name="data_fetch_stage_failed">Lỗi %1$s</string>
+    <string name="data_fetch_progress">%1$d / %2$d</string>
+    <string name="data_fetch_counts">Đã lưu %1$d · Bỏ qua %2$d · Lỗi %3$d</string>
+    <string name="data_fetch_cancel">Huỷ tải</string>
+    <string name="data_fetch_done_title">Tải hoàn tất</string>
+    <string name="data_fetch_seasons">Mùa đã cập nhật: %1$s</string>
+    <string name="data_fetch_error_title">Không tải được dữ liệu</string>
+    <string name="data_fetch_error_body">Dữ liệu đã lưu không bị thay đổi. Kiểm tra kết nối rồi thử lại.</string>
+    <string name="data_fetch_retry">Thử lại</string>
 
-    <string name="milestone_data_badge">M4</string>
+    <string name="data_actions_title">Điều khiển dữ liệu</string>
+    <string name="data_fetch_new">Tải trận mới</string>
+    <string name="data_fetch_force">Tải lại toàn bộ</string>
+    <string name="data_fetch_force_hint">Tải lại mọi trận MOTM để cập nhật phiếu chốt.</string>
+    <string name="data_reset">Xoá về seed</string>
+    <string name="data_reset_hint">Xoá dữ liệu local và khôi phục snapshot đi kèm app.</string>
+    <string name="data_reset_running">Đang khôi phục dữ liệu local…</string>
+    <string name="data_reset_done">Đã khôi phục dữ liệu từ seed.</string>
+    <string name="data_reset_error">Không khôi phục được dữ liệu. File cũ vẫn giữ nguyên.</string>
+
+    <string name="data_history_title">Lần tải gần nhất</string>
+    <string name="data_history_empty">App chưa tải dữ liệu lần nào trên máy này.</string>
+    <string name="data_history_summary">Đã lưu %1$d · Đã có %2$d · Lỗi %3$d</string>
+    <string name="data_history_events">%1$d sự kiện MOTM · %2$d sự kiện khác</string>
+    <string name="data_history_forced">Tải lại toàn bộ</string>
+    <string name="data_history_seasons">Mùa: %1$s</string>
+    <string name="data_history_failed_title">Trận lỗi</string>
+    <string name="data_history_failed_more">…và %1$d trận nữa</string>
+
+    <string name="data_info_title">Dữ liệu local</string>
+    <string name="data_info_matches">%1$d trận</string>
+    <string name="data_info_dates">%1$s – %2$s</string>
+    <string name="data_info_total">Tổng: %1$d trận · %2$s</string>
+    <string name="data_info_empty">Chưa có file mùa nào.</string>
+    <string name="data_info_error">Không đọc được thông tin dữ liệu local.</string>
+    <string name="data_info_retry">Thử lại</string>
+
+    <string name="data_about_title">Giới thiệu</string>
+    <string name="data_about_source">Nguồn: cdn.monterosa.cloud (bình chọn MOTM Premier League)</string>
+    <string name="data_about_version">Phiên bản app %1$s</string>
+    <string name="data_about_note">Bản nội bộ, không phát hành trên Google Play.</string>
+
+    <string name="data_confirm_force_title">Tải lại toàn bộ dữ liệu?</string>
+    <string name="data_confirm_force_body">Mọi trận MOTM sẽ được tải lại. Quá trình có thể mất vài phút và tốn dữ liệu di động.</string>
+    <string name="data_confirm_force_action">Tải lại toàn bộ</string>
+    <string name="data_confirm_reset_title">Xoá dữ liệu về seed?</string>
+    <string name="data_confirm_reset_body">Mọi file trận local sẽ bị xoá và thay bằng snapshot trong APK. Các trận đã tải mà seed không có sẽ mất.</string>
+    <string name="data_confirm_reset_action">Xoá dữ liệu</string>
+    <string name="data_confirm_cancel">Huỷ</string>
 
     <string name="content_team_logo">Logo %1$s</string>
     <string name="content_app_logo">Logo MVP Predictor</string>
