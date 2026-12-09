@@ -17,4 +17,10 @@ class TeamCodesTest {
         assertEquals("Wre", TeamCodes.prefix("Wrexham"))
         assertEquals("", TeamCodes.prefix(""))
     }
+
+    @Test
+    fun `full club name is available for UI labels`() {
+        assertEquals("Aston Villa", TeamCodes.displayName("AVL"))
+        assertEquals("ZZZ", TeamCodes.displayName("ZZZ"))
+    }
 }

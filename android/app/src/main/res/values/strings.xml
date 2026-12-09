@@ -5,41 +5,64 @@
     <string name="tab_matches">Matches</string>
     <string name="tab_data">Data</string>
 
-    <string name="m0_badge">M1 DATA LAYER</string>
-    <string name="m0_hero_title">Seed data is ready</string>
-    <string name="m0_hero_body">Both seasons import into local storage on first launch, and player stats match the desktop engine. The Players dashboard lands in M2.</string>
-    <string name="m0_hero_footer">Internal build · v0.2.0</string>
-    <string name="m0_plan_title">Next milestones</string>
-    <string name="m0_plan_subtitle">What gets built next</string>
+    <string name="season_unknown">Unknown</string>
 
-    <string name="milestone_players_title">Players dashboard</string>
-    <string name="milestone_players_body">Season and team filters, MVP suggestion, sortable stats and player comparison.</string>
-    <string name="milestone_players_badge">M2</string>
+    <string name="players_season_label">Season</string>
+    <string name="players_team_label">Team</string>
+    <string name="players_change_team">Change</string>
+    <string name="players_team_picker_title">Choose a team</string>
+    <string name="players_team_picker_body">Season %1$s</string>
 
-    <string name="milestone_matches_title">Match browser</string>
-    <string name="milestone_matches_body">Every match for the selected team, newest first, with the full MOTM vote breakdown.</string>
-    <string name="milestone_matches_badge">M3</string>
+    <string name="players_mvp_badge">Suggested MVP</string>
+    <string name="players_mvp_short">MVP</string>
+    <string name="players_sort_label">Sort by</string>
+    <string name="players_sort_mvp">MOTM</string>
+    <string name="players_sort_over_10">≥10%</string>
+    <string name="players_sort_votes">Votes</string>
+    <string name="players_sort_total_pct">Σ%</string>
+    <string name="players_sort_avg_pct">Avg%</string>
+    <string name="players_sort_ascending">Sorted ascending</string>
+    <string name="players_sort_descending">Sorted descending</string>
 
-    <string name="milestone_data_title">Data pipeline</string>
-    <string name="milestone_data_body">Incremental CDN fetch, progress, failure reports and reset controls.</string>
-    <string name="milestone_data_badge">M4</string>
+    <string name="players_metric_motm">MOTM</string>
+    <string name="players_metric_matches_10">≥10%</string>
+    <string name="players_metric_votes">Votes</string>
+    <string name="players_metric_total_pct">Σ%</string>
+    <string name="players_metric_avg">Avg</string>
 
-    <string name="m0_note_title">Data engine ready</string>
-    <string name="m0_note_body">NDJSON storage, seed import and parity-tested stats are in place. The interactive dashboard is next.</string>
+    <string name="players_compare">Compare</string>
+    <string name="players_compare_selected">Selected %1$d/%2$d</string>
+    <string name="players_compare_hint">Select 2–3 players</string>
+    <string name="players_compare_open">View comparison</string>
+    <string name="players_compare_exit">Exit compare mode</string>
+    <string name="players_compare_title">Compare players</string>
+    <string name="players_compare_body">Season stats side by side</string>
+    <string name="players_compare_select_player">Select %1$s for comparison</string>
+
+    <string name="players_detail_title">Player details</string>
+    <string name="players_detail_rank">Rank %1$d</string>
+    <string name="players_detail_close">Close</string>
+
+    <string name="players_no_data_title">No match data yet</string>
+    <string name="players_no_data_body">The bundled seasons could not be loaded. Open the Data tab to import them.</string>
+    <string name="players_no_data_action">Go to Data</string>
+    <string name="players_no_players_title">No players for %1$s</string>
+    <string name="players_no_players_body">No player passed the vote threshold in season %1$s. Try another team or season.</string>
+    <string name="players_loading">Loading match data…</string>
+    <string name="players_error_title">Couldn’t load data</string>
+    <string name="players_error_body">Your saved matches are still on the device. Try again.</string>
+    <string name="players_retry">Retry</string>
 
     <string name="placeholder_matches_title">Match browser</string>
     <string name="placeholder_matches_body">Team match cards and full MOTM vote breakdowns will live here.</string>
-
     <string name="placeholder_data_title">Data &amp; fetch</string>
     <string name="placeholder_data_body">Seed import, fetch progress, failure reports and local data controls will live here.</string>
-
     <string name="placeholder_badge">Coming in %1$s</string>
 
-    <string name="content_app_logo">MVP Predictor logo</string>
-    <string name="content_hero_logo">MVP Predictor mascot</string>
-    <string name="content_milestone_icon">Milestone icon</string>
-    <string name="content_tab_icon">Tab icon</string>
+    <string name="milestone_matches_badge">M3</string>
+    <string name="milestone_data_badge">M4</string>
 
-    <string name="chip_compose">Compose</string>
-    <string name="chip_material3">Material 3</string>
+    <string name="content_team_logo">%1$s logo</string>
+    <string name="content_app_logo">MVP Predictor logo</string>
+    <string name="content_tab_icon">Tab icon</string>
 </resources>

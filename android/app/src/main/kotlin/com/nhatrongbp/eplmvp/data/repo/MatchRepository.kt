@@ -3,6 +3,7 @@ package com.nhatrongbp.eplmvp.data.repo
 import com.nhatrongbp.eplmvp.data.seed.SeedImporter
 import com.nhatrongbp.eplmvp.data.store.MatchFileStore
 import com.nhatrongbp.eplmvp.domain.Match
+import com.nhatrongbp.eplmvp.domain.MatchSelection
 import com.nhatrongbp.eplmvp.domain.PlayerStat
 import com.nhatrongbp.eplmvp.domain.PlayerStats
 import kotlinx.coroutines.sync.Mutex
@@ -74,11 +75,10 @@ class MatchRepository(
         season: String,
         teamCode: String,
         forceReload: Boolean = false,
-    ): List<Match> =
-        seasonData(season, forceReload)
-            .matches
-            .filter { it.isValidMotm() && it.isInvolving(teamCode) }
-            .sortedByDescending { it.startAtIso.orEmpty() }
+    ): List<Match> = MatchSelection.forTeam(
+        matches = seasonData(season, forceReload).matches,
+        teamCode = teamCode,
+    )
 
     suspend fun invalidate(season: String? = null) {
         cacheMutex.withLock {

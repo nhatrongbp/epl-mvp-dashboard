@@ -5,41 +5,64 @@
     <string name="tab_matches">Trận đấu</string>
     <string name="tab_data">Dữ liệu</string>
 
-    <string name="m0_badge">M1 · TẦNG DỮ LIỆU</string>
-    <string name="m0_hero_title">Dữ liệu seed đã sẵn sàng</string>
-    <string name="m0_hero_body">Cả hai season được import vào bộ nhớ local ngay lần đầu mở app; thống kê cầu thủ khớp engine desktop. Dashboard cầu thủ sẽ có ở M2.</string>
-    <string name="m0_hero_footer">Bản nội bộ · v0.2.0</string>
-    <string name="m0_plan_title">Các mốc tiếp theo</string>
-    <string name="m0_plan_subtitle">Những phần sẽ làm tiếp</string>
+    <string name="season_unknown">Không rõ</string>
 
-    <string name="milestone_players_title">Dashboard cầu thủ</string>
-    <string name="milestone_players_body">Bộ lọc season/đội, gợi ý MVP, thống kê có sắp xếp và so sánh cầu thủ.</string>
-    <string name="milestone_players_badge">M2</string>
+    <string name="players_season_label">Mùa giải</string>
+    <string name="players_team_label">Đội</string>
+    <string name="players_change_team">Đổi</string>
+    <string name="players_team_picker_title">Chọn đội</string>
+    <string name="players_team_picker_body">Mùa giải %1$s</string>
 
-    <string name="milestone_matches_title">Duyệt trận đấu</string>
-    <string name="milestone_matches_body">Toàn bộ trận của đội đang chọn, mới nhất trước, kèm chi tiết vote MOTM.</string>
-    <string name="milestone_matches_badge">M3</string>
+    <string name="players_mvp_badge">MVP gợi ý</string>
+    <string name="players_mvp_short">MVP</string>
+    <string name="players_sort_label">Sắp xếp</string>
+    <string name="players_sort_mvp">MOTM</string>
+    <string name="players_sort_over_10">≥10%</string>
+    <string name="players_sort_votes">Phiếu</string>
+    <string name="players_sort_total_pct">Σ%</string>
+    <string name="players_sort_avg_pct">TB%</string>
+    <string name="players_sort_ascending">Đang sắp xếp tăng dần</string>
+    <string name="players_sort_descending">Đang sắp xếp giảm dần</string>
 
-    <string name="milestone_data_title">Pipeline dữ liệu</string>
-    <string name="milestone_data_body">Tải trận mới từ CDN, tiến độ, báo lỗi và điều khiển reset.</string>
-    <string name="milestone_data_badge">M4</string>
+    <string name="players_metric_motm">MOTM</string>
+    <string name="players_metric_matches_10">≥10%</string>
+    <string name="players_metric_votes">Phiếu</string>
+    <string name="players_metric_total_pct">Σ%</string>
+    <string name="players_metric_avg">TB</string>
 
-    <string name="m0_note_title">Engine dữ liệu đã sẵn sàng</string>
-    <string name="m0_note_body">Lưu NDJSON, import seed và thống kê đã kiểm tra parity đã xong. Bước tiếp theo là dashboard tương tác.</string>
+    <string name="players_compare">So sánh</string>
+    <string name="players_compare_selected">Đã chọn %1$d/%2$d</string>
+    <string name="players_compare_hint">Chọn 2–3 cầu thủ</string>
+    <string name="players_compare_open">Xem so sánh</string>
+    <string name="players_compare_exit">Thoát chế độ so sánh</string>
+    <string name="players_compare_title">So sánh cầu thủ</string>
+    <string name="players_compare_body">Thống kê mùa giải cạnh nhau</string>
+    <string name="players_compare_select_player">Chọn %1$s để so sánh</string>
+
+    <string name="players_detail_title">Chi tiết cầu thủ</string>
+    <string name="players_detail_rank">Hạng %1$d</string>
+    <string name="players_detail_close">Đóng</string>
+
+    <string name="players_no_data_title">Chưa có dữ liệu trận</string>
+    <string name="players_no_data_body">Không tải được season đóng gói. Mở tab Dữ liệu để import.</string>
+    <string name="players_no_data_action">Đến tab Dữ liệu</string>
+    <string name="players_no_players_title">Không có cầu thủ cho %1$s</string>
+    <string name="players_no_players_body">Không cầu thủ nào vượt ngưỡng vote trong mùa %1$s. Thử đội hoặc mùa khác.</string>
+    <string name="players_loading">Đang tải dữ liệu trận…</string>
+    <string name="players_error_title">Không tải được dữ liệu</string>
+    <string name="players_error_body">Dữ liệu đã lưu vẫn còn trên máy. Hãy thử lại.</string>
+    <string name="players_retry">Thử lại</string>
 
     <string name="placeholder_matches_title">Duyệt trận đấu</string>
     <string name="placeholder_matches_body">Danh sách trận và chi tiết vote MOTM sẽ nằm ở đây.</string>
-
     <string name="placeholder_data_title">Dữ liệu &amp; tải về</string>
     <string name="placeholder_data_body">Import seed, tiến độ tải, báo lỗi và điều khiển dữ liệu local sẽ nằm ở đây.</string>
-
     <string name="placeholder_badge">Sẽ có ở %1$s</string>
 
-    <string name="content_app_logo">Logo MVP Predictor</string>
-    <string name="content_hero_logo">Linh vật MVP Predictor</string>
-    <string name="content_milestone_icon">Biểu tượng mốc</string>
-    <string name="content_tab_icon">Biểu tượng tab</string>
+    <string name="milestone_matches_badge">M3</string>
+    <string name="milestone_data_badge">M4</string>
 
-    <string name="chip_compose">Compose</string>
-    <string name="chip_material3">Material 3</string>
+    <string name="content_team_logo">Logo %1$s</string>
+    <string name="content_app_logo">Logo MVP Predictor</string>
+    <string name="content_tab_icon">Biểu tượng tab</string>
 </resources>

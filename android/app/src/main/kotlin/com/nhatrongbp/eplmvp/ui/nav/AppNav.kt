@@ -20,20 +20,24 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.nhatrongbp.eplmvp.R
+import com.nhatrongbp.eplmvp.di.AppContainer
 import com.nhatrongbp.eplmvp.ui.components.AppMark
+import com.nhatrongbp.eplmvp.ui.dashboard.DashboardViewModel
 import com.nhatrongbp.eplmvp.ui.data.DataScreen
 import com.nhatrongbp.eplmvp.ui.matches.MatchesScreen
-import com.nhatrongbp.eplmvp.ui.players.PlayersScreen
+import com.nhatrongbp.eplmvp.ui.players.PlayersRoute
 
 private object Routes {
     const val PLAYERS = "players"
@@ -55,12 +59,27 @@ private val destinations = listOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MVPApp() {
+fun MVPApp(container: AppContainer) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val currentDestination =
         destinations.firstOrNull { it.route == currentRoute } ?: destinations.first()
+
+    val dashboardFactory = remember(container) {
+        DashboardViewModel.factory(container.matchRepository)
+    }
+    val dashboardViewModel: DashboardViewModel = viewModel(factory = dashboardFactory)
+
+    val navigateToTab: (String) -> Unit = { route ->
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -97,13 +116,7 @@ fun MVPApp() {
                         selected = selected,
                         onClick = {
                             if (!selected) {
-                                navController.navigate(destination.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
+                                navigateToTab(destination.route)
                             }
                         },
                         icon = {
@@ -131,7 +144,10 @@ fun MVPApp() {
             modifier = Modifier.padding(innerPadding),
         ) {
             composable(Routes.PLAYERS) {
-                PlayersScreen()
+                PlayersRoute(
+                    viewModel = dashboardViewModel,
+                    onOpenData = { navigateToTab(Routes.DATA) },
+                )
             }
             composable(Routes.MATCHES) {
                 MatchesScreen()

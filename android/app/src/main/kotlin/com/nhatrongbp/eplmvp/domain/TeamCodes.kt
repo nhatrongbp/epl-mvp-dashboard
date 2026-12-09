@@ -38,4 +38,11 @@ object TeamCodes {
 
     /** Matches `TEAM_NAME_MAP.get(team_name, team_name[:3])` in Python. */
     fun prefix(teamName: String): String = nameToCode[teamName] ?: teamName.take(3)
+
+    private val codeToName: Map<String, String> by lazy {
+        nameToCode.entries.associate { (name, code) -> code to name }
+    }
+
+    /** Full club name for display; falls back to the code for unknown teams. */
+    fun displayName(teamCode: String): String = codeToName[teamCode] ?: teamCode
 }

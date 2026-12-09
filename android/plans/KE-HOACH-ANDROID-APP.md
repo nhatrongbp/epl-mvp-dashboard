@@ -1,8 +1,8 @@
 # Kế hoạch Android app — MVP Predictor (nội bộ)
 
 - Ngày lập: 2026-12-09
-- Trạng thái: M0, M1 hoàn tất (2026-12-09); M2 là bước tiếp theo
-- Build M1 đã cài và chạy trên thiết bị `R5GL41MZQ1Z`; seed import đủ 518 trận
+- Trạng thái: M0–M2 hoàn tất (2026-12-09); M3 là bước tiếp theo
+- Build M2 đã cài và chạy trên thiết bị `R5GL41MZQ1Z`; seed import đủ 518 trận
 - Vị trí dự án dự kiến: `android/`
 - Tài liệu tham chiếu: `README.md`, `views/dashboard.py`, `fetch_data.py`, `data_store.py`, `player_stats.py`, `seasons.py`
 
@@ -562,6 +562,8 @@ android/
           Match.kt
         ui/
           nav/AppNav.kt
+          dashboard/DashboardViewModel.kt
+          format/Formatters.kt
           players/...
           matches/...
           data/...
