@@ -53,7 +53,7 @@ WS /fb/       ──► số vote live từng option
 
 - **WS-first cho poll đang mở.** Có event (như test poll `485511`) mà `history.json` đã rỗng timeline nhưng server vẫn trả `/create/` và `/fb/`; tool vẫn hiển thị đủ 10 option.
 - Poll đã đóng dùng `history.json` làm kết quả cuối.
-- Một monitor WebSocket được giữ mở cho mỗi event đang mở. Supervisor kiểm tra mỗi 15 giây: tự bật monitor cho poll `open`/`extra` và poll `scheduled` trong vòng 10 phút trước giờ mở, tự tắt sau khi event đóng thêm 60 giây (để kịp nhận `/fb/` cuối). Tối đa 20 monitor (`MOTM_MAX_MONITORS`).
+- Một monitor WebSocket được giữ mở cho mỗi event đang mở. Monitor chỉ chạy khi có ít nhất một tab Vote Tool đang mở; rời sang Dashboard hoặc đóng tab cuối cùng sẽ dừng ngay, quay lại thì tự kết nối lại. Supervisor kiểm tra mỗi 15 giây: tự bật monitor cho poll `open`/`extra` và poll `scheduled` trong vòng 10 phút trước giờ mở, tự tắt sau khi event đóng thêm 60 giây (để kịp nhận `/fb/` cuối). Tối đa 20 monitor (`MOTM_MAX_MONITORS`).
 - UI đọc state trong bộ nhớ và tự cập nhật mỗi 2 giây. Có thể **tạm dừng tự động làm mới** ở sidebar; monitor WS vẫn chạy và nút **Làm mới** sẽ hiển thị snapshot mới nhất.
 - Có thể **Dừng tất cả monitor** ở sidebar để không còn WebSocket nền. Khi monitor tắt, nút trong tab Live đổi thành **Probe & làm mới**: mở WS probe một lần cho các poll open/extra đang hiển thị (read-only, không gửi vote) rồi cập nhật store.
 - Server chỉ push `/fb/` khoảng 10–15 giây/lần, nên dữ liệu live không tươi hơn mức đó; UI cảnh báo nếu dữ liệu live cũ hơn 45 giây (`MOTM_STALE_AFTER_SECONDS`).
@@ -161,7 +161,7 @@ WS /fb/       ──► số vote live từng option
 - Cap mặc định: 100 vote/job, 10 concurrency, delay tối thiểu 50ms.
   - Override: `MOTM_MAX_VOTES`, `MOTM_MAX_CONCURRENCY`.
   - Hard cap: 500 vote, 20 concurrency.
-- Monitor realtime: tối đa 20 event (`MOTM_MAX_MONITORS`), supervisor 15 giây (`MOTM_MONITOR_SYNC_SECONDS`), warmup 10 phút (`MOTM_MONITOR_WARMUP_MINUTES`), giữ socket thêm 60 giây sau khi đóng (`MOTM_MONITOR_STOP_GRACE_SECONDS`). Nút **Dừng tất cả monitor** tắt toàn bộ monitor nền; vote job đang chạy không bị dừng.
+- Monitor realtime: chỉ chạy khi có ít nhất một tab Vote Tool đang mở; rời trang/đóng tab cuối cùng sẽ dừng monitor ngay (vote job đang chạy vẫn tiếp tục). Tối đa 20 event (`MOTM_MAX_MONITORS`), supervisor 15 giây (`MOTM_MONITOR_SYNC_SECONDS`), warmup 10 phút (`MOTM_MONITOR_WARMUP_MINUTES`), giữ socket thêm 60 giây sau khi đóng (`MOTM_MONITOR_STOP_GRACE_SECONDS`). Nút **Dừng tất cả monitor** tắt toàn bộ monitor nền.
 - Poll không phải test: phải nhập lại `pollId` + tick xác nhận.
 - Audit log ghi event, poll, option, session id, frame vote, delta, lỗi.
 - Không lưu cookie/token; tool chỉ dùng anonymous session UUID.
@@ -224,7 +224,7 @@ vote/
 |---|---|
 | Không thấy poll mới | Bấm **Quét lại**; event thường chỉ mở ~20 phút sau trận |
 | Số live không tự nhảy | Kiểm tra toggle **Tự động làm mới**, cột **Theo dõi** trên poll card, và có đang đạt `MOTM_MAX_MONITORS` không; bấm **Làm mới** hoặc **Quét lại**. |
-| Muốn không có traffic nền | Bấm **Dừng tất cả monitor** và tắt **Tự động làm mới**; khi cần dữ liệu bấm **Probe & làm mới** (một WS probe read-only) hoặc **Quét lại**. |
+| Muốn không có traffic nền | Rời Vote Tool hoặc đóng tab cuối cùng: monitor tự dừng ngay. Có thể bấm **Dừng tất cả monitor** và tắt **Tự động làm mới**; khi cần dữ liệu bấm **Probe & làm mới** (một WS probe read-only) hoặc **Quét lại**. |
 | Poll test 485511 không tăng vote | Kiểm tra frame: server hiện nhận `pollId\|option:count\|`, **không** nhận `\|1:option:count\|`. Nếu socket đóng ngay sau vote, frame bị reject. Nếu không đóng, chờ 15–25s + fresh snapshot trước khi kết luận. |
 | `no_auth` / `no_feedback` | Mạng/proxy chặn WSS; thử tắt VPN/proxy hoặc kiểm tra `wss://edgeservers-nlb-europe.monterosa.cloud:443/ws` |
 | Ticket hiển thị `INCONCLUSIVE` dù delta 0 | Có attempt lỗi hoặc option khác tăng; xem log |

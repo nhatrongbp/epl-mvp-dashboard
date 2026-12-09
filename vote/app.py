@@ -17,6 +17,7 @@ from pathlib import Path
 
 # Make imports work whether Streamlit is started from the repo root or from
 # vote directly.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import streamlit as st  # noqa: E402
@@ -24,6 +25,7 @@ import streamlit as st  # noqa: E402
 import config  # noqa: E402
 import discovery  # noqa: E402
 import edge  # noqa: E402
+import monitor_presence  # noqa: E402
 import monterosa  # noqa: E402
 import profiles  # noqa: E402
 import transport  # noqa: E402
@@ -63,6 +65,11 @@ def get_store() -> ToolState:
 
 
 store = get_store()
+
+# The Vote Tool page is now active for this session; restart any monitors that
+# were stopped when the user previously left the page.
+monitor_presence.activate_current_page()
+store.sync_monitors()
 
 
 # ---------------------------------------------------------------------------

@@ -8,9 +8,12 @@ from pathlib import Path
 from unittest import mock
 
 TOOL_DIR = Path(__file__).resolve().parents[1]
+ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT_DIR))
 sys.path.insert(0, str(TOOL_DIR))
 
 import discovery  # noqa: E402
+import monitor_presence  # noqa: E402
 import monterosa  # noqa: E402
 from state import ToolState  # noqa: E402
 from utils import now_ts  # noqa: E402
@@ -91,11 +94,43 @@ class FakeManager:
         self.keep = set(keep)
         self.known = set(known)
 
-    def stop_all(self) -> None:
+    def stop_all(self, reason: str = "") -> None:
         self.stopped += 1
 
 
+class PresenceTests(unittest.TestCase):
+    def tearDown(self) -> None:
+        monitor_presence.set_stop_callback(None)
+        monitor_presence.deactivate_client("presence-a")
+        monitor_presence.deactivate_client("presence-b")
+
+    def test_stop_callback_fires_only_when_last_client_leaves(self):
+        calls: list[int] = []
+        monitor_presence.set_stop_callback(lambda: calls.append(1))
+
+        monitor_presence.activate_client("presence-a")
+        monitor_presence.activate_client("presence-b")
+
+        monitor_presence.deactivate_client("presence-a")
+        self.assertEqual(calls, [])
+        self.assertTrue(monitor_presence.has_active_pages())
+
+        monitor_presence.deactivate_client("presence-b")
+        self.assertEqual(calls, [1])
+        self.assertFalse(monitor_presence.has_active_pages())
+
+        monitor_presence.deactivate_client("presence-b")
+        self.assertEqual(calls, [1])
+
+
 class MonitorLifecycleTests(unittest.TestCase):
+    def setUp(self) -> None:
+        monitor_presence.activate_client("test-monitor-lifecycle")
+
+    def tearDown(self) -> None:
+        monitor_presence.set_stop_callback(None)
+        monitor_presence.deactivate_client("test-monitor-lifecycle")
+
     def test_sync_starts_live_and_warm_polls_and_prunes_closed(self):
         now = now_ts()
         store = ToolState()
@@ -154,6 +189,18 @@ class MonitorLifecycleTests(unittest.TestCase):
         store.set_monitors_enabled(True)
         self.assertTrue(store.monitors_are_enabled())
         self.assertIn("open", fake.ensured)
+
+    def test_no_vote_page_active_stops_instead_of_starting(self):
+        store = ToolState()
+        store.add_poll(make_poll("open", 1, now_ts() - 300))
+        fake = FakeManager()
+        store._monitor_manager = fake
+
+        monitor_presence.deactivate_client("test-monitor-lifecycle")
+        store.sync_monitors()
+
+        self.assertEqual(fake.ensured, [])
+        self.assertGreaterEqual(fake.stopped, 1)
 
 
 class ManualRefreshTests(unittest.TestCase):

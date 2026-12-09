@@ -8,7 +8,8 @@ The vote data comes from the Monterosa CDN API. Each match records every player'
 
 ```
 app.py              Streamlit multipage entrypoint (Dashboard + Vote Tool)
-views/dashboard.py  Dashboard page: data fetch, season/team filters, sorting, MVP suggestion, comparison
+monitor_presence.py Per-session Vote Tool presence tracking for monitor auto-stop
+views/dashboard.py  Dashboard page: data fetch, season/team filters, sorting, MVP suggestion, player comparison, match browser
 data_store.py       Per-season NDJSON storage helpers and legacy-layout migration
 fetch_data.py       Downloads match data from the Monterosa API -> data/matches/{season}.json
 seasons.py          Shared helpers: season detection (get_season) and valid-match check (is_valid_match)
@@ -101,12 +102,14 @@ venv\Scripts\streamlit run app.py
 
 Opens at `http://localhost:8501`. The top navigation has two pages:
 
-- **Dashboard** (`/`) — data fetch, season selector, team filter, sorting, MVP suggestion and player comparison.
+- **Dashboard** (`/`) — data fetch, season selector, team filter, sorting, MVP suggestion, player comparison, and a **Matches** tab listing every match of the selected team in the selected season.
 - **Vote Tool** (`/vote`) — the MOTM vote QA lab described below.
 
 ## MOTM Vote QA tool
 
 `vote/` is a separate internal QA tool for monitoring live Man of the Match polls and reproducing/verifying the vote-injection issue described in `vote/BAO-CAO-LO-HONG-VOTE-MOTM.md`. It sends real votes and must only be used on authorized test/staging polls.
+
+Live event monitors only run while at least one Vote Tool page is open. Leaving the page or closing the tab stops their WebSockets; returning reconnects them. A running vote job is not stopped.
 
 It can be opened from the multipage app or run standalone:
 

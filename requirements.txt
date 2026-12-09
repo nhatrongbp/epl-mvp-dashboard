@@ -1,5 +1,5 @@
 requests>=2.31
-streamlit>=1.50
+streamlit>=1.53
 pandas>=2.0
 
 # Vote Tool page (also listed in vote/requirements.txt)

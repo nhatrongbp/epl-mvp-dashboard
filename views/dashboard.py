@@ -8,6 +8,7 @@ import streamlit as st
 import data_store
 import fetch_data
 import player_stats
+from seasons import is_valid_match
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 LOGO_DIR = BASE_DIR / "assets"
@@ -48,7 +49,7 @@ def fmt_season(season):
 
 
 @st.cache_data(show_spinner="Loading season data…")
-def load_data(season, signature):
+def load_season_data(season, signature):
     """Build the player table from match data; signature invalidates the cache."""
     matches = data_store.load_matches(season)
     stats = player_stats.build_player_stats(matches)
@@ -67,7 +68,141 @@ def load_data(season, signature):
             }
         )
 
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows), matches
+
+
+def fmt_match_date(iso_value):
+    if not iso_value:
+        return "—"
+    try:
+        return datetime.fromisoformat(
+            str(iso_value).replace("Z", "+00:00")
+        ).strftime("%d/%m/%Y")
+    except (TypeError, ValueError):
+        return "—"
+
+
+def select_team_matches(matches, team_code):
+    """Return valid matches involving ``team_code``, newest first."""
+    selected = []
+    for match in matches:
+        if not is_valid_match(match.get("name", "")):
+            continue
+
+        team_a = match.get("teamA") or ""
+        team_b = match.get("teamB") or ""
+        if team_code not in (
+            player_stats.team_prefix(team_a),
+            player_stats.team_prefix(team_b),
+        ):
+            continue
+
+        selected.append(match)
+
+    return sorted(
+        selected,
+        key=lambda match: str(match.get("start_at_iso") or ""),
+        reverse=True,
+    )
+
+
+def mvp_index(match):
+    players = match.get("players") or []
+    index = match.get("mvp_index")
+    if isinstance(index, int) and 0 <= index < len(players):
+        return index
+    return None
+
+
+def render_match_detail(match):
+    players = match.get("players") or []
+    team_a = match.get("teamA") or "Unknown"
+    team_b = match.get("teamB") or "Unknown"
+    midpoint = len(players) / 2
+    winner_index = mvp_index(match)
+    winner = players[winner_index] if winner_index is not None else None
+
+    total_votes = sum(int(player.get("votes") or 0) for player in players)
+    st.caption(
+        f"{team_a} vs {team_b} · "
+        f"{fmt_match_date(match.get('start_at_iso'))} · "
+        f"Total votes: {total_votes:,}"
+    )
+
+    if winner:
+        winner_team = team_a if winner_index < midpoint else team_b
+        st.markdown(
+            f"🏆 **MOTM:** {winner.get('name') or 'Unknown'} "
+            f"({player_stats.team_prefix(winner_team)}) · "
+            f"{int(winner.get('votes') or 0):,} votes · "
+            f"{float(winner.get('percentage') or 0):.0f}%"
+        )
+    else:
+        st.caption("🏆 MOTM: —")
+
+    rows = []
+    for index, player in enumerate(players):
+        team_name = team_a if index < midpoint else team_b
+        is_winner = index == winner_index
+        rows.append(
+            {
+                "#": index + 1,
+                "Player": (
+                    ("🏆 " if is_winner else "")
+                    + str(player.get("name") or "Unknown")
+                ),
+                "Team": player_stats.team_prefix(team_name),
+                "Votes": int(player.get("votes") or 0),
+                "%": float(player.get("percentage") or 0),
+            }
+        )
+
+    st.dataframe(
+        rows,
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "#": st.column_config.NumberColumn("#", width="small"),
+            "Player": st.column_config.TextColumn("Player", width="large"),
+            "Votes": st.column_config.NumberColumn("Votes", width="small"),
+            "%": st.column_config.ProgressColumn(
+                "%",
+                min_value=0,
+                max_value=100,
+                format="%.1f%%",
+                width="medium",
+            ),
+        },
+    )
+
+
+def render_team_matches(matches, team_code, season):
+    team_matches = select_team_matches(matches, team_code)
+    if not team_matches:
+        st.info(
+            f"No matches for {team_code} in season {fmt_season(season)}."
+        )
+        return
+
+    st.caption(
+        f"{len(team_matches)} matches · newest first · "
+        "expand a match to see the full vote breakdown."
+    )
+
+    for match in team_matches:
+        team_a = match.get("teamA") or "Unknown"
+        team_b = match.get("teamB") or "Unknown"
+        venue = (
+            "Home"
+            if player_stats.team_prefix(team_a) == team_code
+            else "Away"
+        )
+        label = (
+            f"📅 {fmt_match_date(match.get('start_at_iso'))} · "
+            f"{team_a} vs {team_b} ({venue})"
+        )
+        with st.expander(label, expanded=False):
+            render_match_detail(match)
 
 
 def close_fetch_dialog():
@@ -225,6 +360,7 @@ seasons = data_store.list_seasons()
 selected_season = None
 selected_team = None
 df = pd.DataFrame()
+season_matches: list[dict] = []
 teams: list[str] = []
 
 if seasons:
@@ -232,7 +368,7 @@ if seasons:
         st.session_state["season_select"] = seasons[0]
     selected_season = st.session_state["season_select"]
 
-    df = load_data(
+    df, season_matches = load_season_data(
         selected_season,
         data_store.season_signature(selected_season),
     )
@@ -329,35 +465,41 @@ team_df = team_df.sort_values(by=sort_column, ascending=ascending)
 st.title("⚽ MVP Predictor Dashboard")
 st.subheader(f"📊 Season {fmt_season(selected_season)} — Team: {selected_team}")
 
-if not team_df.empty:
-    top_player = team_df.iloc[0]
-    st.success(
-        f"🔥 Suggested MVP: {top_player['player']} "
-        f"(Total votes: {top_player['total_votes']})"
+tab_players, tab_matches = st.tabs(["📊 Players", "📅 Matches"])
+
+with tab_players:
+    if not team_df.empty:
+        top_player = team_df.iloc[0]
+        st.success(
+            f"🔥 Suggested MVP: {top_player['player']} "
+            f"(Total votes: {top_player['total_votes']})"
+        )
+
+    # =========================
+    # TABLE DISPLAY
+    # =========================
+    display_df = team_df.drop(columns=["team"])
+    st.dataframe(
+        display_df,
+        width="stretch",
+        hide_index=True,
     )
 
-# =========================
-# TABLE DISPLAY
-# =========================
-display_df = team_df.drop(columns=["team"])
-st.dataframe(
-    display_df,
-    width="stretch",
-    hide_index=True,
-)
+    # =========================
+    # QUICK COMPARE
+    # =========================
+    st.subheader("⚖️ Compare Players")
 
-# =========================
-# QUICK COMPARE
-# =========================
-st.subheader("⚖️ Compare Players")
-
-selected_players = st.multiselect(
-    "Select players to compare",
-    team_df["player"].tolist(),
-)
-
-if selected_players:
-    compare_df = team_df[team_df["player"].isin(selected_players)].drop(
-        columns=["team"]
+    selected_players = st.multiselect(
+        "Select players to compare",
+        team_df["player"].tolist(),
     )
-    st.dataframe(compare_df, width="stretch", hide_index=True)
+
+    if selected_players:
+        compare_df = team_df[team_df["player"].isin(selected_players)].drop(
+            columns=["team"]
+        )
+        st.dataframe(compare_df, width="stretch", hide_index=True)
+
+with tab_matches:
+    render_team_matches(season_matches, selected_team, selected_season)

@@ -6,6 +6,7 @@ import threading
 import time
 
 import config
+import monitor_presence
 import monterosa
 from state import ToolState
 
@@ -84,6 +85,9 @@ class MonitorManager:
         self.lock = threading.Lock()
         self.monitors: dict[str, EventMonitor] = {}
         self._supervisor: threading.Thread | None = None
+        monitor_presence.set_stop_callback(
+            lambda: self.stop_all("không có Vote Tool nào đang mở")
+        )
 
     def ensure(self, event_id: str) -> EventMonitor | None:
         if not self.store.monitors_are_enabled():
@@ -133,13 +137,13 @@ class MonitorManager:
             monitor.stop()
             self.store.set_monitor_status(event_id, "stopped", reason)
 
-    def stop_all(self) -> None:
+    def stop_all(self, reason: str = "đã dừng theo dõi") -> None:
         with self.lock:
             monitors = list(self.monitors.items())
             self.monitors.clear()
         for event_id, monitor in monitors:
             monitor.stop()
-            self.store.set_monitor_status(event_id, "stopped", "đã dừng theo dõi")
+            self.store.set_monitor_status(event_id, "stopped", reason)
 
     def start_supervisor(self) -> None:
         with self.lock:
@@ -157,6 +161,9 @@ class MonitorManager:
         while True:
             time.sleep(interval)
             try:
+                if not monitor_presence.has_active_pages():
+                    self.stop_all("không có Vote Tool nào đang mở")
+                    continue
                 self.store.sync_monitors()
             except Exception:  # noqa: BLE001 - supervisor must keep running
                 pass

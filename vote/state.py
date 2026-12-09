@@ -10,6 +10,7 @@ from typing import Any
 
 import config
 import discovery
+import monitor_presence
 import monterosa
 from utils import now_ts
 
@@ -443,6 +444,11 @@ class ToolState:
                 manager.stop_all()
             return
 
+        if not monitor_presence.has_active_pages():
+            if manager is not None:
+                manager.stop_all("không có Vote Tool nào đang mở")
+            return
+
         at_ts = now_ts()
         warmup_seconds = config.MONITOR_WARMUP_MINUTES * 60
         active: list[str] = []
@@ -501,6 +507,9 @@ class ToolState:
             still_enabled = self.monitors_enabled
         if not still_enabled:
             manager.stop_all()
+            return
+        if not monitor_presence.has_active_pages():
+            manager.stop_all("không có Vote Tool nào đang mở")
             return
         for event_id in ensure_events:
             manager.ensure(event_id)
