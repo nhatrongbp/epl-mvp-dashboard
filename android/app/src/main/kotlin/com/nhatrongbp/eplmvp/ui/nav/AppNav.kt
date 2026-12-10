@@ -2,14 +2,14 @@ package com.nhatrongbp.eplmvp.ui.nav
 
 import android.net.Uri
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -23,11 +23,12 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -39,7 +40,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.nhatrongbp.eplmvp.R
 import com.nhatrongbp.eplmvp.di.AppContainer
-import com.nhatrongbp.eplmvp.ui.components.AppMark
+import com.nhatrongbp.eplmvp.ui.components.DashboardTopBar
+import com.nhatrongbp.eplmvp.ui.components.TeamPickerSheet
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardViewModel
 import com.nhatrongbp.eplmvp.ui.data.DataRoute
 import com.nhatrongbp.eplmvp.ui.data.DataViewModel
@@ -62,13 +64,28 @@ private object Routes {
 private data class TopLevelDestination(
     val route: String,
     @param:StringRes val labelRes: Int,
-    val icon: ImageVector,
+    val icon: @Composable () -> Unit,
 )
 
 private val destinations = listOf(
-    TopLevelDestination(Routes.PLAYERS, R.string.tab_players, Icons.Filled.Person),
-    TopLevelDestination(Routes.MATCHES, R.string.tab_matches, Icons.Filled.DateRange),
-    TopLevelDestination(Routes.DATA, R.string.tab_data, Icons.Filled.Settings),
+    TopLevelDestination(Routes.PLAYERS, R.string.tab_players) {
+        Icon(
+            imageVector = Icons.Filled.Person,
+            contentDescription = stringResource(R.string.content_tab_icon),
+        )
+    },
+    TopLevelDestination(Routes.MATCHES, R.string.tab_matches) {
+        Icon(
+            imageVector = Icons.Filled.DateRange,
+            contentDescription = stringResource(R.string.content_tab_icon),
+        )
+    },
+    TopLevelDestination(Routes.DATA, R.string.tab_data) {
+        Icon(
+            imageVector = Icons.Filled.Storage,
+            contentDescription = stringResource(R.string.content_tab_icon),
+        )
+    },
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -78,13 +95,14 @@ fun MVPApp(container: AppContainer) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val isMatchDetail = currentRoute == Routes.MATCH_DETAIL
-    val currentDestination =
-        destinations.firstOrNull { it.route == currentRoute } ?: destinations.first()
 
     val dashboardFactory = remember(container) {
         DashboardViewModel.factory(container.matchRepository)
     }
     val dashboardViewModel: DashboardViewModel = viewModel(factory = dashboardFactory)
+    val dashboardState by dashboardViewModel.uiState.collectAsStateWithLifecycle()
+
+    var teamPickerOpen by rememberSaveable { mutableStateOf(false) }
 
     val dataFactory = remember(container) {
         DataViewModel.factory(
@@ -94,7 +112,6 @@ fun MVPApp(container: AppContainer) {
         )
     }
     val dataViewModel: DataViewModel = viewModel(factory = dataFactory)
-    val dataState by dataViewModel.uiState.collectAsStateWithLifecycle()
 
     val navigateToTab: (String) -> Unit = { route ->
         navController.navigate(route) {
@@ -109,40 +126,54 @@ fun MVPApp(container: AppContainer) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                title = {
-                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            when {
+                isMatchDetail -> TopAppBar(
+                    title = {
                         Text(
-                            text = stringResource(R.string.app_name),
+                            text = stringResource(R.string.matches_detail_title),
                             style = MaterialTheme.typography.titleLarge,
                         )
-                        Text(
-                            text = if (isMatchDetail) {
-                                stringResource(R.string.matches_detail_title)
-                            } else {
-                                stringResource(currentDestination.labelRes)
-                            },
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                },
-                navigationIcon = {
-                    if (isMatchDetail) {
+                    },
+                    navigationIcon = {
                         IconButton(onClick = { navController.popBackStack() }) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = stringResource(R.string.matches_detail_back),
                             )
                         }
-                    } else {
-                        AppMark(size = 34.dp)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                ),
-            )
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background,
+                    ),
+                )
+
+                currentRoute == Routes.DATA -> TopAppBar(
+                    title = {
+                        Text(
+                            text = stringResource(R.string.tab_data),
+                            style = MaterialTheme.typography.titleLarge,
+                        )
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background,
+                    ),
+                )
+
+                else -> TopAppBar(
+                    title = {
+                        DashboardTopBar(
+                            team = dashboardState.selectedTeam,
+                            season = dashboardState.selectedSeason,
+                            seasons = dashboardState.seasons,
+                            onOpenTeamPicker = { teamPickerOpen = true },
+                            onSelectSeason = dashboardViewModel::selectSeason,
+                        )
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background,
+                    ),
+                )
+            }
         },
         bottomBar = {
             if (!isMatchDetail) {
@@ -159,10 +190,7 @@ fun MVPApp(container: AppContainer) {
                                 }
                             },
                             icon = {
-                                Icon(
-                                    imageVector = destination.icon,
-                                    contentDescription = stringResource(R.string.content_tab_icon),
-                                )
+                                destination.icon()
                             },
                             label = {
                                 Text(stringResource(destination.labelRes))
@@ -182,6 +210,10 @@ fun MVPApp(container: AppContainer) {
             navController = navController,
             startDestination = Routes.PLAYERS,
             modifier = Modifier.padding(innerPadding),
+            enterTransition = { EnterTransition.None },
+            exitTransition = { ExitTransition.None },
+            popEnterTransition = { EnterTransition.None },
+            popExitTransition = { ExitTransition.None },
         ) {
             composable(Routes.PLAYERS) {
                 PlayersRoute(
@@ -192,9 +224,8 @@ fun MVPApp(container: AppContainer) {
             composable(Routes.MATCHES) {
                 MatchesRoute(
                     viewModel = dashboardViewModel,
-                    isRefreshing = dataState.fetchState.isRunning,
-                    onRefresh = { dataViewModel.startFetch(forceRefresh = false) },
                     onOpenData = { navigateToTab(Routes.DATA) },
+                    onOpenTeamPicker = { teamPickerOpen = true },
                     onOpenMatch = { season, configId ->
                         navController.navigate(Routes.matchDetail(season, configId)) {
                             launchSingleTop = true
@@ -228,5 +259,18 @@ fun MVPApp(container: AppContainer) {
                 MatchDetailRoute(viewModel = detailViewModel)
             }
         }
+    }
+
+    if (teamPickerOpen) {
+        TeamPickerSheet(
+            teams = dashboardState.teams,
+            selectedTeam = dashboardState.selectedTeam,
+            season = dashboardState.selectedSeason,
+            onSelect = { teamCode ->
+                dashboardViewModel.selectTeam(teamCode)
+                teamPickerOpen = false
+            },
+            onDismiss = { teamPickerOpen = false },
+        )
     }
 }

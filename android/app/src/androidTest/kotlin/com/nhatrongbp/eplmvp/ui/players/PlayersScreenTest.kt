@@ -10,13 +10,11 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import com.nhatrongbp.eplmvp.domain.PlayerSortField
 import com.nhatrongbp.eplmvp.domain.PlayerStat
-import com.nhatrongbp.eplmvp.ui.components.TeamPickerTags
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardUiState
 import com.nhatrongbp.eplmvp.ui.theme.MVPPredictorTheme
 import org.junit.Assert.assertEquals
@@ -27,32 +25,6 @@ import org.junit.Test
 class PlayersScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
-
-    @Test
-    fun seasonSelectorOpensAndSelectsSeason() {
-        var selected: String? = null
-        setScreen(onSelectSeason = { selected = it })
-
-        composeRule.onNodeWithTag(PlayersTestTags.SeasonSelector).performClick()
-        composeRule.onNodeWithText("2025/2026").performClick()
-
-        assertEquals("2025-2026", selected)
-    }
-
-    @Test
-    fun teamSelectorOpensPickerAndSelectsTeam() {
-        var selected: String? = null
-        setScreen(onSelectTeam = { selected = it })
-
-        composeRule.onNodeWithTag(PlayersTestTags.TeamSelector).performClick()
-        waitForTag(TeamPickerTags.Sheet)
-
-        composeRule.onNodeWithTag(TeamPickerTags.option("CHE"))
-            .performScrollTo()
-            .performClick()
-
-        assertEquals("CHE", selected)
-    }
 
     @Test
     fun sortChipAndDirectionSendEvents() {
@@ -79,8 +51,6 @@ class PlayersScreenTest {
             MVPPredictorTheme {
                 PlayersScreen(
                     state = state,
-                    onSelectSeason = {},
-                    onSelectTeam = {},
                     onSortField = {},
                     onToggleSortDirection = {},
                     onEnterCompareMode = {
@@ -130,8 +100,6 @@ class PlayersScreenTest {
     }
 
     private fun setScreen(
-        onSelectSeason: (String) -> Unit = {},
-        onSelectTeam: (String) -> Unit = {},
         onSortField: (PlayerSortField) -> Unit = {},
         onToggleSortDirection: () -> Unit = {},
     ) {
@@ -140,8 +108,6 @@ class PlayersScreenTest {
             MVPPredictorTheme {
                 PlayersScreen(
                     state = state,
-                    onSelectSeason = onSelectSeason,
-                    onSelectTeam = onSelectTeam,
                     onSortField = onSortField,
                     onToggleSortDirection = onToggleSortDirection,
                     onEnterCompareMode = {},

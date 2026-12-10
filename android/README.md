@@ -153,7 +153,7 @@ app/src/main/kotlin/com/nhatrongbp/eplmvp/
   ui/players/            Players dashboard, sort, compare
   ui/matches/            Matches browser + match detail + pull-to-refresh
   ui/data/               Data tab: fetch, progress, history, reset, about
-  ui/components/         AppMark, TeamLogo, selectors, screen states
+  ui/components/         TeamLogo, top bar selectors, screen states
   ui/theme/              Material 3 theme + typography
 app/src/test/kotlin/     Unit test, API/mapper/fetch tests + parity test
 app/src/test/resources/  Fixture JSON sinh từ Python
@@ -168,4 +168,4 @@ Icon được generate từ `../assets/logo_cursed.png` bằng:
 .\tools\generate_app_icons.ps1
 ```
 
-Script tạo adaptive icon foreground, legacy mipmap icons và bản logo dùng trong UI.
+Script tạo adaptive icon foreground và legacy mipmap icons với nền gradient EPL green → cyan.

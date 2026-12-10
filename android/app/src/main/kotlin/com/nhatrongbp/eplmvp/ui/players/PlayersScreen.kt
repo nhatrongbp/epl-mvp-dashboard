@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -71,10 +70,7 @@ import com.nhatrongbp.eplmvp.domain.PlayerStat
 import com.nhatrongbp.eplmvp.domain.TeamCodes
 import com.nhatrongbp.eplmvp.ui.components.LoadingState
 import com.nhatrongbp.eplmvp.ui.components.MessageState
-import com.nhatrongbp.eplmvp.ui.components.SeasonSelectorButton
 import com.nhatrongbp.eplmvp.ui.components.TeamLogo
-import com.nhatrongbp.eplmvp.ui.components.TeamPickerSheet
-import com.nhatrongbp.eplmvp.ui.components.TeamSelectorCard
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardUiState
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardViewModel
 import com.nhatrongbp.eplmvp.ui.format.formatPercent
@@ -87,8 +83,6 @@ import com.nhatrongbp.eplmvp.ui.theme.MVPPredictorTheme
 object PlayersTestTags {
     const val Screen = "players_screen"
     const val List = "players_list"
-    const val SeasonSelector = "players_season_selector"
-    const val TeamSelector = "players_team_selector"
     const val MvpCard = "players_mvp_card"
     const val SortDirection = "players_sort_direction"
     const val CompareButton = "players_compare_button"
@@ -112,8 +106,6 @@ fun PlayersRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     PlayersScreen(
         state = state,
-        onSelectSeason = viewModel::selectSeason,
-        onSelectTeam = viewModel::selectTeam,
         onSortField = viewModel::setSortField,
         onToggleSortDirection = viewModel::toggleSortDirection,
         onEnterCompareMode = viewModel::enterCompareMode,
@@ -128,8 +120,6 @@ fun PlayersRoute(
 @Composable
 fun PlayersScreen(
     state: DashboardUiState,
-    onSelectSeason: (String) -> Unit,
-    onSelectTeam: (String) -> Unit,
     onSortField: (PlayerSortField) -> Unit,
     onToggleSortDirection: () -> Unit,
     onEnterCompareMode: () -> Unit,
@@ -139,7 +129,6 @@ fun PlayersScreen(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var teamPickerOpen by rememberSaveable { mutableStateOf(false) }
     var compareSheetOpen by rememberSaveable { mutableStateOf(false) }
     var detailPlayerKey by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -179,16 +168,6 @@ fun PlayersScreen(
                     ),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    item(key = "header") {
-                        PlayersHeader(
-                            season = state.selectedSeason,
-                            seasons = state.seasons,
-                            team = state.selectedTeam,
-                            onSelectSeason = onSelectSeason,
-                            onChangeTeam = { teamPickerOpen = true },
-                        )
-                    }
-
                     state.mvp?.let { mvp ->
                         item(key = "mvp") {
                             MvpHeroCard(mvp = mvp)
@@ -252,19 +231,6 @@ fun PlayersScreen(
         }
     }
 
-    if (teamPickerOpen) {
-        TeamPickerSheet(
-            teams = state.teams,
-            selectedTeam = state.selectedTeam,
-            season = state.selectedSeason,
-            onSelect = { teamCode ->
-                onSelectTeam(teamCode)
-                teamPickerOpen = false
-            },
-            onDismiss = { teamPickerOpen = false },
-        )
-    }
-
     if (compareSheetOpen) {
         val selectedPlayers = state.players.filter { it.key in state.compareSelection }
         ComparePlayersSheet(
@@ -284,43 +250,8 @@ fun PlayersScreen(
 }
 
 // ---------------------------------------------------------------------------
-// Header, MVP and controls
+// MVP and controls
 // ---------------------------------------------------------------------------
-
-@Composable
-private fun PlayersHeader(
-    season: String?,
-    seasons: List<String>,
-    team: String?,
-    onSelectSeason: (String) -> Unit,
-    onChangeTeam: () -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.players_season_label),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.weight(1f))
-            SeasonSelectorButton(
-                season = season,
-                seasons = seasons,
-                onSelectSeason = onSelectSeason,
-                modifier = Modifier.testTag(PlayersTestTags.SeasonSelector),
-            )
-        }
-
-        TeamSelectorCard(
-            team = team,
-            onChangeTeam = onChangeTeam,
-            modifier = Modifier.testTag(PlayersTestTags.TeamSelector),
-        )
-    }
-}
 
 @Composable
 private fun MvpHeroCard(mvp: PlayerStat) {
@@ -902,8 +833,6 @@ private fun PlayersScreenPreview() {
                 players = players,
                 mvp = players.first(),
             ),
-            onSelectSeason = {},
-            onSelectTeam = {},
             onSortField = {},
             onToggleSortDirection = {},
             onEnterCompareMode = {},

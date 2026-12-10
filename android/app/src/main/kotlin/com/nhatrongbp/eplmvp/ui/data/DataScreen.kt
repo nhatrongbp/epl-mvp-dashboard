@@ -19,12 +19,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -39,16 +36,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -74,13 +67,7 @@ object DataTestTags {
     const val FetchStatus = "data_fetch_status"
     const val FetchProgress = "data_fetch_progress"
     const val FetchCancel = "data_fetch_cancel"
-    const val FetchRetry = "data_fetch_retry"
     const val FetchNew = "data_fetch_new"
-    const val ForceRefresh = "data_force_refresh"
-    const val Reset = "data_reset"
-    const val ConfirmForceDialog = "data_confirm_force"
-    const val ConfirmResetDialog = "data_confirm_reset"
-    const val ConfirmAction = "data_confirm_action"
     const val History = "data_history"
     const val Overview = "data_overview"
     const val About = "data_about"
@@ -96,9 +83,7 @@ fun DataRoute(
     DataScreen(
         state = state,
         onFetchNew = { viewModel.startFetch(forceRefresh = false) },
-        onForceRefresh = { viewModel.startFetch(forceRefresh = true) },
         onCancelFetch = viewModel::cancelFetch,
-        onReset = viewModel::resetToSeed,
         onReloadInfo = viewModel::reloadOverview,
         modifier = modifier,
     )
@@ -108,46 +93,10 @@ fun DataRoute(
 fun DataScreen(
     state: DataUiState,
     onFetchNew: () -> Unit,
-    onForceRefresh: () -> Unit,
     onCancelFetch: () -> Unit,
-    onReset: () -> Unit,
     onReloadInfo: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var confirmForce by rememberSaveable { mutableStateOf(false) }
-    var confirmReset by rememberSaveable { mutableStateOf(false) }
-
-    if (confirmForce) {
-        ConfirmDialog(
-            tag = DataTestTags.ConfirmForceDialog,
-            icon = Icons.Filled.Refresh,
-            title = stringResource(R.string.data_confirm_force_title),
-            body = stringResource(R.string.data_confirm_force_body),
-            confirmLabel = stringResource(R.string.data_confirm_force_action),
-            onConfirm = {
-                confirmForce = false
-                onForceRefresh()
-            },
-            onDismiss = { confirmForce = false },
-        )
-    }
-
-    if (confirmReset) {
-        ConfirmDialog(
-            tag = DataTestTags.ConfirmResetDialog,
-            icon = Icons.Filled.Delete,
-            title = stringResource(R.string.data_confirm_reset_title),
-            body = stringResource(R.string.data_confirm_reset_body),
-            confirmLabel = stringResource(R.string.data_confirm_reset_action),
-            destructive = true,
-            onConfirm = {
-                confirmReset = false
-                onReset()
-            },
-            onDismiss = { confirmReset = false },
-        )
-    }
-
     if (state.isLoading) {
         LoadingState(
             message = stringResource(R.string.data_loading),
@@ -173,17 +122,6 @@ fun DataScreen(
                 state = state.fetchState,
                 onCancelFetch = onCancelFetch,
                 onFetchNew = onFetchNew,
-                onForceRefresh = onForceRefresh,
-            )
-        }
-
-        item(key = "actions") {
-            ActionsCard(
-                enabled = !state.fetchState.isRunning && state.resetStatus != ResetStatus.RUNNING,
-                resetStatus = state.resetStatus,
-                onFetchNew = onFetchNew,
-                onForceRefreshClick = { confirmForce = true },
-                onResetClick = { confirmReset = true },
             )
         }
 
@@ -219,7 +157,6 @@ private fun FetchStatusCard(
     state: FetchState,
     onCancelFetch: () -> Unit,
     onFetchNew: () -> Unit,
-    onForceRefresh: () -> Unit,
 ) {
     SectionCard(modifier = Modifier.testTag(DataTestTags.FetchStatus)) {
         when (state) {
@@ -267,12 +204,23 @@ private fun FetchStatusCard(
                     maxLines = 4,
                     overflow = TextOverflow.Ellipsis,
                 )
-                TextButton(
-                    onClick = if (state.forceRefresh) onForceRefresh else onFetchNew,
-                    modifier = Modifier.testTag(DataTestTags.FetchRetry),
-                ) {
-                    Text(stringResource(R.string.data_fetch_retry))
-                }
+            }
+        }
+
+        if (state !is FetchState.Running) {
+            FilledTonalButton(
+                onClick = onFetchNew,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(DataTestTags.FetchNew),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Refresh,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.data_fetch_new))
             }
         }
     }
@@ -362,115 +310,6 @@ private fun runningStageLabel(state: FetchState.Running): String {
         FetchStage.SAVED -> stringResource(R.string.data_fetch_stage_saved, name)
         FetchStage.SKIPPED -> stringResource(R.string.data_fetch_stage_skipped, name)
         FetchStage.FAILED -> stringResource(R.string.data_fetch_stage_failed, name)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// Actions
-// ---------------------------------------------------------------------------
-
-@Composable
-private fun ActionsCard(
-    enabled: Boolean,
-    resetStatus: ResetStatus,
-    onFetchNew: () -> Unit,
-    onForceRefreshClick: () -> Unit,
-    onResetClick: () -> Unit,
-) {
-    SectionCard {
-        Text(
-            text = stringResource(R.string.data_actions_title),
-            style = MaterialTheme.typography.titleMedium,
-        )
-
-        FilledTonalButton(
-            onClick = onFetchNew,
-            enabled = enabled,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(DataTestTags.FetchNew),
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Refresh,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.data_fetch_new))
-        }
-
-        OutlinedButton(
-            onClick = onForceRefreshClick,
-            enabled = enabled,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(DataTestTags.ForceRefresh),
-        ) {
-            Text(stringResource(R.string.data_fetch_force))
-        }
-        Text(
-            text = stringResource(R.string.data_fetch_force_hint),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        HorizontalDivider(
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-        )
-
-        TextButton(
-            onClick = onResetClick,
-            enabled = enabled,
-            colors = ButtonDefaults.textButtonColors(
-                contentColor = MaterialTheme.colorScheme.error,
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(DataTestTags.Reset),
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Delete,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.data_reset))
-        }
-        Text(
-            text = stringResource(R.string.data_reset_hint),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        when (resetStatus) {
-            ResetStatus.IDLE -> Unit
-
-            ResetStatus.RUNNING -> Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(16.dp),
-                    strokeWidth = 2.dp,
-                )
-                Text(
-                    text = stringResource(R.string.data_reset_running),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-
-            ResetStatus.DONE -> Text(
-                text = stringResource(R.string.data_reset_done),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.secondary,
-            )
-
-            ResetStatus.ERROR -> Text(
-                text = stringResource(R.string.data_reset_error),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
     }
 }
 
@@ -815,51 +654,6 @@ private fun SectionTitle(
     }
 }
 
-@Composable
-private fun ConfirmDialog(
-    tag: String,
-    icon: ImageVector,
-    title: String,
-    body: String,
-    confirmLabel: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-    destructive: Boolean = false,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        modifier = Modifier.testTag(tag),
-        icon = {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-            )
-        },
-        title = { Text(title) },
-        text = { Text(body) },
-        confirmButton = {
-            TextButton(
-                onClick = onConfirm,
-                modifier = Modifier.testTag(DataTestTags.ConfirmAction),
-                colors = if (destructive) {
-                    ButtonDefaults.textButtonColors(
-                        contentColor = MaterialTheme.colorScheme.error,
-                    )
-                } else {
-                    ButtonDefaults.textButtonColors()
-                },
-            ) {
-                Text(confirmLabel, fontWeight = FontWeight.SemiBold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.data_confirm_cancel))
-            }
-        },
-    )
-}
-
 private const val MAX_VISIBLE_FAILURES = 20
 
 // ---------------------------------------------------------------------------
@@ -903,9 +697,7 @@ private fun DataScreenPreview() {
                 ),
             ),
             onFetchNew = {},
-            onForceRefresh = {},
             onCancelFetch = {},
-            onReset = {},
             onReloadInfo = {},
         )
     }
@@ -929,9 +721,7 @@ private fun DataScreenRunningPreview() {
                 ),
             ),
             onFetchNew = {},
-            onForceRefresh = {},
             onCancelFetch = {},
-            onReset = {},
             onReloadInfo = {},
         )
     }

@@ -7,9 +7,6 @@
 
     <string name="season_unknown">Unknown</string>
 
-    <string name="players_season_label">Season</string>
-    <string name="players_team_label">Team</string>
-    <string name="players_change_team">Change</string>
     <string name="players_team_picker_title">Choose a team</string>
     <string name="players_team_picker_body">Season %1$s</string>
 
@@ -105,17 +102,8 @@
     <string name="data_fetch_seasons">Seasons updated: %1$s</string>
     <string name="data_fetch_error_title">Couldn’t fetch data</string>
     <string name="data_fetch_error_body">Your saved matches were not changed. Check your connection and try again.</string>
-    <string name="data_fetch_retry">Try again</string>
 
-    <string name="data_actions_title">Data controls</string>
     <string name="data_fetch_new">Fetch new matches</string>
-    <string name="data_fetch_force">Refresh all data</string>
-    <string name="data_fetch_force_hint">Re-download every MOTM match to pick up final vote totals.</string>
-    <string name="data_reset">Reset to bundled seed</string>
-    <string name="data_reset_hint">Delete local matches and restore the snapshot that shipped with the app.</string>
-    <string name="data_reset_running">Resetting local data…</string>
-    <string name="data_reset_done">Local data restored from the bundled seed.</string>
-    <string name="data_reset_error">Couldn’t reset local data. Your files were not changed.</string>
 
     <string name="data_history_title">Last fetch</string>
     <string name="data_history_empty">No fetch has run on this device yet.</string>
@@ -139,15 +127,7 @@
     <string name="data_about_version">App version %1$s</string>
     <string name="data_about_note">Internal team build. Not published on Google Play.</string>
 
-    <string name="data_confirm_force_title">Refresh all data?</string>
-    <string name="data_confirm_force_body">Every MOTM match will be downloaded again. This can take a few minutes and uses mobile data.</string>
-    <string name="data_confirm_force_action">Refresh all</string>
-    <string name="data_confirm_reset_title">Reset to bundled seed?</string>
-    <string name="data_confirm_reset_body">Every local match file will be deleted and replaced with the seed snapshot from the APK. Fetched matches that are not in the seed will be lost.</string>
-    <string name="data_confirm_reset_action">Reset data</string>
-    <string name="data_confirm_cancel">Cancel</string>
-
     <string name="content_team_logo">%1$s logo</string>
-    <string name="content_app_logo">MVP Predictor logo</string>
+    <string name="content_team_selector">Team selector, current %1$s</string>
     <string name="content_tab_icon">Tab icon</string>
 </resources>

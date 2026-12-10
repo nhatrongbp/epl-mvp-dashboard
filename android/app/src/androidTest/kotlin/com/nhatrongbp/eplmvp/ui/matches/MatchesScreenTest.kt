@@ -2,17 +2,16 @@ package com.nhatrongbp.eplmvp.ui.matches
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.nhatrongbp.eplmvp.domain.Match
 import com.nhatrongbp.eplmvp.domain.PlayerVote
-import com.nhatrongbp.eplmvp.ui.components.TeamPickerTags
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardUiState
 import com.nhatrongbp.eplmvp.ui.theme.MVPPredictorTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -37,54 +36,33 @@ class MatchesScreenTest {
 
     @Test
     fun emptyStateOpensTeamPicker() {
-        setScreen(matches = emptyList())
+        var opened = false
+        setScreen(
+            matches = emptyList(),
+            onOpenTeamPicker = { opened = true },
+        )
 
         composeRule.onNodeWithTag(MatchesTestTags.Empty).assertIsDisplayed()
         composeRule.onNodeWithText("Change team").performScrollTo().performClick()
 
-        waitForTag(TeamPickerTags.Sheet)
-        composeRule.onNodeWithTag(TeamPickerTags.Sheet).assertIsDisplayed()
-    }
-
-    @Test
-    fun teamSelectorOpensPickerAndSelectsTeam() {
-        var selected: String? = null
-        setScreen(onSelectTeam = { selected = it })
-
-        composeRule.onNodeWithTag(MatchesTestTags.TeamSelector).performClick()
-        waitForTag(TeamPickerTags.Sheet)
-
-        composeRule.onNodeWithTag(TeamPickerTags.option("CHE"))
-            .performScrollTo()
-            .performClick()
-
-        assertEquals("CHE", selected)
+        assertTrue(opened)
     }
 
     private fun setScreen(
         matches: List<Match> = listOf(sampleMatch()),
-        onSelectTeam: (String) -> Unit = {},
+        onOpenTeamPicker: () -> Unit = {},
         onOpenMatch: (Match) -> Unit = {},
     ) {
         composeRule.setContent {
             MVPPredictorTheme {
                 MatchesScreen(
                     state = sampleState(matches = matches),
-                    onSelectSeason = {},
-                    onSelectTeam = onSelectTeam,
                     onRetry = {},
                     onOpenData = {},
+                    onOpenTeamPicker = onOpenTeamPicker,
                     onOpenMatch = onOpenMatch,
                 )
             }
-        }
-    }
-
-    private fun waitForTag(tag: String) {
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag(tag)
-                .fetchSemanticsNodes()
-                .isNotEmpty()
         }
     }
 

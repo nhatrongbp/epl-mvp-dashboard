@@ -43,13 +43,13 @@ function New-LogoIcon {
         }
 
         if (-not $Transparent) {
-            $dark = [System.Drawing.Color]::FromArgb(255, 5, 0, 8)
-            $light = [System.Drawing.Color]::FromArgb(255, 27, 3, 34)
+            $green = [System.Drawing.Color]::FromArgb(255, 0, 255, 135)
+            $cyan = [System.Drawing.Color]::FromArgb(255, 4, 245, 255)
             $brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
                 (New-Object System.Drawing.Point 0, 0),
                 (New-Object System.Drawing.Point $Size, $Size),
-                $light,
-                $dark
+                $green,
+                $cyan
             )
             try {
                 $graphics.FillRectangle($brush, 0, 0, $Size, $Size)
@@ -98,8 +98,4 @@ foreach ($entry in $densitySizes.GetEnumerator()) {
 
 New-LogoIcon -Size 432 -OutputPath (Join-Path $resPath "drawable-nodpi\ic_launcher_foreground.png") -Round $false -Transparent $true -Scale 0.70
 
-$logoDestination = Join-Path $resPath "drawable-nodpi\logo_cursed.png"
-New-Item -ItemType Directory -Force -Path (Split-Path -Parent $logoDestination) | Out-Null
-Copy-Item -Force $sourcePath $logoDestination
-
-Write-Host "Generated launcher icons and logo asset in $resPath"
+Write-Host "Generated launcher icons in $resPath"

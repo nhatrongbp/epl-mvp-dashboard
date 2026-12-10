@@ -7,9 +7,6 @@
 
     <string name="season_unknown">Không rõ</string>
 
-    <string name="players_season_label">Mùa giải</string>
-    <string name="players_team_label">Đội</string>
-    <string name="players_change_team">Đổi</string>
     <string name="players_team_picker_title">Chọn đội</string>
     <string name="players_team_picker_body">Mùa giải %1$s</string>
 
@@ -104,17 +101,8 @@
     <string name="data_fetch_seasons">Mùa đã cập nhật: %1$s</string>
     <string name="data_fetch_error_title">Không tải được dữ liệu</string>
     <string name="data_fetch_error_body">Dữ liệu đã lưu không bị thay đổi. Kiểm tra kết nối rồi thử lại.</string>
-    <string name="data_fetch_retry">Thử lại</string>
 
-    <string name="data_actions_title">Điều khiển dữ liệu</string>
     <string name="data_fetch_new">Tải trận mới</string>
-    <string name="data_fetch_force">Tải lại toàn bộ</string>
-    <string name="data_fetch_force_hint">Tải lại mọi trận MOTM để cập nhật phiếu chốt.</string>
-    <string name="data_reset">Xoá về seed</string>
-    <string name="data_reset_hint">Xoá dữ liệu local và khôi phục snapshot đi kèm app.</string>
-    <string name="data_reset_running">Đang khôi phục dữ liệu local…</string>
-    <string name="data_reset_done">Đã khôi phục dữ liệu từ seed.</string>
-    <string name="data_reset_error">Không khôi phục được dữ liệu. File cũ vẫn giữ nguyên.</string>
 
     <string name="data_history_title">Lần tải gần nhất</string>
     <string name="data_history_empty">App chưa tải dữ liệu lần nào trên máy này.</string>
@@ -138,15 +126,7 @@
     <string name="data_about_version">Phiên bản app %1$s</string>
     <string name="data_about_note">Bản nội bộ, không phát hành trên Google Play.</string>
 
-    <string name="data_confirm_force_title">Tải lại toàn bộ dữ liệu?</string>
-    <string name="data_confirm_force_body">Mọi trận MOTM sẽ được tải lại. Quá trình có thể mất vài phút và tốn dữ liệu di động.</string>
-    <string name="data_confirm_force_action">Tải lại toàn bộ</string>
-    <string name="data_confirm_reset_title">Xoá dữ liệu về seed?</string>
-    <string name="data_confirm_reset_body">Mọi file trận local sẽ bị xoá và thay bằng snapshot trong APK. Các trận đã tải mà seed không có sẽ mất.</string>
-    <string name="data_confirm_reset_action">Xoá dữ liệu</string>
-    <string name="data_confirm_cancel">Huỷ</string>
-
     <string name="content_team_logo">Logo %1$s</string>
-    <string name="content_app_logo">Logo MVP Predictor</string>
+    <string name="content_team_selector">Chọn đội, hiện tại %1$s</string>
     <string name="content_tab_icon">Biểu tượng tab</string>
 </resources>

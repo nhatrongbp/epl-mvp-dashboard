@@ -1,6 +1,7 @@
 package com.nhatrongbp.eplmvp.ui.data
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -39,6 +40,7 @@ class DataScreenTest {
         )
 
         composeRule.onNodeWithText("3 of 10").assertIsDisplayed()
+        composeRule.onNodeWithTag(DataTestTags.FetchNew).assertDoesNotExist()
         composeRule.onNodeWithTag(DataTestTags.FetchCancel)
             .performScrollTo()
             .performClick()
@@ -47,31 +49,27 @@ class DataScreenTest {
     }
 
     @Test
-    fun forceRefreshAsksForConfirmation() {
-        var forced = false
-        setScreen(state = idleState(), onForceRefresh = { forced = true })
+    fun idleStateShowsFetchButton() {
+        var fetched = false
+        setScreen(
+            state = idleState(),
+            onFetchNew = { fetched = true },
+        )
 
-        composeRule.onNodeWithTag(DataTestTags.ForceRefresh)
-            .performScrollTo()
+        composeRule.onNodeWithTag(DataTestTags.FetchNew)
+            .assertIsDisplayed()
+            .assertIsEnabled()
             .performClick()
-        composeRule.onNodeWithTag(DataTestTags.ConfirmForceDialog).assertIsDisplayed()
-        composeRule.onNodeWithTag(DataTestTags.ConfirmAction).performClick()
 
-        assertTrue(forced)
+        assertTrue(fetched)
     }
 
     @Test
-    fun resetAsksForConfirmation() {
-        var reset = false
-        setScreen(state = idleState(), onReset = { reset = true })
+    fun forceRefreshAndResetOptionsAreHidden() {
+        setScreen(state = idleState())
 
-        composeRule.onNodeWithTag(DataTestTags.Reset)
-            .performScrollTo()
-            .performClick()
-        composeRule.onNodeWithTag(DataTestTags.ConfirmResetDialog).assertIsDisplayed()
-        composeRule.onNodeWithText("Reset data").performClick()
-
-        assertTrue(reset)
+        composeRule.onNodeWithText("Refresh all data").assertDoesNotExist()
+        composeRule.onNodeWithText("Reset to bundled seed").assertDoesNotExist()
     }
 
     @Test
@@ -102,18 +100,15 @@ class DataScreenTest {
 
     private fun setScreen(
         state: DataUiState,
-        onForceRefresh: () -> Unit = {},
+        onFetchNew: () -> Unit = {},
         onCancelFetch: () -> Unit = {},
-        onReset: () -> Unit = {},
     ) {
         composeRule.setContent {
             MVPPredictorTheme {
                 DataScreen(
                     state = state,
-                    onFetchNew = {},
-                    onForceRefresh = onForceRefresh,
+                    onFetchNew = onFetchNew,
                     onCancelFetch = onCancelFetch,
-                    onReset = onReset,
                     onReloadInfo = {},
                 )
             }
