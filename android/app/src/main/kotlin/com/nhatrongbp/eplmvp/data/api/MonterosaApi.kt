@@ -48,7 +48,16 @@ class MonterosaApi(
 
         val options = ((data?.get("options") as? JsonObject)?.get("all") as? JsonArray)
             .asArray()
-            .mapNotNull { (it as? JsonObject)?.stringOrNull("text") }
+            .mapNotNull { element ->
+                val option = element as? JsonObject ?: return@mapNotNull null
+                val text = option.stringOrNull("text") ?: return@mapNotNull null
+                HistoryOption(
+                    text = text,
+                    playerId = option.stringOrNull("playerId"),
+                    imageUrl = option.stringOrNull("imageUrl"),
+                    statImageUrl = option.stringOrNull("statImageUrl"),
+                )
+            }
 
         val results = (data?.get("results") as? JsonArray)
             .asArray()

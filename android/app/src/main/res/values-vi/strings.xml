@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MVP Predictor</string>
+    <string name="app_name">Votes Injector</string>
 
     <string name="tab_players">Cầu thủ</string>
     <string name="tab_matches">Trận đấu</string>
@@ -124,7 +124,6 @@
     <string name="data_about_title">Giới thiệu</string>
     <string name="data_about_source">Nguồn: cdn.monterosa.cloud (bình chọn MOTM Premier League)</string>
     <string name="data_about_version">Phiên bản app %1$s</string>
-    <string name="data_about_note">Bản nội bộ, không phát hành trên Google Play.</string>
 
     <string name="content_team_logo">Logo %1$s</string>
     <string name="content_team_selector">Chọn đội, hiện tại %1$s</string>

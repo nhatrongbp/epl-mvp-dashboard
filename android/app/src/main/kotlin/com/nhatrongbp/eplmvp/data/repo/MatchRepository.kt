@@ -4,6 +4,7 @@ import com.nhatrongbp.eplmvp.data.seed.SeedImporter
 import com.nhatrongbp.eplmvp.data.store.MatchFileStore
 import com.nhatrongbp.eplmvp.domain.Match
 import com.nhatrongbp.eplmvp.domain.MatchSelection
+import com.nhatrongbp.eplmvp.domain.PlayerRegistryProvider
 import com.nhatrongbp.eplmvp.domain.PlayerStat
 import com.nhatrongbp.eplmvp.domain.PlayerStats
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +39,7 @@ data class SeasonOverview(
 class MatchRepository(
     private val store: MatchFileStore,
     private val seedImporter: SeedImporter,
+    private val playerRegistryProvider: PlayerRegistryProvider = PlayerRegistryProvider.Empty,
 ) {
     private val seedMutex = Mutex()
     private val cacheMutex = Mutex()
@@ -75,7 +77,9 @@ class MatchRepository(
             if (cached != null) return cached
         }
 
-        val matches = store.loadMatches(season, forceReload = forceReload)
+        val matches = playerRegistryProvider.get().resolveMatches(
+            store.loadMatches(season, forceReload = forceReload),
+        )
         val players = PlayerStats.build(matches)
         val data = SeasonData(
             season = season,

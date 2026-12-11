@@ -8,15 +8,20 @@ $ErrorActionPreference = "Stop"
 
 $sourceMatches = Join-Path $RepoRoot "data\matches"
 $sourceLogos = Join-Path $RepoRoot "assets"
+$sourceRegistry = Join-Path $RepoRoot "data\player_registry.json"
 $assetsRoot = Join-Path $PSScriptRoot "..\app\src\main\assets"
 $seedDir = Join-Path $assetsRoot "seed"
 $logoDir = Join-Path $assetsRoot "logos"
+$registryDest = Join-Path $assetsRoot "player_registry.json"
 
 if (-not (Test-Path -LiteralPath $sourceMatches)) {
     throw "Missing desktop match directory: $sourceMatches"
 }
 if (-not (Test-Path -LiteralPath $sourceLogos)) {
     throw "Missing desktop logo directory: $sourceLogos"
+}
+if (-not (Test-Path -LiteralPath $sourceRegistry)) {
+    throw "Missing player registry: $sourceRegistry. Run: python android\tools\build-player-registry.py"
 }
 
 New-Item -ItemType Directory -Force -Path $seedDir, $logoDir | Out-Null
@@ -41,6 +46,8 @@ foreach ($file in $logoFiles) {
     Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $logoDir $file.Name) -Force
 }
 
+Copy-Item -LiteralPath $sourceRegistry -Destination $registryDest -Force
+
 # Remove stale files so the APK matches the desktop snapshot exactly.
 $seedNames = @($seedFiles.Name)
 Get-ChildItem -LiteralPath $seedDir -Filter "*.json" -File |
@@ -52,4 +59,4 @@ Get-ChildItem -LiteralPath $logoDir -Filter "*.png" -File |
     Where-Object { $_.Name -notin $logoNames } |
     Remove-Item -Force
 
-Write-Host "Synced $($seedFiles.Count) seed file(s) and $($logoFiles.Count) logo(s) to $assetsRoot"
+Write-Host "Synced $($seedFiles.Count) seed file(s), $($logoFiles.Count) logo(s) and player_registry.json to $assetsRoot"

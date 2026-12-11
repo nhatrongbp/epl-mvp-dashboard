@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.nhatrongbp.eplmvp.R
 import com.nhatrongbp.eplmvp.domain.PlayerStat
 import com.nhatrongbp.eplmvp.domain.TeamCodes
+import com.nhatrongbp.eplmvp.ui.components.PlayerPhoto
 import com.nhatrongbp.eplmvp.ui.components.TeamLogo
 import com.nhatrongbp.eplmvp.ui.format.formatPercent
 import com.nhatrongbp.eplmvp.ui.format.formatVotes
@@ -208,6 +211,7 @@ fun PlayerDetailSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 24.dp)
                 .testTag(PlayersTestTags.DetailSheet),
@@ -222,12 +226,19 @@ fun PlayerDetailSheet(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.Top,
             ) {
-                TeamLogo(
-                    teamCode = player.team,
-                    contentDescription = stringResource(R.string.content_team_logo, player.team),
-                    modifier = Modifier.size(64.dp),
+                PlayerPhoto(
+                    imageUrl = player.imageUrl,
+                    contentDescription = null,
+                    modifier = Modifier.size(108.dp),
+                    fallback = {
+                        TeamLogo(
+                            teamCode = player.team,
+                            contentDescription = null,
+                            modifier = Modifier.size(64.dp),
+                        )
+                    },
                 )
                 Column(
                     modifier = Modifier.weight(1f),
@@ -240,11 +251,24 @@ fun PlayerDetailSheet(
                         text = player.name,
                         style = MaterialTheme.typography.headlineSmall,
                     )
-                    Text(
-                        text = "${player.team} · ${TeamCodes.displayName(player.team)}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        TeamLogo(
+                            teamCode = player.team,
+                            contentDescription = stringResource(
+                                R.string.content_team_logo,
+                                player.team,
+                            ),
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = "${player.team} · ${TeamCodes.displayName(player.team)}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
 

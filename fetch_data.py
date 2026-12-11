@@ -99,11 +99,21 @@ def transform_match(event):
                 max_votes = votes
                 mvp_index = i
 
-            player_list.append({
+            player_row = {
                 "name": player["text"],
                 "votes": votes,
-                "percentage": results[i]["percentage"]
-            })
+                "percentage": results[i]["percentage"],
+            }
+            player_id = str(player.get("playerId") or "").strip()
+            image_url = player.get("imageUrl")
+            stat_image_url = player.get("statImageUrl")
+            if player_id:
+                player_row["player_id"] = player_id
+            if image_url:
+                player_row["image_url"] = image_url
+            if stat_image_url:
+                player_row["stat_image_url"] = stat_image_url
+            player_list.append(player_row)
 
         return {
             "opta_id": match_id,

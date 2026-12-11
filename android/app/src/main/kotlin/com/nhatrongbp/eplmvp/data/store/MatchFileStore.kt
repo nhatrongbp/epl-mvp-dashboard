@@ -28,6 +28,7 @@ class MatchFileStore(
         ignoreUnknownKeys = true
         coerceInputValues = true
         encodeDefaults = true
+        explicitNulls = false
     }
 
     /** Parsed season files, invalidated after fetch/reset/seed import. */

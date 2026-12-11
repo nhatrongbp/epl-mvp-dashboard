@@ -21,6 +21,11 @@ class ParityTest {
             .filter { it.isNotBlank() }
             .map { json.decodeFromString<Match>(it) }
             .toList()
+        val registry = PlayerRegistry.from(
+            json.decodeFromString<PlayerRegistryFile>(
+                readResource("fixtures/player_registry.json"),
+            ).players,
+        )
         val expected = json.decodeFromString<ParityExpected>(
             readResource("fixtures/2025-2026.expected-stats.json"),
         )
@@ -28,7 +33,8 @@ class ParityTest {
         assertEquals("2025-2026", expected.season)
         assertEquals(expected.matchCount, matches.size)
 
-        val actual = PlayerStats.build(matches).associateBy { it.key }
+        val actual = PlayerStats.build(registry.resolveMatches(matches))
+            .associateBy { it.key }
         assertEquals(expected.players.size, actual.size)
 
         for (row in expected.players) {

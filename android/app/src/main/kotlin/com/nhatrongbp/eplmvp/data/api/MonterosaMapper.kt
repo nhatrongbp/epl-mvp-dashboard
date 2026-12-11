@@ -42,7 +42,7 @@ object MonterosaMapper {
 
         var maxVotes = Long.MIN_VALUE
         var mvpIndex = -1
-        val players = detail.options.mapIndexed { index, playerName ->
+        val players = detail.options.mapIndexed { index, option ->
             val result = detail.results[index]
             // Strictly greater keeps the first player on a tie, matching the
             // desktop loop.
@@ -51,9 +51,12 @@ object MonterosaMapper {
                 mvpIndex = index
             }
             PlayerVote(
-                name = playerName,
+                name = option.text,
                 votes = result.votes,
                 percentage = result.percentage,
+                playerId = option.playerId?.takeIf { it.isNotBlank() },
+                imageUrl = option.imageUrl?.takeIf { it.isNotBlank() },
+                statImageUrl = option.statImageUrl?.takeIf { it.isNotBlank() },
             )
         }
 

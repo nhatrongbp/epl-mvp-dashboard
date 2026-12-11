@@ -14,8 +14,10 @@ data_store.py       Per-season NDJSON storage helpers and legacy-layout migratio
 fetch_data.py       Downloads match data from the Monterosa API -> data/matches/{season}.json
 seasons.py          Shared helpers: season detection (get_season) and valid-match check (is_valid_match)
 player_stats.py     Derives per-season player statistics from match data at runtime
+player_registry.py  Loads the shared player-id/name/photo registry used to merge name variants
 assets/             Team logo PNGs (used by the dashboard)
 data/matches/       One NDJSON file per season, one match per line
+data/player_registry.json  Shared playerId -> name variants + photo URLs
 vote/               MOTM Vote QA tool, also available as a page in the dashboard
 ```
 
@@ -67,8 +69,26 @@ Data layout:
 
 - `data/matches/{season}.json` — NDJSON, one compact JSON object per line.
 - A refetched match replaces its old line (deduplicated by `config_id`).
+- New fetches also store each player's `player_id`, `image_url` and
+  `stat_image_url` when the API provides them; old rows without these fields
+  still work.
 - Writes are atomic, so an interrupted fetch does not corrupt the season file.
 - Events that are not valid MOTM matches (test data) are skipped.
+
+### Player registry
+
+`data/player_registry.json` maps every observed player-name variant to a stable
+`playerId`, plus the 500×500 and stat photo URLs. It is generated from the
+current match data:
+
+```powershell
+venv\Scripts\python android\tools\build-player-registry.py
+```
+
+The generator caches `history.json` responses under
+`android/.cache/player-registry/`, validates that no name maps to two player
+ids, and writes the desktop, Android-asset and parity-fixture copies. Refresh
+it after fetching new matches (and before building the Android seed).
 
 ### Migrating the old per-match layout
 
@@ -93,6 +113,12 @@ There is no build step. The dashboard reads the season's matches and aggregates 
 | `avg_pct`              | Average vote share per counted match           |
 
 Only matches where a player had at least 10% of the votes contribute to that player's totals.
+
+Player rows are merged by stable `player_id` (falling back to a registry lookup
+by name for older rows), then grouped per team. This prevents one player from
+appearing twice when Monterosa switches between a short and a full name (for
+example `Bruno Fernandes` / `Bruno Borges Fernandes`). The match browser uses
+the same canonical name.
 
 ## 3. Run the dashboard
 

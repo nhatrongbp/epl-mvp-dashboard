@@ -4,6 +4,9 @@ import com.nhatrongbp.eplmvp.data.seed.SeedImporter
 import com.nhatrongbp.eplmvp.data.seed.SeedSource
 import com.nhatrongbp.eplmvp.data.store.MatchFileStore
 import com.nhatrongbp.eplmvp.domain.Match
+import com.nhatrongbp.eplmvp.domain.PlayerRegistry
+import com.nhatrongbp.eplmvp.domain.PlayerRegistryEntry
+import com.nhatrongbp.eplmvp.domain.PlayerRegistryProvider
 import com.nhatrongbp.eplmvp.domain.PlayerVote
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -158,7 +161,64 @@ class MatchRepositoryTest {
         assertTrue(overview.bytes > 0)
     }
 
-    private fun TestScope.repository(seeds: Map<String, String>): MatchRepository {
+    @Test
+    fun `season data merges name variants through the registry`() = runTest {
+        val older = match(
+            configId = "older",
+            startAtIso = "2025-08-16T13:25:17Z",
+            teamA = "Manchester United",
+            teamB = "Chelsea",
+            players = listOf(
+                PlayerVote("Bruno Borges Fernandes", 40, 40.0, playerId = "141746"),
+                PlayerVote("Opponent", 60, 60.0, playerId = "999"),
+            ),
+        )
+        val newer = match(
+            configId = "newer",
+            startAtIso = "2025-08-17T13:25:17Z",
+            teamA = "Manchester United",
+            teamB = "Chelsea",
+            players = listOf(
+                PlayerVote("Bruno Fernandes", 40, 40.0, playerId = "141746"),
+                PlayerVote("Opponent", 60, 60.0, playerId = "999"),
+            ),
+        )
+        val provider = object : PlayerRegistryProvider {
+            override suspend fun get(): PlayerRegistry = PlayerRegistry.from(
+                listOf(
+                    PlayerRegistryEntry(
+                        playerId = "141746",
+                        displayName = "Bruno Fernandes",
+                        names = listOf("Bruno Borges Fernandes", "Bruno Fernandes"),
+                        imageUrl = "https://example.com/bruno.png",
+                        statImageUrl = "https://example.com/bruno-stat.png",
+                    ),
+                ),
+            )
+        }
+        val repository = repository(
+            mapOf(
+                "2025-2026.json" to listOf(older, newer)
+                    .joinToString("\n") { JSON.encodeToString(Match.serializer(), it) } + "\n",
+            ),
+            registryProvider = provider,
+        )
+
+        val data = repository.seasonData("2025-2026")
+
+        assertEquals("Bruno Fernandes", data.matches[0].players[0].name)
+        assertEquals("Bruno Fernandes", data.matches[1].players[0].name)
+        assertEquals("https://example.com/bruno.png", data.matches[0].players[0].imageUrl)
+        val bruno = data.players.single { it.playerId == "141746" }
+        assertEquals("MUN Bruno Fernandes", bruno.key)
+        assertEquals(2, bruno.mvpCount)
+        assertEquals(2, bruno.over10PctMatches)
+    }
+
+    private fun TestScope.repository(
+        seeds: Map<String, String>,
+        registryProvider: PlayerRegistryProvider = PlayerRegistryProvider.Empty,
+    ): MatchRepository {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
         return MatchRepository(
             store = MatchFileStore(tempDir, ioDispatcher = dispatcher),
@@ -167,6 +227,7 @@ class MatchRepositoryTest {
                 matchDir = tempDir,
                 ioDispatcher = dispatcher,
             ),
+            playerRegistryProvider = registryProvider,
         )
     }
 

@@ -52,4 +52,10 @@ data class PlayerVote(
     val name: String = "Unknown",
     val votes: Long = 0,
     val percentage: Double = 0.0,
+    @SerialName("player_id")
+    val playerId: String? = null,
+    @SerialName("image_url")
+    val imageUrl: String? = null,
+    @SerialName("stat_image_url")
+    val statImageUrl: String? = null,
 )

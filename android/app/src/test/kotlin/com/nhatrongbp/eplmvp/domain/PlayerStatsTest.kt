@@ -104,6 +104,42 @@ class PlayerStatsTest {
     }
 
     @Test
+    fun `rows with the same player id merge even when names differ`() {
+        val first = match(
+            teamA = "Manchester United",
+            players = listOf(
+                PlayerVote(
+                    "Bruno Borges Fernandes",
+                    100,
+                    40.0,
+                    playerId = "141746",
+                ),
+                PlayerVote("Opponent", 60, 60.0, playerId = "999"),
+            ),
+            mvpIndex = 0,
+        )
+        val second = match(
+            teamA = "Manchester United",
+            players = listOf(
+                PlayerVote("Bruno Fernandes", 200, 50.0, playerId = "141746"),
+                PlayerVote("Opponent", 50, 50.0, playerId = "999"),
+            ),
+            mvpIndex = 0,
+        )
+
+        val stats = PlayerStats.build(listOf(first, second))
+
+        val bruno = stats.single { it.playerId == "141746" }
+        assertEquals("Bruno Fernandes", bruno.name)
+        assertEquals("MUN Bruno Fernandes", bruno.key)
+        assertEquals(2, bruno.mvpCount)
+        assertEquals(2, bruno.over10PctMatches)
+        assertEquals(300L, bruno.totalVotes)
+        assertEquals(45.0, bruno.avgPct, 0.0)
+        assertTrue(stats.none { it.name == "Bruno Borges Fernandes" })
+    }
+
+    @Test
     fun `sort uses field direction then player key`() {
         val players = listOf(
             stat("ARS A", mvpCount = 1, votes = 500),
@@ -165,6 +201,8 @@ class PlayerStatsTest {
 
     private fun match(
         name: String = "MOTM: Arsenal vs Chelsea 2025-08-16",
+        teamA: String = "Arsenal",
+        teamB: String = "Chelsea",
         players: List<PlayerVote> = listOf(PlayerVote("Saka", 10, 10.0)),
         mvpIndex: Int? = 0,
     ) = Match(
@@ -172,8 +210,8 @@ class PlayerStatsTest {
         startAtIso = "2025-08-16T13:25:17Z",
         season = "2025-2026",
         name = name,
-        teamA = "Arsenal",
-        teamB = "Chelsea",
+        teamA = teamA,
+        teamB = teamB,
         mvpIndex = mvpIndex,
         players = players,
     )

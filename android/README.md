@@ -16,16 +16,20 @@ và cài trực tiếp cho team.
 - **M4 hoàn tất**: fetch pipeline với OkHttp (retry/backoff, skip trận đã có,
   force refresh, cancel), Data tab hiển thị tiến độ/summary/trận lỗi, lịch sử
   lần fetch cuối, reset về seed và pull-to-refresh ở Matches.
-- M5: xem kế hoạch tại [`plans/KE-HOACH-ANDROID-APP.md`](plans/KE-HOACH-ANDROID-APP.md).
-  Quy tắc parity nằm tại [`plans/PARITY.md`](plans/PARITY.md).
+- **M5 hoàn tất (0.6.0)**: top bar/team selector mới, app icon mới, ảnh cầu thủ
+  bằng Coil trong player detail + MVP/MOTM card, gộp tên theo
+  `player_registry.json`, parity fixture và test cập nhật.
+- Build 0.6.0 đã cài đè trên `R5GL41MZQ1Z`; unit test và 16 UI test pass.
+- Quy tắc parity nằm tại [`plans/PARITY.md`](plans/PARITY.md).
 
 ## Tech stack hiện tại
 
 - Kotlin 2.3.20, Jetpack Compose (BOM 2026.03.01), Material 3
 - AGP 9.2.1, Gradle 9.5.1, compileSdk/targetSdk 36, minSdk 26
 - OkHttp 4.12 (CDN), DataStore Preferences (lịch sử fetch)
+- Coil 3.4.0 (`coil-compose`, `coil-network-okhttp`) cho ảnh cầu thủ + cache offline
 - Package: `com.nhatrongbp.eplmvp`
-- App name: `MVP Predictor`, version 0.5.0
+- App name: `MVP Predictor`, version 0.6.0
 
 ## Build, test & cài máy thật
 
@@ -55,6 +59,7 @@ Seed snapshot được đóng gói trong APK:
 app/src/main/assets/seed/2025-2026.json
 app/src/main/assets/seed/2026-2027.json
 app/src/main/assets/logos/*.png
+app/src/main/assets/player_registry.json
 ```
 
 Lần đầu mở app, seed được copy vào internal storage:
@@ -64,26 +69,51 @@ filesDir/matches/{season}.json
 ```
 
 Mỗi dòng là một match NDJSON giống desktop. App không ghi đè season đã có dữ
-liệu khi cập nhật; sau này nút reset sẽ dùng chế độ overwrite của importer.
+liệu khi cập nhật.
 
-Cập nhật seed/logo từ project Python trước khi build:
+Cập nhật seed/logo/registry từ project Python trước khi build:
 
 ```powershell
+..\venv\Scripts\python.exe .\tools\build-player-registry.py
 .\tools\sync-desktop-assets.ps1
 ```
+
+`build-player-registry.py` cần mạng để đọc 518 `history.json` (có cache trong
+`android/.cache/player-registry/`). Registry sinh ra ở `data/player_registry.json`,
+được copy vào asset APK và test fixture; script `sync-desktop-assets.ps1` cũng
+copy lại để tránh quên.
 
 ## Kiểm thử parity
 
 `ParityTest` đọc full season 2025-2026 và so sánh từng field thống kê với kết
-quả sinh từ Python. Khi dữ liệu hoặc quy tắc desktop thay đổi, regenerate
-fixture:
+quả sinh từ Python. Test cũng đọc `player_registry.json` để chuẩn hóa tên giống
+desktop trước khi tính stats. Khi dữ liệu, registry hoặc quy tắc desktop thay
+đổi, regenerate fixture:
 
 ```powershell
-python .\tools\generate-parity-fixture.py
+..\venv\Scripts\python.exe .\tools\build-player-registry.py
+..\venv\Scripts\python.exe .\tools\generate-parity-fixture.py
 ```
 
 Fixture nằm tại `app/src/test/resources/fixtures/`. Python chỉ cần khi phát
 triển; Android build/test không phụ thuộc runtime vào project Python.
+
+## Ảnh cầu thủ và gộp tên (M5)
+
+- `data/player_registry.json` gom toàn bộ biến thể tên theo `playerId`, chọn
+  `display_name` ngắn nhất, lưu `image_url` (500×500) và `stat_image_url`
+  (portrait crop). Android đọc bản copy trong assets; Python đọc bản trong
+  `data/`.
+- Row cũ trong seed không có `player_id` vẫn được gộp nhờ tra registry theo
+  tên. Row mới fetch lưu `player_id`, `image_url`, `stat_image_url` nên tự gộp
+  kể cả khi registry chưa có player đó.
+- `MatchRepository` chuẩn hóa match ngay khi load, nên Players, Matches và
+  Match Detail luôn dùng cùng một tên hiển thị.
+- Ảnh chỉ có trên Android; web không thêm ảnh nhưng vẫn gộp tên qua registry.
+  Coil tải `imageUrl` ở player detail sheet và `statImageUrl` ở góc bottom-right
+  của Suggested MVP card + MOTM card. Ảnh lỗi/offline/chưa cache sẽ fallback về
+  logo đội. Disk cache 64 MB.
+- Player list, match list và vote breakdown không thêm ảnh.
 
 ## Players dashboard (M2)
 
@@ -119,17 +149,12 @@ triển; Android build/test không phụ thuộc runtime vào project Python.
   app bị kill giữa chừng vẫn giữ các trận đã ghi, lần fetch sau tự skip.
 - **Fetch new matches**: tải listings, bỏ qua `config_id` đã có trong file
   season, chỉ tải detail của trận mới.
-- **Refresh all data**: tải lại mọi trận MOTM để cập nhật phiếu chốt; có
-  dialog xác nhận vì tốn thời gian và dữ liệu.
-- **Reset to bundled seed**: xoá toàn bộ file season local rồi import lại
-  snapshot trong APK; có dialog xác nhận.
 - Retry: listings 8 lần, detail 3 lần; backoff `2^attempt + random(2..4)` giây.
   Lỗi một trận không dừng job; trận lỗi hiện `config_id` + tên trong Data tab.
 - Lần fetch gần nhất được lưu bằng DataStore và hiển thị cùng summary, season
   bị ảnh hưởng và danh sách trận lỗi.
 - Local data card hiển thị số trận, khoảng ngày và dung lượng từng season.
-- Matches có pull-to-refresh để chạy fetch mới; Players/Matches tự reload khi
-  `MatchRepository.dataVersion` tăng sau fetch/reset.
+- Players/Matches tự reload khi `MatchRepository.dataVersion` tăng sau fetch.
 - UI test của Data tab nằm ở
   `app/src/androidTest/kotlin/com/nhatrongbp/eplmvp/ui/data/DataScreenTest.kt`.
 
@@ -137,12 +162,13 @@ triển; Android build/test không phụ thuộc runtime vào project Python.
 
 ```text
 app/src/main/kotlin/com/nhatrongbp/eplmvp/
-  App.kt                 Application + seed import lúc khởi động
+  App.kt                 Application + seed import + Coil ImageLoader
   MainActivity.kt        Entry point Compose
   di/AppContainer.kt     Manual DI, shared storage mutex, fetch manager
-  domain/                Season, team codes, Match, PlayerStats, MatchVotes, MatchDates
+  domain/                Season, team codes, Match, PlayerStats, PlayerRegistry, MatchVotes, MatchDates
   data/api/              Monterosa client, JSON models, fetch transform/mapper
   data/fetch/            FetchManager, fetch state, summary, failed matches
+  data/registry/         Asset player registry provider
   data/prefs/            DataStore-backed last-fetch history
   data/store/            MatchFileStore NDJSON + atomic write + cache
   data/seed/             SeedSource, AssetSeedSource, SeedImporter
@@ -150,10 +176,10 @@ app/src/main/kotlin/com/nhatrongbp/eplmvp/
   ui/nav/                Bottom navigation + match detail route
   ui/dashboard/          DashboardViewModel dùng chung Players/Matches
   ui/format/             Format số vote, %, season, ngày fetch, dung lượng
-  ui/players/            Players dashboard, sort, compare
-  ui/matches/            Matches browser + match detail + pull-to-refresh
-  ui/data/               Data tab: fetch, progress, history, reset, about
-  ui/components/         TeamLogo, top bar selectors, screen states
+  ui/players/            Players dashboard, sort, compare, player detail
+  ui/matches/            Matches browser + match detail
+  ui/data/               Data tab: fetch, progress, history, about
+  ui/components/         TeamLogo, PlayerPhoto, top bar selectors, screen states
   ui/theme/              Material 3 theme + typography
 app/src/test/kotlin/     Unit test, API/mapper/fetch tests + parity test
 app/src/test/resources/  Fixture JSON sinh từ Python

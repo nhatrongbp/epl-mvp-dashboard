@@ -6,13 +6,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -70,6 +73,7 @@ import com.nhatrongbp.eplmvp.domain.PlayerStat
 import com.nhatrongbp.eplmvp.domain.TeamCodes
 import com.nhatrongbp.eplmvp.ui.components.LoadingState
 import com.nhatrongbp.eplmvp.ui.components.MessageState
+import com.nhatrongbp.eplmvp.ui.components.PlayerPhoto
 import com.nhatrongbp.eplmvp.ui.components.TeamLogo
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardUiState
 import com.nhatrongbp.eplmvp.ui.dashboard.DashboardViewModel
@@ -263,7 +267,7 @@ private fun MvpHeroCard(mvp: PlayerStat) {
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
     ) {
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
@@ -276,11 +280,18 @@ private fun MvpHeroCard(mvp: PlayerStat) {
                     ),
                 ),
         ) {
+            val compact = maxWidth < 340.dp
+            val photoWidth = if (compact) 88.dp else 108.dp
+            val photoHeight = if (compact) 112.dp else 138.dp
+            val contentEndPadding = if (compact) 80.dp else 96.dp
+            val nameEndPadding = if (compact) 56.dp else 72.dp
+            val heroMinHeight = 210.dp
+
             TeamLogo(
                 teamCode = mvp.team,
                 contentDescription = null,
                 modifier = Modifier
-                    .size(210.dp)
+                    .size(heroMinHeight)
                     .align(Alignment.TopEnd)
                     .offset(x = 56.dp, y = (-48).dp)
                     .alpha(0.16f),
@@ -289,39 +300,46 @@ private fun MvpHeroCard(mvp: PlayerStat) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = heroMinHeight)
                     .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(9.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = EplGreen,
-                    contentColor = EplPurple,
-                ) {
+                Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Surface(
+                        modifier = Modifier.padding(end = contentEndPadding),
+                        shape = RoundedCornerShape(50),
+                        color = EplGreen,
+                        contentColor = EplPurple,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.players_mvp_badge),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        )
+                    }
+
                     Text(
-                        text = stringResource(R.string.players_mvp_badge),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        text = mvp.name,
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = Color.White,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(end = nameEndPadding),
+                    )
+
+                    Text(
+                        text = "${mvp.team} · ${TeamCodes.displayName(mvp.team)}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.78f),
+                        modifier = Modifier.padding(end = contentEndPadding),
                     )
                 }
 
-                Text(
-                    text = mvp.name,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = Color.White,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-
-                Text(
-                    text = "${mvp.team} · ${TeamCodes.displayName(mvp.team)}",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = Color.White.copy(alpha = 0.78f),
-                )
-
-                Row(
-                    modifier = Modifier.padding(top = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(22.dp),
+                FlowRow(
+                    modifier = Modifier.padding(top = 4.dp, end = contentEndPadding),
+                    horizontalArrangement = Arrangement.spacedBy(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     HeroMetric(
                         value = mvp.mvpCount.toString(),
@@ -337,6 +355,24 @@ private fun MvpHeroCard(mvp: PlayerStat) {
                     )
                 }
             }
+
+            PlayerPhoto(
+                imageUrl = mvp.statImageUrl ?: mvp.imageUrl,
+                contentDescription = null,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 8.dp)
+                    .size(width = photoWidth, height = photoHeight),
+                fallback = {
+                    TeamLogo(
+                        teamCode = mvp.team,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(56.dp)
+                            .alpha(0.45f),
+                    )
+                },
+            )
         }
     }
 }

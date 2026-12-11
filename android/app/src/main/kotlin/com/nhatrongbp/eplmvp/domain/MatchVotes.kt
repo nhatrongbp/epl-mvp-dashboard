@@ -13,6 +13,9 @@ data class MatchVoteRow(
     val votes: Long,
     val percentage: Double,
     val isWinner: Boolean,
+    val playerId: String? = null,
+    val imageUrl: String? = null,
+    val statImageUrl: String? = null,
 )
 
 /** Vote-breakdown rules mirrored from `views/dashboard.render_match_detail`. */
@@ -28,6 +31,9 @@ object MatchVotes {
                     votes = player.votes,
                     percentage = player.percentage,
                     isWinner = index == winnerIndex,
+                    playerId = player.playerId,
+                    imageUrl = player.imageUrl,
+                    statImageUrl = player.statImageUrl,
                 )
             }
             .sortedWith(

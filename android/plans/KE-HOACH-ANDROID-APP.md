@@ -1,8 +1,9 @@
 # Kế hoạch Android app — MVP Predictor (nội bộ)
 
 - Ngày lập: 2026-12-09
-- Trạng thái: M0–M4 hoàn tất (2026-12-10); M5 là bước tiếp theo
+- Trạng thái: M0–M5 hoàn tất (2026-12-10); bản 0.6.0 có ảnh cầu thủ + gộp tên
 - Build M4 (0.5.0) đã cài và chạy trên thiết bị `R5GL41MZQ1Z`; seed import đủ 518 trận
+- Build M5 (0.6.0) đã cài đè, unit/UI test pass; player registry 549 người / 570 tên
 - Vị trí dự án dự kiến: `android/`
 - Tài liệu tham chiếu: `README.md`, `views/dashboard.py`, `fetch_data.py`, `data_store.py`, `player_stats.py`, `seasons.py`
 
@@ -62,6 +63,7 @@
 - `data/matches/2025-2026.json`: 380 trận.
 - `data/matches/2026-2027.json`: 138 trận.
 - Tổng khoảng 518 trận, ~423 KB.
+- `data/player_registry.json`: 549 playerId / 570 tên, ~190 KB.
 - 23 logo đội + `NONE.png`, tổng ~350 KB.
 - Listing API hiện trả khoảng 501 event; mỗi match detail có 10 player.
 
@@ -79,6 +81,8 @@
 - Danh sách trận của đội, mới nhất trước.
 - Chi tiết trận: MOTM, tổng vote, toàn bộ player và % vote.
 - Tải trận mới từ CDN.
+- Ảnh cầu thủ trong player detail, Suggested MVP card và MOTM card.
+- Gộp biến thể tên theo `playerId` bằng player registry dùng chung với desktop.
 - Tải lại toàn bộ dữ liệu (force refresh) khi cần chốt vote.
 - Tiến độ fetch, summary, danh sách trận lỗi.
 - Lưu thời điểm fetch gần nhất.
@@ -95,7 +99,7 @@
 - Phát hành store.
 - Tự động fetch nền khi app đóng.
 - Push notification.
-- Ảnh cầu thủ (có thể bổ sung sau).
+- Ảnh cầu thủ trên bản web Streamlit.
 - Tablet layout hai pane (có thể bổ sung sau).
 - Export/import dữ liệu qua file (có thể bổ sung sau).
 
@@ -117,7 +121,7 @@
 | Navigation | Navigation Compose |
 | DI | Manual `AppContainer` |
 | Test | JUnit4, kotlinx-coroutines-test, MockWebServer, Compose UI Test |
-| Ảnh/logo | Load từ assets, cache bitmap trong bộ nhớ |
+| Ảnh/logo | Logo từ assets, cache bitmap trong bộ nhớ; ảnh cầu thủ qua Coil 3.4.0 |
 
 **Không dùng Room.** Lý do:
 
@@ -204,6 +208,10 @@ Ví dụ một dòng:
 - Copy logo:
   - `app/src/main/assets/logos/{TEAM_CODE}.png`
   - fallback `NONE.png`
+- Copy player registry:
+  - `app/src/main/assets/player_registry.json`
+  - Sinh từ `data/matches/*.json` bằng `android/tools/build-player-registry.py`.
+  - Dùng để gộp biến thể tên và lấy ảnh cho row seed cũ chưa có `player_id`.
 - Lần đầu mở app:
   - Nếu chưa có file season local, copy từ assets.
 - Khi update app:
@@ -211,7 +219,7 @@ Ví dụ một dòng:
   - Không overwrite season đã có dữ liệu người dùng fetch.
 - Script tiện dụng khi release:
   - `android/tools/sync-desktop-assets.ps1`
-  - Copy `../data/matches/*.json` và logo từ `../assets/` vào Android assets.
+  - Copy `../data/matches/*.json`, logo từ `../assets/` và `data/player_registry.json` vào Android assets.
   - Chỉ dùng lúc build/release, không phải runtime dependency.
 - Có thể thêm `seed_version` trong DataStore để log/version seed đã import.
 
@@ -337,6 +345,28 @@ Với từng match hợp lệ:
 - Nếu `mvp_index == index` → `mvp_count++`.
 - `avg_pct = round(total_percentage / over_10_pct_matches, 2)`.
 
+### 7.4.1 Gộp tên theo playerId
+
+- Registry dùng chung: `data/player_registry.json`; Android đọc bản copy trong
+  `assets`, Python đọc bản desktop.
+- Identity: `player_id` có sẵn trong row → registry tra theo tên → fallback tên.
+- Gom theo `(team_code, identity)`, không gộp khác đội.
+- Tên hiển thị: `display_name` trong registry (biến thể ngắn nhất, chọn một lần
+  khi sinh registry); nếu chưa có thì lấy biến thể ngắn nhất quan sát được.
+- Key vẫn là `"{team_code} {display_name}"`.
+- Match detail dùng cùng tên chuẩn với bảng stats.
+- Row fetch mới lưu `player_id`, `image_url`, `stat_image_url` (snake_case,
+  không ghi field rỗng) để tự gộp và hiển thị ảnh kể cả khi registry chưa cập
+  nhật. Row seed cũ vẫn gộp nhờ tra tên.
+
+### 7.4.2 Ảnh cầu thủ
+
+- Chỉ Android; web Streamlit không hiển thị ảnh.
+- Player detail sheet dùng `image_url` (500×500).
+- Suggested MVP card và MOTM card dùng `stat_image_url` (portrait crop) ở góc
+  bottom-right, giữ watermark logo đội.
+- Coil cache ảnh đã xem để dùng offline; ảnh lỗi/thiếu fallback về logo đội.
+
 ### 7.5 Danh sách team
 
 - Lấy từ player stats của season (giống desktop).
@@ -418,8 +448,9 @@ Bottom navigation 3 tab:
   - Tap mở bottom sheet grid logo 4 cột.
   - Có fallback `NONE.png`.
 - MVP hero card:
-  - Tên player, team code, logo watermark.
-  - MVP count, total votes, avg %.
+  - Ảnh cutout `statImageUrl` ở góc bottom-right, giữ watermark logo đội.
+  - Tên player, team code.
+  - MVP count, total votes, avg % bố trí lệch trái để ảnh không che số liệu.
   - Gradient theo palette EPL.
 - Sort chips:
   - MOTM, ≥10%, Votes, Σ%, Avg%.
@@ -429,7 +460,8 @@ Bottom navigation 3 tab:
   - Tên + team code/logo.
   - MOTM count, matches ≥10%, total votes, avg %.
   - Progress bar avg %.
-  - Tap mở chi tiết player (có thể chỉ mở bottom sheet).
+  - Tap mở chi tiết player (bottom sheet): ảnh `imageUrl` 96–112dp cạnh tên,
+  metric grid bên dưới; sheet scroll được khi font scale lớn.
 - Compare:
   - Nút Compare trên app bar hoặc floating action.
   - Chọn tối đa 3 player.
@@ -457,6 +489,8 @@ Bottom navigation 3 tab:
   - Tổng vote.
 - MOTM card:
   - Tên, team, votes, %.
+  - Ảnh cutout `statImageUrl` góc bottom-right, giữ watermark logo đội; metrics
+    lệch trái để không bị ảnh che.
 - Danh sách player:
   - Tên, team code.
   - Votes.
@@ -525,7 +559,8 @@ android/
     KE-HOACH-ANDROID-APP.md
     PARITY.md                  # bổ sung khi bắt đầu code
   tools/
-    sync-desktop-assets.ps1    # copy seed/logo từ project Python
+    sync-desktop-assets.ps1    # copy seed/logo/registry từ project Python
+    build-player-registry.py   # sinh data/player_registry.json từ history API
     generate-parity-fixture.py # sinh fixture/thống kê từ Python
   settings.gradle.kts
   build.gradle.kts
@@ -543,11 +578,13 @@ android/
           ARS.png
           ...
           NONE.png
+        player_registry.json
       java/com/nhatrongbp/eplmvp/
         App.kt
         MainActivity.kt
         di/AppContainer.kt
         data/
+          registry/AssetPlayerRegistryProvider.kt
           api/MonterosaApi.kt
           api/dto/...
           store/MatchFileStore.kt
@@ -559,6 +596,7 @@ android/
           Season.kt
           TeamCodes.kt
           PlayerStats.kt
+          PlayerRegistry.kt
           Match.kt
         ui/
           nav/AppNav.kt
@@ -604,8 +642,21 @@ android/
   - Không overwrite season đã có.
 - `MonterosaMapperTest`
   - Parse listing/detail mẫu.
+  - Parse `playerId`, `imageUrl`, `statImageUrl`; thiếu field vẫn map được.
   - Options/results lệch → fail.
   - Thiếu `config_id` → fail.
+- `PlayerRegistryTest`
+  - Decode payload, resolve theo id/tên.
+  - Gộp 2 biến thể tên, giữ URL ảnh của row.
+  - Unknown id không fallback sang tên của id khác.
+  - Name/display-name conflict bị từ chối.
+- `MatchFileStoreTest`
+  - Row cũ không có `player_id`/ảnh vẫn đọc được.
+  - Field null không bị ghi vào NDJSON.
+  - Field ảnh/id có giá trị được giữ nguyên.
+- `PlayerStatsTest`
+  - Row cùng `playerId` nhưng khác tên được gộp.
+  - Tên hiển thị fallback ngắn nhất khi không có registry.
 - `FetchManagerTest`
   - Skip existing.
   - Force refresh.
@@ -613,7 +664,7 @@ android/
   - Một trận lỗi không dừng job.
   - Cancel giữ dữ liệu đã ghi.
 - `ParityTest`
-  - So stats Kotlin với expected stats từ Python.
+  - So stats Kotlin với expected stats từ Python sau khi resolve registry.
 
 ### 10.2 UI test
 
@@ -623,6 +674,7 @@ android/
 - Chọn player để compare.
 - Mở match detail.
 - Fetch progress state hiển thị đúng.
+- Player photo với URL null hiển thị fallback (không gọi mạng).
 
 ### 10.3 Kiểm thử thủ công
 
@@ -664,9 +716,9 @@ android/
 - `minSdk = 26`
 - Java/Kotlin toolchain theo Android Studio mới nhất.
 - Bật R8/minify cho release.
-- Giữ rules cho kotlinx.serialization.
+- Giữ rules cho kotlinx.serialization và Coil.
 - `versionCode` tăng mỗi bản phát hành nội bộ.
-- `versionName` dạng `1.0.0`, `1.0.1`...
+- `versionName` dạng `0.6.0`, `0.6.1`...
 
 ### 11.2 Signing
 
@@ -714,7 +766,7 @@ App chỉ dùng nội bộ, không lên store. Các phương án:
 | M2 | Players screen, team picker, sort, MVP, compare | Dashboard dùng được | 1.5 ngày |
 | M3 | Matches screen, match detail | Xem trận + vote đầy đủ | 1 ngày |
 | M4 | FetchManager, Data screen, progress, summary, reset | Cập nhật dữ liệu từ CDN | 1–1.5 ngày |
-| M5 | Polish UI, test, build APK, tài liệu nội bộ | APK nội bộ hoàn chỉnh | 1.5 ngày |
+| M5 | Polish UI, ảnh cầu thủ, gộp tên, test, build APK, tài liệu | APK nội bộ 0.6.0 hoàn chỉnh | 2–3 ngày |
 
 Tổng dự kiến: **7–9 ngày** cho 1 dev, chưa tính thời gian review/chờ phản hồi.
 
@@ -740,7 +792,7 @@ Tổng dự kiến: **7–9 ngày** cho 1 dev, chưa tính thời gian review/ch
 ## 14. Hướng phát triển sau V1
 
 - WorkManager để fetch nền khi app đóng.
-- Ảnh cầu thủ từ `imageUrl` (cache/Coil) trong match detail.
+- Prefetch ảnh top player khi online để offline đẹp hơn; nút xoá image cache.
 - Biểu đồ top player theo vote/avg %.
 - Export/import dữ liệu JSON qua SAF.
 - Layout tablet 2 pane.
@@ -757,6 +809,8 @@ Tổng dự kiến: **7–9 ngày** cho 1 dev, chưa tính thời gian review/ch
 - [ ] Không có dependency runtime vào project Python.
 - [ ] Seed + logo nằm trong APK.
 - [ ] Dashboard đầy đủ: season, team, stats, MVP, sort, compare.
+- [ ] Tên cầu thủ được gộp theo playerId, không còn row trùng biến thể.
+- [ ] Ảnh cầu thủ hiển thị ở player detail, MVP card, MOTM card; có fallback.
 - [ ] Match browser + detail.
 - [ ] Fetch mới/force, progress, summary, retry, failed list.
 - [ ] Dữ liệu local bền vững, ghi atomic.

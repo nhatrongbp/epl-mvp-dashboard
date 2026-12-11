@@ -74,7 +74,12 @@ class MonterosaApiTest {
                       "data": {
                         "options": {
                           "all": [
-                            {"text": "Bukayo Saka"},
+                            {
+                              "text": "Bukayo Saka",
+                              "playerId": "123",
+                              "imageUrl": "https://example.com/saka.png",
+                              "statImageUrl": "https://example.com/saka-stat.png"
+                            },
                             {"text": "Cole Palmer"}
                           ]
                         },
@@ -95,7 +100,11 @@ class MonterosaApiTest {
         assertEquals("MOTM: Arsenal vs Chelsea", detail.name)
         assertEquals("Arsenal", detail.teamA)
         assertEquals("Chelsea", detail.teamB)
-        assertEquals(listOf("Bukayo Saka", "Cole Palmer"), detail.options)
+        assertEquals(listOf("Bukayo Saka", "Cole Palmer"), detail.options.map { it.text })
+        assertEquals("123", detail.options[0].playerId)
+        assertEquals("https://example.com/saka.png", detail.options[0].imageUrl)
+        assertEquals("https://example.com/saka-stat.png", detail.options[0].statImageUrl)
+        assertEquals(null, detail.options[1].playerId)
         assertEquals(listOf(60L, 40L), detail.results.map { it.votes })
         assertEquals(listOf(60.0, 40.0), detail.results.map { it.percentage })
     }

@@ -1,6 +1,7 @@
 package com.nhatrongbp.eplmvp.data.fetch
 
 import com.nhatrongbp.eplmvp.data.api.HistoryDetail
+import com.nhatrongbp.eplmvp.data.api.HistoryOption
 import com.nhatrongbp.eplmvp.data.api.ListingEvent
 import com.nhatrongbp.eplmvp.data.api.MonterosaClient
 import com.nhatrongbp.eplmvp.data.api.PollResult
@@ -234,7 +235,7 @@ class FetchManagerTest {
         name = "MOTM: $teamA vs Chelsea",
         teamA = teamA,
         teamB = "Chelsea",
-        options = listOf("Saka", "Palmer"),
+        options = listOf(HistoryOption("Saka"), HistoryOption("Palmer")),
         results = listOf(PollResult(60, 60.0), PollResult(40, 40.0)),
     )
 

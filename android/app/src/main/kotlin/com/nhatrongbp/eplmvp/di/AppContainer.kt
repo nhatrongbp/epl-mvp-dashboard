@@ -4,6 +4,7 @@ import android.content.Context
 import com.nhatrongbp.eplmvp.data.api.MonterosaApi
 import com.nhatrongbp.eplmvp.data.fetch.FetchManager
 import com.nhatrongbp.eplmvp.data.prefs.SettingsStore
+import com.nhatrongbp.eplmvp.data.registry.AssetPlayerRegistryProvider
 import com.nhatrongbp.eplmvp.data.repo.MatchRepository
 import com.nhatrongbp.eplmvp.data.seed.AssetSeedSource
 import com.nhatrongbp.eplmvp.data.seed.SeedImporter
@@ -42,9 +43,12 @@ class AppContainer(context: Context) {
         mutex = storageMutex,
     )
 
+    val playerRegistryProvider = AssetPlayerRegistryProvider(appContext.assets)
+
     val matchRepository = MatchRepository(
         store = matchFileStore,
         seedImporter = seedImporter,
+        playerRegistryProvider = playerRegistryProvider,
     )
 
     val settingsStore = SettingsStore(appContext)

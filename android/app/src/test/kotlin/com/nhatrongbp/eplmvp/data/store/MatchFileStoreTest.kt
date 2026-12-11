@@ -140,6 +140,62 @@ class MatchFileStoreTest {
         assertTrue(failure is IllegalArgumentException)
     }
 
+    @Test
+    fun `old rows without player id or image fields still load`() = runTest {
+        File(tempDir, "2025-2026.json").writeText(
+            """
+            {"config_id":"old","start_at_iso":"2025-08-16T13:25:17Z","season":"2025-2026","name":"MOTM: Arsenal vs Chelsea","teamA":"Arsenal","teamB":"Chelsea","mvp_index":0,"players":[{"name":"Saka","votes":10,"percentage":100.0}]}
+            """.trimIndent() + "\n",
+        )
+
+        val player = store().loadMatches("2025-2026").single().players.single()
+
+        assertEquals("Saka", player.name)
+        assertEquals(null, player.playerId)
+        assertEquals(null, player.imageUrl)
+        assertEquals(null, player.statImageUrl)
+    }
+
+    @Test
+    fun `null player metadata is not written to the season file`() = runTest {
+        val store = store()
+        store.saveSeason("2025-2026", listOf(match("a", "2025-08-16T10:00:00Z")))
+
+        val line = File(tempDir, "2025-2026.json").readLines().single()
+
+        assertFalse(line.contains("\"player_id\""))
+        assertFalse(line.contains("\"image_url\""))
+        assertFalse(line.contains("\"stat_image_url\""))
+        assertFalse(line.contains("null"))
+    }
+
+    @Test
+    fun `player metadata is persisted when present`() = runTest {
+        val store = store()
+        val match = match("a", "2025-08-16T10:00:00Z").copy(
+            players = listOf(
+                PlayerVote(
+                    name = "Saka",
+                    votes = 10,
+                    percentage = 100.0,
+                    playerId = "123",
+                    imageUrl = "https://example.com/saka.png",
+                    statImageUrl = "https://example.com/saka-stat.png",
+                ),
+            ),
+        )
+        store.saveSeason("2025-2026", listOf(match))
+
+        val loaded = store.loadMatches("2025-2026", forceReload = true)
+            .single()
+            .players
+            .single()
+
+        assertEquals("123", loaded.playerId)
+        assertEquals("https://example.com/saka.png", loaded.imageUrl)
+        assertEquals("https://example.com/saka-stat.png", loaded.statImageUrl)
+    }
+
     private fun TestScope.store() = MatchFileStore(
         matchDir = tempDir,
         ioDispatcher = UnconfinedTestDispatcher(testScheduler),

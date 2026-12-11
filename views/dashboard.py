@@ -7,6 +7,7 @@ import streamlit as st
 
 import data_store
 import fetch_data
+import player_registry
 import player_stats
 from seasons import is_valid_match
 
@@ -49,8 +50,8 @@ def fmt_season(season):
 
 
 @st.cache_data(show_spinner="Loading season data…")
-def load_season_data(season, signature):
-    """Build the player table from match data; signature invalidates the cache."""
+def load_season_data(season, signature, registry_signature):
+    """Build the player table from match data; signatures invalidate the cache."""
     matches = data_store.load_matches(season)
     stats = player_stats.build_player_stats(matches)
 
@@ -131,8 +132,9 @@ def render_match_detail(match):
 
     if winner:
         winner_team = team_a if winner_index < midpoint else team_b
+        winner_name = player_registry.display_name_for(winner)
         st.markdown(
-            f"🏆 **MOTM:** {winner.get('name') or 'Unknown'} "
+            f"🏆 **MOTM:** {winner_name} "
             f"({player_stats.team_prefix(winner_team)}) · "
             f"{int(winner.get('votes') or 0):,} votes · "
             f"{float(winner.get('percentage') or 0):.0f}%"
@@ -149,7 +151,7 @@ def render_match_detail(match):
                 "#": index + 1,
                 "Player": (
                     ("🏆 " if is_winner else "")
-                    + str(player.get("name") or "Unknown")
+                    + player_registry.display_name_for(player)
                 ),
                 "Team": player_stats.team_prefix(team_name),
                 "Votes": int(player.get("votes") or 0),
@@ -371,6 +373,7 @@ if seasons:
     df, season_matches = load_season_data(
         selected_season,
         data_store.season_signature(selected_season),
+        player_registry.signature(),
     )
 
     if not df.empty:

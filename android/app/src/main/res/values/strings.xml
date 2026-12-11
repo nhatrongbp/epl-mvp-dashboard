@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MVP Predictor</string>
+    <string name="app_name">Votes Injector</string>
 
     <string name="tab_players">Players</string>
     <string name="tab_matches">Matches</string>
@@ -125,7 +125,6 @@
     <string name="data_about_title">About</string>
     <string name="data_about_source">Source: cdn.monterosa.cloud (Premier League MOTM polls)</string>
     <string name="data_about_version">App version %1$s</string>
-    <string name="data_about_note">Internal team build. Not published on Google Play.</string>
 
     <string name="content_team_logo">%1$s logo</string>
     <string name="content_team_selector">Team selector, current %1$s</string>

@@ -56,3 +56,6 @@ logs/
 *.bak
 *.pid
 ~$*
+
+# Android build-time caches (generated, not shipped)
+android/.cache/

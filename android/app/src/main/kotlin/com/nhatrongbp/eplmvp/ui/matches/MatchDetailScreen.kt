@@ -4,7 +4,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -58,6 +61,7 @@ import com.nhatrongbp.eplmvp.domain.PlayerVote
 import com.nhatrongbp.eplmvp.domain.TeamCodes
 import com.nhatrongbp.eplmvp.ui.components.LoadingState
 import com.nhatrongbp.eplmvp.ui.components.MessageState
+import com.nhatrongbp.eplmvp.ui.components.PlayerPhoto
 import com.nhatrongbp.eplmvp.ui.components.TeamLogo
 import com.nhatrongbp.eplmvp.ui.format.formatPercent
 import com.nhatrongbp.eplmvp.ui.format.formatVotes
@@ -335,7 +339,7 @@ private fun MotmHeroCard(winner: MatchVoteRow) {
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
     ) {
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
@@ -348,11 +352,18 @@ private fun MotmHeroCard(winner: MatchVoteRow) {
                     ),
                 ),
         ) {
+            val compact = maxWidth < 340.dp
+            val photoWidth = if (compact) 88.dp else 108.dp
+            val photoHeight = if (compact) 112.dp else 138.dp
+            val contentEndPadding = if (compact) 80.dp else 96.dp
+            val nameEndPadding = if (compact) 56.dp else 72.dp
+            val heroMinHeight = 190.dp
+
             TeamLogo(
                 teamCode = winner.teamCode,
                 contentDescription = null,
                 modifier = Modifier
-                    .size(190.dp)
+                    .size(heroMinHeight)
                     .align(Alignment.TopEnd)
                     .offset(x = 52.dp, y = (-44).dp)
                     .alpha(0.16f),
@@ -361,49 +372,56 @@ private fun MotmHeroCard(winner: MatchVoteRow) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = heroMinHeight)
                     .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(9.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = EplGreen,
-                    contentColor = EplPurple,
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Surface(
+                        modifier = Modifier.padding(end = contentEndPadding),
+                        shape = RoundedCornerShape(50),
+                        color = EplGreen,
+                        contentColor = EplPurple,
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Star,
-                            contentDescription = null,
-                            modifier = Modifier.size(13.dp),
-                        )
-                        Text(
-                            text = stringResource(R.string.matches_detail_motm),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                        )
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Star,
+                                contentDescription = null,
+                                modifier = Modifier.size(13.dp),
+                            )
+                            Text(
+                                text = stringResource(R.string.matches_detail_motm),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
                     }
+
+                    Text(
+                        text = winner.name,
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = Color.White,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(end = nameEndPadding),
+                    )
+
+                    Text(
+                        text = "${winner.teamCode} · ${TeamCodes.displayName(winner.teamCode)}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.78f),
+                        modifier = Modifier.padding(end = contentEndPadding),
+                    )
                 }
 
-                Text(
-                    text = winner.name,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = Color.White,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-
-                Text(
-                    text = "${winner.teamCode} · ${TeamCodes.displayName(winner.teamCode)}",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = Color.White.copy(alpha = 0.78f),
-                )
-
-                Row(
-                    modifier = Modifier.padding(top = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                FlowRow(
+                    modifier = Modifier.padding(top = 4.dp, end = contentEndPadding),
+                    horizontalArrangement = Arrangement.spacedBy(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     HeroMetric(
                         value = formatVotes(winner.votes),
@@ -415,6 +433,24 @@ private fun MotmHeroCard(winner: MatchVoteRow) {
                     )
                 }
             }
+
+            PlayerPhoto(
+                imageUrl = winner.statImageUrl ?: winner.imageUrl,
+                contentDescription = null,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 8.dp)
+                    .size(width = photoWidth, height = photoHeight),
+                fallback = {
+                    TeamLogo(
+                        teamCode = winner.teamCode,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(56.dp)
+                            .alpha(0.45f),
+                    )
+                },
+            )
         }
     }
 }

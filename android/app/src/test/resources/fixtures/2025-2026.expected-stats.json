@@ -79,6 +79,15 @@
       "avg_pct": 25.0
     },
     {
+      "player": "ARS Gabriel Magalhães",
+      "team": "ARS",
+      "mvp_count": 13,
+      "over_10_pct_matches": 18,
+      "total_votes": 53794,
+      "total_percentage": 693,
+      "avg_pct": 38.5
+    },
+    {
       "player": "ARS Gabriel Martinelli Silva",
       "team": "ARS",
       "mvp_count": 0,
@@ -86,15 +95,6 @@
       "total_votes": 2906,
       "total_percentage": 44,
       "avg_pct": 22.0
-    },
-    {
-      "player": "ARS Gabriel dos Santos Magalhães",
-      "team": "ARS",
-      "mvp_count": 13,
-      "over_10_pct_matches": 18,
-      "total_votes": 53794,
-      "total_percentage": 693,
-      "avg_pct": 38.5
     },
     {
       "player": "ARS Jurriën Timber",
@@ -223,7 +223,7 @@
       "avg_pct": 25.0
     },
     {
-      "player": "AVL Emiliano Martínez Romero",
+      "player": "AVL Emiliano Martínez",
       "team": "AVL",
       "mvp_count": 1,
       "over_10_pct_matches": 8,
@@ -340,7 +340,7 @@
       "avg_pct": 39.67
     },
     {
-      "player": "BHA Diego Gómez Amarilla",
+      "player": "BHA Diego Gómez",
       "team": "BHA",
       "mvp_count": 0,
       "over_10_pct_matches": 1,
@@ -493,15 +493,6 @@
       "avg_pct": 53.4
     },
     {
-      "player": "BOU Eli Junior Kroupi",
-      "team": "BOU",
-      "mvp_count": 0,
-      "over_10_pct_matches": 1,
-      "total_votes": 20,
-      "total_percentage": 24,
-      "avg_pct": 24.0
-    },
-    {
       "player": "BOU Francisco Evanilson de Lima Barbosa",
       "team": "BOU",
       "mvp_count": 2,
@@ -532,10 +523,10 @@
       "player": "BOU Junior Kroupi",
       "team": "BOU",
       "mvp_count": 1,
-      "over_10_pct_matches": 5,
-      "total_votes": 4317,
-      "total_percentage": 118,
-      "avg_pct": 23.6
+      "over_10_pct_matches": 6,
+      "total_votes": 4337,
+      "total_percentage": 142,
+      "avg_pct": 23.67
     },
     {
       "player": "BOU Marcos Senesi Barón",
@@ -592,7 +583,7 @@
       "avg_pct": 31.0
     },
     {
-      "player": "BRE Igor Thiago Nascimento Rodrigues",
+      "player": "BRE Igor Thiago",
       "team": "BRE",
       "mvp_count": 10,
       "over_10_pct_matches": 13,
@@ -799,7 +790,7 @@
       "avg_pct": 10.0
     },
     {
-      "player": "CHE João Pedro Junqueira de Jesus",
+      "player": "CHE João Pedro",
       "team": "CHE",
       "mvp_count": 8,
       "over_10_pct_matches": 16,
@@ -826,7 +817,7 @@
       "avg_pct": 15.25
     },
     {
-      "player": "CHE Moisés Caicedo Corozo",
+      "player": "CHE Moisés Caicedo",
       "team": "CHE",
       "mvp_count": 2,
       "over_10_pct_matches": 4,
@@ -835,7 +826,7 @@
       "avg_pct": 35.25
     },
     {
-      "player": "CHE Pedro Lomba Neto",
+      "player": "CHE Pedro Neto",
       "team": "CHE",
       "mvp_count": 0,
       "over_10_pct_matches": 3,
@@ -1186,7 +1177,7 @@
       "avg_pct": 27.0
     },
     {
-      "player": "FUL Rodrigo Muniz Carvalho",
+      "player": "FUL Rodrigo Muniz",
       "team": "FUL",
       "mvp_count": 0,
       "over_10_pct_matches": 1,
@@ -1645,7 +1636,7 @@
       "avg_pct": 40.0
     },
     {
-      "player": "MUN Bruno Borges Fernandes",
+      "player": "MUN Bruno Fernandes",
       "team": "MUN",
       "mvp_count": 16,
       "over_10_pct_matches": 23,
@@ -1672,7 +1663,7 @@
       "avg_pct": 28.33
     },
     {
-      "player": "MUN Diogo Dalot Teixeira",
+      "player": "MUN Diogo Dalot",
       "team": "MUN",
       "mvp_count": 0,
       "over_10_pct_matches": 2,
@@ -1726,7 +1717,7 @@
       "avg_pct": 13.0
     },
     {
-      "player": "MUN Matheus Santos Carneiro da Cunha",
+      "player": "MUN Matheus Cunha",
       "team": "MUN",
       "mvp_count": 2,
       "over_10_pct_matches": 4,
@@ -1780,7 +1771,7 @@
       "avg_pct": 48.0
     },
     {
-      "player": "NEW Bruno Guimarães Rodriguez Moura",
+      "player": "NEW Bruno Guimarães",
       "team": "NEW",
       "mvp_count": 6,
       "over_10_pct_matches": 11,
@@ -1933,7 +1924,7 @@
       "avg_pct": 15.0
     },
     {
-      "player": "NFO Igor Jesus Maciel da Cruz",
+      "player": "NFO Igor Jesus",
       "team": "NFO",
       "mvp_count": 2,
       "over_10_pct_matches": 3,
@@ -2203,22 +2194,13 @@
       "avg_pct": 18.0
     },
     {
-      "player": "TOT João Maria Lobo Alves Palhares Costa Palhinha Gonçalves",
-      "team": "TOT",
-      "mvp_count": 1,
-      "over_10_pct_matches": 3,
-      "total_votes": 2395,
-      "total_percentage": 106,
-      "avg_pct": 35.33
-    },
-    {
       "player": "TOT João Palhinha",
       "team": "TOT",
-      "mvp_count": 1,
-      "over_10_pct_matches": 1,
-      "total_votes": 1344,
-      "total_percentage": 34,
-      "avg_pct": 34.0
+      "mvp_count": 2,
+      "over_10_pct_matches": 4,
+      "total_votes": 3739,
+      "total_percentage": 140,
+      "avg_pct": 35.0
     },
     {
       "player": "TOT Lucas Bergvall",
@@ -2383,7 +2365,7 @@
       "avg_pct": 11.0
     },
     {
-      "player": "WHU Mateus Gonçalo Espanha Fernandes",
+      "player": "WHU Mateus Fernandes",
       "team": "WHU",
       "mvp_count": 0,
       "over_10_pct_matches": 1,
@@ -2446,7 +2428,7 @@
       "avg_pct": 23.2
     },
     {
-      "player": "WOL João Victor Gomes da Silva",
+      "player": "WOL João Gomes",
       "team": "WOL",
       "mvp_count": 1,
       "over_10_pct_matches": 2,

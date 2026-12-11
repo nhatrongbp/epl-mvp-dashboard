@@ -16,6 +16,9 @@ data class PlayerStat(
     val totalVotes: Long,
     val totalPercentage: Double,
     val avgPct: Double,
+    val playerId: String? = null,
+    val imageUrl: String? = null,
+    val statImageUrl: String? = null,
 )
 
 enum class PlayerSortField {
@@ -40,11 +43,17 @@ object PlayerStats {
 
                 val teamName = if (index < midpoint) match.teamA else match.teamB
                 val team = TeamCodes.prefix(teamName)
-                val key = "$team ${player.name}"
+                val playerId = player.playerId?.trim()?.takeIf { it.isNotEmpty() }
+                val name = player.name.trim().ifEmpty { "Unknown" }
+                val identity = playerId ?: name
 
-                val accumulator = accumulators.getOrPut(key) {
-                    Accumulator(name = player.name, team = team)
+                val accumulator = accumulators.getOrPut("$team|$identity") {
+                    Accumulator(team = team, identity = identity)
                 }
+                accumulator.names += name
+                accumulator.playerId = accumulator.playerId ?: playerId
+                accumulator.imageUrl = accumulator.imageUrl ?: player.imageUrl
+                accumulator.statImageUrl = accumulator.statImageUrl ?: player.statImageUrl
                 accumulator.totalVotes += player.votes
                 accumulator.totalPercentage += player.percentage
                 accumulator.over10PctMatches += 1
@@ -52,17 +61,30 @@ object PlayerStats {
             }
         }
 
-        return accumulators.map { (key, accumulator) ->
-            val matchesOverThreshold = accumulator.over10PctMatches
+        val usedKeys = HashSet<String>()
+        return accumulators.values.map { accumulator ->
+            val displayName = accumulator.names.minWithOrNull(NAME_ORDER)
+                ?: accumulator.identity
+            val key = "${accumulator.team} $displayName"
+            require(usedKeys.add(key)) {
+                "player key collision for '$key'; regenerate the player registry"
+            }
+
             PlayerStat(
                 key = key,
-                name = accumulator.name,
+                name = displayName,
                 team = accumulator.team,
                 mvpCount = accumulator.mvpCount,
-                over10PctMatches = matchesOverThreshold,
+                over10PctMatches = accumulator.over10PctMatches,
                 totalVotes = accumulator.totalVotes,
                 totalPercentage = accumulator.totalPercentage,
-                avgPct = average(accumulator.totalPercentage, matchesOverThreshold),
+                avgPct = average(
+                    accumulator.totalPercentage,
+                    accumulator.over10PctMatches,
+                ),
+                playerId = accumulator.playerId,
+                imageUrl = accumulator.imageUrl,
+                statImageUrl = accumulator.statImageUrl,
             )
         }
     }
@@ -108,10 +130,17 @@ object PlayerStats {
 
     private const val MIN_PERCENTAGE = 10.0
 
+    private val NAME_ORDER: Comparator<String> =
+        compareBy<String> { it.length }.thenBy { it }
+
     private class Accumulator(
-        val name: String,
         val team: String,
+        val identity: String,
     ) {
+        val names = linkedSetOf<String>()
+        var playerId: String? = null
+        var imageUrl: String? = null
+        var statImageUrl: String? = null
         var mvpCount: Int = 0
         var totalVotes: Long = 0
         var totalPercentage: Double = 0.0

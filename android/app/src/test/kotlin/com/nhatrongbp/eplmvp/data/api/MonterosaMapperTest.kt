@@ -18,7 +18,16 @@ class MonterosaMapperTest {
             name = "MOTM: Aston Villa vs Newcastle United 2025-08-16 12:30:00",
             teamA = "Aston Villa",
             teamB = "Newcastle United",
-            options = listOf("Marco Bizot", "Matty Cash", "Nick Pope"),
+            options = listOf(
+                HistoryOption(
+                    text = "Marco Bizot",
+                    playerId = "101",
+                    imageUrl = "https://example.com/bizot.png",
+                    statImageUrl = "https://example.com/bizot-stat.png",
+                ),
+                HistoryOption("Matty Cash"),
+                HistoryOption("Nick Pope"),
+            ),
             results = listOf(
                 PollResult(votes = 44, percentage = 42.0),
                 PollResult(votes = 44, percentage = 42.0),
@@ -35,6 +44,13 @@ class MonterosaMapperTest {
         assertEquals(0, match.mvpIndex)
         assertEquals(3, match.players.size)
         assertEquals("Marco Bizot", match.players.first().name)
+        assertEquals("101", match.players.first().playerId)
+        assertEquals("https://example.com/bizot.png", match.players.first().imageUrl)
+        assertEquals(
+            "https://example.com/bizot-stat.png",
+            match.players.first().statImageUrl,
+        )
+        assertEquals(null, match.players[1].playerId)
         assertEquals(96L, match.totalVotes())
     }
 
@@ -106,7 +122,7 @@ class MonterosaMapperTest {
         name = "MOTM: Arsenal vs Chelsea",
         teamA = "Arsenal",
         teamB = "Chelsea",
-        options = listOf("Saka", "Palmer"),
+        options = listOf(HistoryOption("Saka"), HistoryOption("Palmer")),
         results = listOf(PollResult(60, 60.0), PollResult(40, 40.0)),
     )
 }

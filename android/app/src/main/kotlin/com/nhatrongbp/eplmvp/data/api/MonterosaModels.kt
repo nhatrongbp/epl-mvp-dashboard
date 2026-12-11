@@ -20,8 +20,16 @@ data class HistoryDetail(
     val name: String?,
     val teamA: String?,
     val teamB: String?,
-    val options: List<String>,
+    val options: List<HistoryOption>,
     val results: List<PollResult>,
+)
+
+/** One player option in `timeline[0].data.options.all`. */
+data class HistoryOption(
+    val text: String,
+    val playerId: String? = null,
+    val imageUrl: String? = null,
+    val statImageUrl: String? = null,
 )
 
 data class PollResult(
